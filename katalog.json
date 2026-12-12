@@ -467,9 +467,17 @@
   "title": "Geschichte verstehen - Was früher war, und was es mit dir zu tun hat",
   "kat": "Lernbücher / Schule",
   "unter": "Geschichte",
-  "kapitel": 24,
-  "min": 116,
+  "kapitel": 14,
+  "min": 29,
   "datei": "geschichte-verstehen-was-frueher-war-und-was-es-mit-dir-zu-t"
+ },
+ {
+  "title": "Physik verstehen - Strom, Licht, Schall und was dahintersteckt",
+  "kat": "Lernbücher / Schule",
+  "unter": "Physik",
+  "kapitel": 10,
+  "min": 19,
+  "datei": "physik-verstehen-strom-licht-schall-und-was-dahintersteckt"
  },
  {
   "title": "Erdkunde verstehen - Die Welt, in der wir leben",
