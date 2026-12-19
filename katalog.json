@@ -1122,5 +1122,32 @@
   "min": 97,
   "datei": "geschichte-klasse-4-das-grosse-lern-und-entdeckerbuch",
   "cover": "cover/geschichte-klasse-4-das-grosse-lern-und-entdeckerbuch.jpg"
+ },
+ {
+  "title": "Juri und der Wolkenhund - Geschichten für Frühling und Sommer",
+  "kat": "Gute-Nacht-Geschichten",
+  "unter": "Kinder",
+  "kapitel": 14,
+  "min": 37,
+  "datei": "juri-und-der-wolkenhund-fruehling-und-sommer",
+  "cover": "cover/juri-und-der-wolkenhund-fruehling-und-sommer.jpg"
+ },
+ {
+  "title": "Juri und der Wolkenhund - Geschichten für Herbst und Winter",
+  "kat": "Gute-Nacht-Geschichten",
+  "unter": "Kinder",
+  "kapitel": 14,
+  "min": 35,
+  "datei": "juri-und-der-wolkenhund-herbst-und-winter",
+  "cover": "cover/juri-und-der-wolkenhund-herbst-und-winter.jpg"
+ },
+ {
+  "title": "Juri und der Wolkenhund - Wenn etwas Neues kommt",
+  "kat": "Gute-Nacht-Geschichten",
+  "unter": "Kinder",
+  "kapitel": 14,
+  "min": 34,
+  "datei": "juri-und-der-wolkenhund-wenn-etwas-neues-kommt",
+  "cover": "cover/juri-und-der-wolkenhund-wenn-etwas-neues-kommt.jpg"
  }
 ]
