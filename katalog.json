@@ -1203,5 +1203,32 @@
   "min": 14,
   "datei": "lachen-erlaubt-kinderwitze-zum-vorlesen",
   "cover": "cover/lachen-erlaubt-kinderwitze-zum-vorlesen.jpg"
+ },
+ {
+  "title": "Ein Jahr, 52 Fragen - Das Wochentagebuch",
+  "kat": "Arbeitsbücher / Vorlagen",
+  "unter": "Tagebuch",
+  "kapitel": 16,
+  "min": 16,
+  "datei": "ein-jahr-52-fragen-das-wochentagebuch",
+  "cover": "cover/ein-jahr-52-fragen-das-wochentagebuch.jpg"
+ },
+ {
+  "title": "100 Tage Dankbarkeit - Ein kleines Tagebuch",
+  "kat": "Arbeitsbücher / Vorlagen",
+  "unter": "Tagebuch",
+  "kapitel": 13,
+  "min": 9,
+  "datei": "100-tage-dankbarkeit-ein-kleines-tagebuch",
+  "cover": "cover/100-tage-dankbarkeit-ein-kleines-tagebuch.jpg"
+ },
+ {
+  "title": "Mein Haushaltsbuch - 12 Monate Geld im Blick",
+  "kat": "Arbeitsbücher / Vorlagen",
+  "unter": "Planner",
+  "kapitel": 17,
+  "min": 16,
+  "datei": "mein-haushaltsbuch-12-monate-geld-im-blick",
+  "cover": "cover/mein-haushaltsbuch-12-monate-geld-im-blick.jpg"
  }
 ]
