@@ -1455,5 +1455,32 @@
   "min": 27,
   "datei": "hilde-brandt-und-das-erbe-im-kleingarten",
   "cover": "cover/hilde-brandt-und-das-erbe-im-kleingarten.jpg"
+ },
+ {
+  "title": "Die Salzsieder - Das Siegel - Ein historischer Roman aus dem Jahr 1525",
+  "kat": "Romane",
+  "unter": "Historischer Roman",
+  "kapitel": 20,
+  "min": 31,
+  "datei": "die-salzsieder-das-siegel-1525",
+  "cover": "cover/die-salzsieder-das-siegel-1525.jpg"
+ },
+ {
+  "title": "Die Salzsieder - Die Schlacht vor den Toren - Ein historischer Roman aus dem Jahr 1813",
+  "kat": "Romane",
+  "unter": "Historischer Roman",
+  "kapitel": 20,
+  "min": 32,
+  "datei": "die-salzsieder-die-schlacht-vor-den-toren-1813",
+  "cover": "cover/die-salzsieder-die-schlacht-vor-den-toren-1813.jpg"
+ },
+ {
+  "title": "Die Salzsieder - Der letzte Sud - Ein Roman aus dem Herbst 1989",
+  "kat": "Romane",
+  "unter": "Historischer Roman",
+  "kapitel": 20,
+  "min": 34,
+  "datei": "die-salzsieder-der-letzte-sud-1989",
+  "cover": "cover/die-salzsieder-der-letzte-sud-1989.jpg"
  }
 ]
