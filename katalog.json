@@ -1419,5 +1419,23 @@
   "min": 19,
   "datei": "johannes-gutenberg-ganz-neu-der-mann-der-die-buecher-befreite",
   "cover": "cover/johannes-gutenberg-ganz-neu-der-mann-der-die-buecher-befreite.jpg"
+ },
+ {
+  "title": "Backen für Anfänger - Brot, Kuchen und Plätzchen ohne Frust",
+  "kat": "Sachbücher",
+  "unter": "Kochen",
+  "kapitel": 16,
+  "min": 29,
+  "datei": "backen-fuer-anfaenger-brot-kuchen-plaetzchen",
+  "cover": "cover/backen-fuer-anfaenger-brot-kuchen-plaetzchen.jpg"
+ },
+ {
+  "title": "Papierkram ohne Panik - Mietvertrag, Versicherungen, Steuererklärung",
+  "kat": "Sachbücher",
+  "unter": "Wohnen",
+  "kapitel": 14,
+  "min": 13,
+  "datei": "papierkram-ohne-panik-mietvertrag-versicherungen-steuer",
+  "cover": "cover/papierkram-ohne-panik-mietvertrag-versicherungen-steuer.jpg"
  }
 ]
