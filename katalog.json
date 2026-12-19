@@ -1392,5 +1392,32 @@
   "min": 14,
   "datei": "schulstart-ohne-stress-das-elternbuch-erste-klasse",
   "cover": "cover/schulstart-ohne-stress-das-elternbuch-erste-klasse.jpg"
+ },
+ {
+  "title": "Marie Curie ganz neu - Die Frau, die das Unsichtbare sah",
+  "kat": "Sachbücher",
+  "unter": "Biografie",
+  "kapitel": 18,
+  "min": 20,
+  "datei": "marie-curie-ganz-neu-die-frau-die-das-unsichtbare-sah",
+  "cover": "cover/marie-curie-ganz-neu-die-frau-die-das-unsichtbare-sah.jpg"
+ },
+ {
+  "title": "Albert Einstein ganz neu - Der Junge, der mit dem Licht um die Wette dachte",
+  "kat": "Sachbücher",
+  "unter": "Biografie",
+  "kapitel": 18,
+  "min": 19,
+  "datei": "albert-einstein-ganz-neu-mit-dem-licht-um-die-wette",
+  "cover": "cover/albert-einstein-ganz-neu-mit-dem-licht-um-die-wette.jpg"
+ },
+ {
+  "title": "Johannes Gutenberg ganz neu - Der Mann, der die Bücher befreite",
+  "kat": "Sachbücher",
+  "unter": "Biografie",
+  "kapitel": 18,
+  "min": 19,
+  "datei": "johannes-gutenberg-ganz-neu-der-mann-der-die-buecher-befreite",
+  "cover": "cover/johannes-gutenberg-ganz-neu-der-mann-der-die-buecher-befreite.jpg"
  }
 ]
