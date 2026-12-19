@@ -1500,5 +1500,23 @@
   "min": 27,
   "datei": "geschichten-fuer-eine-bahnfahrt-2-zehn-begegnungen",
   "cover": "cover/geschichten-fuer-eine-bahnfahrt-2-zehn-begegnungen.jpg"
+ },
+ {
+  "title": "Grimms Märchen neu erzählt - 15 Klassiker in einfacher Sprache",
+  "kat": "Gute-Nacht-Geschichten",
+  "unter": "Kinder",
+  "kapitel": 17,
+  "min": 37,
+  "datei": "grimms-maerchen-neu-erzaehlt-15-klassiker",
+  "cover": "cover/grimms-maerchen-neu-erzaehlt-15-klassiker.jpg"
+ },
+ {
+  "title": "Sagen aus Mitteldeutschland - Harz, Saale und Thüringer Wald",
+  "kat": "Romane",
+  "unter": "Märchen & Sagen",
+  "kapitel": 17,
+  "min": 29,
+  "datei": "sagen-aus-mitteldeutschland-harz-saale-thueringer-wald",
+  "cover": "cover/sagen-aus-mitteldeutschland-harz-saale-thueringer-wald.jpg"
  }
 ]
