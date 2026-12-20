@@ -1671,5 +1671,14 @@
   "min": 8,
   "datei": "sterne-planeten-und-sternbilder-lexikon",
   "cover": "cover/sterne-planeten-und-sternbilder-lexikon.jpg"
+ },
+ {
+  "title": "Musik von A bis Z - Instrumente, Begriffe und Komponisten",
+  "kat": "Nachschlagewerke",
+  "unter": "Lexika",
+  "kapitel": 10,
+  "min": 9,
+  "datei": "musik-von-a-bis-z-instrumente-begriffe-komponisten",
+  "cover": "cover/musik-von-a-bis-z-instrumente-begriffe-komponisten.jpg"
  }
 ]
