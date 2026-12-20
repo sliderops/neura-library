@@ -2238,5 +2238,14 @@
   "min": 49,
   "datei": "heimwerken-grundlagen",
   "cover": "cover/heimwerken-grundlagen.jpg"
+ },
+ {
+  "title": "Erste Hilfe im Alltag - ruhig bleiben, richtig handeln",
+  "kat": "Sachbücher",
+  "unter": "Gesundheit",
+  "kapitel": 16,
+  "min": 51,
+  "datei": "erste-hilfe-im-alltag",
+  "cover": "cover/erste-hilfe-im-alltag.jpg"
  }
 ]
