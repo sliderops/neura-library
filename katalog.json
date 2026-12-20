@@ -2229,5 +2229,14 @@
   "min": 46,
   "datei": "fahrrad-reparieren-und-pflegen",
   "cover": "cover/fahrrad-reparieren-und-pflegen.jpg"
+ },
+ {
+  "title": "Heimwerken für Einsteiger - Bohren, Streichen, Befestigen",
+  "kat": "Sachbücher",
+  "unter": "Handwerk",
+  "kapitel": 16,
+  "min": 49,
+  "datei": "heimwerken-grundlagen",
+  "cover": "cover/heimwerken-grundlagen.jpg"
  }
 ]
