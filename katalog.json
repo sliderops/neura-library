@@ -1824,5 +1824,14 @@
   "min": 7,
   "datei": "laufen-fuer-anfaenger-in-acht-wochen",
   "cover": "cover/laufen-fuer-anfaenger-in-acht-wochen.jpg"
+ },
+ {
+  "title": "Das Weltall einfach erklärt - Von der Erde bis zu den Galaxien",
+  "kat": "Sachbücher",
+  "unter": "Wissenschaft",
+  "kapitel": 16,
+  "min": 9,
+  "datei": "das-weltall-einfach-erklaert",
+  "cover": "cover/das-weltall-einfach-erklaert.jpg"
  }
 ]
