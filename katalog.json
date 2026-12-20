@@ -1581,5 +1581,14 @@
   "min": 15,
   "datei": "mein-erstes-woerterbuch-100-woerter-einfach-erklaert",
   "cover": "cover/mein-erstes-woerterbuch-100-woerter-einfach-erklaert.jpg"
+ },
+ {
+  "title": "Redewendungen und Sprichwörter - 90 Ausdrücke und ihre Herkunft",
+  "kat": "Nachschlagewerke",
+  "unter": "Lexika",
+  "kapitel": 12,
+  "min": 14,
+  "datei": "redewendungen-und-sprichwoerter-90-ausdruecke",
+  "cover": "cover/redewendungen-und-sprichwoerter-90-ausdruecke.jpg"
  }
 ]
