@@ -2,7 +2,7 @@
  {
   "title": "Das Haus am See - Ein Roman über Neuanfang",
   "kat": "Romane",
-  "unter": "Neuanfang",
+  "unter": "Liebe & Wohlfühlroman",
   "kapitel": 16,
   "min": 32,
   "datei": "das-haus-am-see-ein-roman-ueber-neuanfang"
@@ -10,7 +10,7 @@
  {
   "title": "Der letzte Brief aus Lissabon - Ein Liebesroman",
   "kat": "Romane",
-  "unter": "Liebesroman",
+  "unter": "Liebe & Wohlfühlroman",
   "kapitel": 16,
   "min": 31,
   "datei": "der-letzte-brief-aus-lissabon-ein-liebesroman"
@@ -34,7 +34,7 @@
  {
   "title": "Die Bäckerei am Marktplatz - Ein Wohlfühlroman",
   "kat": "Romane",
-  "unter": "Wohlfühlroman",
+  "unter": "Liebe & Wohlfühlroman",
   "kapitel": 16,
   "min": 39,
   "datei": "die-baeckerei-am-marktplatz-ein-wohlfuehlroman"
@@ -202,7 +202,7 @@
  {
   "title": "Die Buchhandlung am Meer - Ein Liebesroman",
   "kat": "Romane",
-  "unter": "Liebesroman",
+  "unter": "Liebe & Wohlfühlroman",
   "kapitel": 16,
   "min": 40,
   "datei": "die-buchhandlung-am-meer-ein-liebesroman"
@@ -210,7 +210,7 @@
  {
   "title": "Die Gärtnerei am See - Ein Wohlfühlroman",
   "kat": "Romane",
-  "unter": "Wohlfühlroman",
+  "unter": "Liebe & Wohlfühlroman",
   "kapitel": 16,
   "min": 37,
   "datei": "die-gaertnerei-am-see-ein-wohlfuehlroman"
@@ -297,40 +297,40 @@
  },
  {
   "title": "Mathe ganz neu - Endlich verstehen, Schritt für Schritt",
-  "kat": "Sachbücher",
-  "unter": "Schulbücher",
+  "kat": "Lernbücher / Schule",
+  "unter": "Mathe",
   "kapitel": 16,
   "min": 65,
   "datei": "mathe-ganz-neu-endlich-verstehen-schritt-fuer-schritt"
  },
  {
   "title": "Deutsch ganz neu - Lesen, Schreiben und keine Angst mehr",
-  "kat": "Sachbücher",
-  "unter": "Schulbücher",
+  "kat": "Lernbücher / Schule",
+  "unter": "Deutsch",
   "kapitel": 16,
   "min": 30,
   "datei": "deutsch-ganz-neu-lesen-schreiben-und-keine-angst-mehr"
  },
  {
   "title": "Geschichte verstehen - Von der Steinzeit bis heute, einfach erklärt",
-  "kat": "Sachbücher",
-  "unter": "Schulbücher",
+  "kat": "Lernbücher / Schule",
+  "unter": "Geschichte",
   "kapitel": 16,
   "min": 34,
   "datei": "geschichte-verstehen-von-der-steinzeit-bis-heute-einfach-erk"
  },
  {
   "title": "Englisch ganz neu - Sprechen, Lesen und keine Angst mehr",
-  "kat": "Sachbücher",
-  "unter": "Schulbücher",
+  "kat": "Lernbücher / Schule",
+  "unter": "Englisch",
   "kapitel": 16,
   "min": 31,
   "datei": "englisch-ganz-neu-sprechen-lesen-und-keine-angst-mehr"
  },
  {
   "title": "Biologie ganz neu - Dein Körper, Tiere, Pflanzen und die Welt um dich",
-  "kat": "Sachbücher",
-  "unter": "Schulbücher",
+  "kat": "Lernbücher / Schule",
+  "unter": "Biologie",
   "kapitel": 16,
   "min": 32,
   "datei": "biologie-ganz-neu-dein-koerper-tiere-pflanzen-und-die-welt-u"
@@ -458,7 +458,7 @@
  {
   "title": "Das Café am Ende der Straße - Wo man wieder anfängt",
   "kat": "Romane",
-  "unter": "Liebe & Leben",
+  "unter": "Liebe & Wohlfühlroman",
   "kapitel": 16,
   "min": 65,
   "datei": "das-cafe-am-ende-der-strasse-wo-man-wieder-anfaengt"
@@ -699,7 +699,7 @@
  {
   "title": "Der Brief, der nie ankam - Ein Roman über Liebe, Verlust und eine zweite Chance",
   "kat": "Romane",
-  "unter": "Liebe & Leben",
+  "unter": "Liebe & Wohlfühlroman",
   "kapitel": 12,
   "min": 45,
   "datei": "der-brief-der-nie-ankam-ein-roman-ueber-liebe-verlust-und-ei"
@@ -707,7 +707,7 @@
  {
   "title": "Die Buchhandlung am Ende der Straße - Ein Roman über Bücher, Briefe und einen Neuanfang",
   "kat": "Romane",
-  "unter": "Liebe & Leben",
+  "unter": "Liebe & Wohlfühlroman",
   "kapitel": 12,
   "min": 34,
   "datei": "die-buchhandlung-am-ende-der-strasse-ein-roman-ueber-buecher"
@@ -1036,7 +1036,7 @@
  {
   "title": "Die kleine Bäckerei am Marktplatz",
   "kat": "Romane",
-  "unter": "Liebe & Leben",
+  "unter": "Liebe & Wohlfühlroman",
   "kapitel": 12,
   "min": 35,
   "datei": "die-kleine-baeckerei-am-marktplatz",
@@ -1053,8 +1053,8 @@
  },
  {
   "title": "Deutsch Klasse 1 - Das große Lern- und Übungsbuch",
-  "kat": "Sachbücher",
-  "unter": "Schulbücher",
+  "kat": "Lernbücher / Schule",
+  "unter": "Deutsch",
   "kapitel": 20,
   "min": 70,
   "datei": "deutsch-klasse-1-das-grosse-lern-und-uebungsbuch",
@@ -1062,8 +1062,8 @@
  },
  {
   "title": "Deutsch Klasse 2 - Das große Lern- und Übungsbuch",
-  "kat": "Sachbücher",
-  "unter": "Schulbücher",
+  "kat": "Lernbücher / Schule",
+  "unter": "Deutsch",
   "kapitel": 20,
   "min": 73,
   "datei": "deutsch-klasse-2-das-grosse-lern-und-uebungsbuch",
@@ -1071,8 +1071,8 @@
  },
  {
   "title": "Deutsch Klasse 3 - Das große Lern- und Übungsbuch",
-  "kat": "Sachbücher",
-  "unter": "Schulbücher",
+  "kat": "Lernbücher / Schule",
+  "unter": "Deutsch",
   "kapitel": 20,
   "min": 80,
   "datei": "deutsch-klasse-3-das-grosse-lern-und-uebungsbuch",
@@ -1080,8 +1080,8 @@
  },
  {
   "title": "Deutsch Klasse 4 - Das große Lern- und Übungsbuch",
-  "kat": "Sachbücher",
-  "unter": "Schulbücher",
+  "kat": "Lernbücher / Schule",
+  "unter": "Deutsch",
   "kapitel": 22,
   "min": 93,
   "datei": "deutsch-klasse-4-das-grosse-lern-und-uebungsbuch",
@@ -1089,8 +1089,8 @@
  },
  {
   "title": "Geschichte Klasse 1 - Das große Lern- und Entdeckerbuch",
-  "kat": "Sachbücher",
-  "unter": "Schulbücher",
+  "kat": "Lernbücher / Schule",
+  "unter": "Geschichte",
   "kapitel": 19,
   "min": 77,
   "datei": "geschichte-klasse-1-das-grosse-lern-und-entdeckerbuch",
@@ -1098,8 +1098,8 @@
  },
  {
   "title": "Geschichte Klasse 2 - Das große Lern- und Entdeckerbuch",
-  "kat": "Sachbücher",
-  "unter": "Schulbücher",
+  "kat": "Lernbücher / Schule",
+  "unter": "Geschichte",
   "kapitel": 18,
   "min": 81,
   "datei": "geschichte-klasse-2-das-grosse-lern-und-entdeckerbuch",
@@ -1107,8 +1107,8 @@
  },
  {
   "title": "Geschichte Klasse 3 - Das große Lern- und Entdeckerbuch",
-  "kat": "Sachbücher",
-  "unter": "Schulbücher",
+  "kat": "Lernbücher / Schule",
+  "unter": "Geschichte",
   "kapitel": 18,
   "min": 81,
   "datei": "geschichte-klasse-3-das-grosse-lern-und-entdeckerbuch",
@@ -1116,8 +1116,8 @@
  },
  {
   "title": "Geschichte Klasse 4 - Das große Lern- und Entdeckerbuch",
-  "kat": "Sachbücher",
-  "unter": "Schulbücher",
+  "kat": "Lernbücher / Schule",
+  "unter": "Geschichte",
   "kapitel": 20,
   "min": 97,
   "datei": "geschichte-klasse-4-das-grosse-lern-und-entdeckerbuch",
@@ -1387,7 +1387,7 @@
  {
   "title": "Schulstart ohne Stress - Das Elternbuch für die erste Klasse",
   "kat": "Sachbücher",
-  "unter": "Kinder",
+  "unter": "Familie",
   "kapitel": 14,
   "min": 14,
   "datei": "schulstart-ohne-stress-das-elternbuch-erste-klasse",
@@ -1963,7 +1963,7 @@
  {
   "title": "Die Uhrmacherin von Quedlinburg",
   "kat": "Romane",
-  "unter": "Wohlfühlroman",
+  "unter": "Liebe & Wohlfühlroman",
   "kapitel": 9,
   "min": 36,
   "datei": "die-uhrmacherin-von-quedlinburg",
@@ -1972,7 +1972,7 @@
  {
   "title": "Briefe an Frau Sommer",
   "kat": "Romane",
-  "unter": "Liebe & Leben",
+  "unter": "Liebe & Wohlfühlroman",
   "kapitel": 9,
   "min": 36,
   "datei": "briefe-an-frau-sommer",
@@ -1990,7 +1990,7 @@
  {
   "title": "Hofladen Lindenhof",
   "kat": "Romane",
-  "unter": "Neuanfang",
+  "unter": "Liebe & Wohlfühlroman",
   "kapitel": 9,
   "min": 36,
   "datei": "hofladen-lindenhof",
@@ -1999,7 +1999,7 @@
  {
   "title": "Die Fähre bei Nacht",
   "kat": "Romane",
-  "unter": "Liebesroman",
+  "unter": "Liebe & Wohlfühlroman",
   "kapitel": 9,
   "min": 35,
   "datei": "die-faehre-bei-nacht",
