@@ -1572,5 +1572,14 @@
   "min": 17,
   "datei": "deutsch-polnisch-grundwortschatz-600-woerter",
   "cover": "cover/deutsch-polnisch-grundwortschatz-600-woerter.jpg"
+ },
+ {
+  "title": "Mein erstes Wörterbuch - 100 Wörter einfach erklärt",
+  "kat": "Nachschlagewerke",
+  "unter": "Wörterbücher",
+  "kapitel": 16,
+  "min": 15,
+  "datei": "mein-erstes-woerterbuch-100-woerter-einfach-erklaert",
+  "cover": "cover/mein-erstes-woerterbuch-100-woerter-einfach-erklaert.jpg"
  }
 ]
