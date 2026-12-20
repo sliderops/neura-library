@@ -2067,5 +2067,14 @@
   "min": 40,
   "datei": "die-karten-des-kartographen",
   "cover": "cover/die-karten-des-kartographen.jpg"
+ },
+ {
+  "title": "Station Kepler 9",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 9,
+  "min": 36,
+  "datei": "station-kepler-9",
+  "cover": "cover/station-kepler-9.jpg"
  }
 ]
