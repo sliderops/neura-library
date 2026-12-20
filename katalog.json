@@ -2328,5 +2328,14 @@
   "min": 43,
   "datei": "ukulele-spielen-in-vier-wochen",
   "cover": "cover/ukulele-spielen-in-vier-wochen.jpg"
+ },
+ {
+  "title": "Python lernen für absolute Anfänger",
+  "kat": "Sachbücher",
+  "unter": "Technik & KI",
+  "kapitel": 16,
+  "min": 41,
+  "datei": "python-lernen-fuer-absolute-anfaenger",
+  "cover": "cover/python-lernen-fuer-absolute-anfaenger.jpg"
  }
 ]
