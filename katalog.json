@@ -1698,5 +1698,14 @@
   "min": 11,
   "datei": "deutsche-grammatik-einfach-erklaert",
   "cover": "cover/deutsche-grammatik-einfach-erklaert.jpg"
+ },
+ {
+  "title": "Englische Grammatik auf einen Blick",
+  "kat": "Nachschlagewerke",
+  "unter": "Grammatik",
+  "kapitel": 16,
+  "min": 12,
+  "datei": "englische-grammatik-auf-einen-blick",
+  "cover": "cover/englische-grammatik-auf-einen-blick.jpg"
  }
 ]
