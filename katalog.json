@@ -1905,5 +1905,14 @@
   "min": 11,
   "datei": "andersens-maerchen-neu-erzaehlt",
   "cover": "cover/andersens-maerchen-neu-erzaehlt.jpg"
+ },
+ {
+  "title": "Balladen neu erzählt - Der Zauberlehrling, Erlkönig und andere Klassiker",
+  "kat": "Romane",
+  "unter": "Märchen & Sagen",
+  "kapitel": 12,
+  "min": 9,
+  "datei": "balladen-neu-erzaehlt-zauberlehrling-erlkoenig",
+  "cover": "cover/balladen-neu-erzaehlt-zauberlehrling-erlkoenig.jpg"
  }
 ]
