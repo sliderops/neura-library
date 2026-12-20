@@ -1599,5 +1599,14 @@
   "min": 12,
   "datei": "rechtschreib-woerterbuch-die-haeufigsten-fehlerwoerter",
   "cover": "cover/rechtschreib-woerterbuch-die-haeufigsten-fehlerwoerter.jpg"
+ },
+ {
+  "title": "Fremdwörter-Lexikon - 150 Wörter einfach erklärt",
+  "kat": "Nachschlagewerke",
+  "unter": "Wörterbücher",
+  "kapitel": 14,
+  "min": 14,
+  "datei": "fremdwoerter-lexikon-150-woerter-einfach-erklaert",
+  "cover": "cover/fremdwoerter-lexikon-150-woerter-einfach-erklaert.jpg"
  }
 ]
