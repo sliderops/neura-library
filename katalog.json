@@ -2679,5 +2679,14 @@
   "min": 32,
   "datei": "gehalt-verhandeln",
   "cover": "cover/gehalt-verhandeln.jpg"
+ },
+ {
+  "title": "Neu im Job - Die ersten hundert Tage",
+  "kat": "Sachbücher",
+  "unter": "Beruf",
+  "kapitel": 14,
+  "min": 34,
+  "datei": "neu-im-job",
+  "cover": "cover/neu-im-job.jpg"
  }
 ]
