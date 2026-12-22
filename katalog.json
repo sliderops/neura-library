@@ -2625,5 +2625,14 @@
   "min": 17,
   "datei": "mein-bildwoerterbuch",
   "cover": "cover/mein-bildwoerterbuch.jpg"
+ },
+ {
+  "title": "Origami für Anfänger - Falten mit einem Blatt Papier",
+  "kat": "Arbeitsbücher / Vorlagen",
+  "unter": "Basteln & Mitmachen",
+  "kapitel": 12,
+  "min": 23,
+  "datei": "origami-fuer-anfaenger",
+  "cover": "cover/origami-fuer-anfaenger.jpg"
  }
 ]
