@@ -2769,5 +2769,14 @@
   "min": 30,
   "datei": "elektroauto-verstehen",
   "cover": "cover/elektroauto-verstehen.jpg"
+ },
+ {
+  "title": "Motorrad für Einsteiger - Vom ersten Gedanken zur ersten Tour",
+  "kat": "Sachbücher",
+  "unter": "Auto & Mobilität",
+  "kapitel": 14,
+  "min": 29,
+  "datei": "motorrad-fuer-einsteiger",
+  "cover": "cover/motorrad-fuer-einsteiger.jpg"
  }
 ]
