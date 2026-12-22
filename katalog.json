@@ -2697,5 +2697,14 @@
   "min": 33,
   "datei": "abitur-vorbereitung",
   "cover": "cover/abitur-vorbereitung.jpg"
+ },
+ {
+  "title": "Führerschein-Theorie Klasse B - Verstehen statt auswendig lernen",
+  "kat": "Lernbücher / Schule",
+  "unter": "Prüfungen",
+  "kapitel": 14,
+  "min": 34,
+  "datei": "fuehrerschein-theorie",
+  "cover": "cover/fuehrerschein-theorie.jpg"
  }
 ]
