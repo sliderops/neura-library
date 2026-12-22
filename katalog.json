@@ -2706,5 +2706,14 @@
   "min": 34,
   "datei": "fuehrerschein-theorie",
   "cover": "cover/fuehrerschein-theorie.jpg"
+ },
+ {
+  "title": "Ausbildung schaffen - Berichtsheft, Berufsschule, Abschlussprüfung",
+  "kat": "Lernbücher / Schule",
+  "unter": "Prüfungen",
+  "kapitel": 14,
+  "min": 32,
+  "datei": "ausbildung-schaffen",
+  "cover": "cover/ausbildung-schaffen.jpg"
  }
 ]
