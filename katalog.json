@@ -2760,5 +2760,14 @@
   "min": 30,
   "datei": "das-auto-selbst-pflegen",
   "cover": "cover/das-auto-selbst-pflegen.jpg"
+ },
+ {
+  "title": "Elektroauto verstehen - Laden, Reichweite, Kosten",
+  "kat": "Sachbücher",
+  "unter": "Auto & Mobilität",
+  "kapitel": 14,
+  "min": 30,
+  "datei": "elektroauto-verstehen",
+  "cover": "cover/elektroauto-verstehen.jpg"
  }
 ]
