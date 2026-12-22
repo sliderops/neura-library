@@ -2544,5 +2544,14 @@
   "min": 34,
   "datei": "pferde-verstehen",
   "cover": "cover/pferde-verstehen.jpg"
+ },
+ {
+  "title": "Pilze kennenlernen - Ein Waldbuch für Anfänger",
+  "kat": "Sachbücher",
+  "unter": "Natur",
+  "kapitel": 12,
+  "min": 24,
+  "datei": "pilze-kennenlernen",
+  "cover": "cover/pilze-kennenlernen.jpg"
  }
 ]
