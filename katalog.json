@@ -2688,5 +2688,14 @@
   "min": 34,
   "datei": "neu-im-job",
   "cover": "cover/neu-im-job.jpg"
+ },
+ {
+  "title": "Abitur-Vorbereitung - Plan, Klausur, mündliche Prüfung",
+  "kat": "Lernbücher / Schule",
+  "unter": "Prüfungen",
+  "kapitel": 14,
+  "min": 33,
+  "datei": "abitur-vorbereitung",
+  "cover": "cover/abitur-vorbereitung.jpg"
  }
 ]
