@@ -2841,5 +2841,14 @@
   "min": 200,
   "datei": "der-screenshot",
   "cover": "cover/der-screenshot.jpg"
+ },
+ {
+  "title": "Das Kontor am Strelasund",
+  "kat": "Romane",
+  "unter": "Historischer Roman",
+  "kapitel": 27,
+  "min": 200,
+  "datei": "das-kontor-am-strelasund",
+  "cover": "cover/das-kontor-am-strelasund.jpg"
  }
 ]
