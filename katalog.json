@@ -2463,5 +2463,14 @@
   "min": 32,
   "datei": "gebrauchtwagen-kaufen",
   "cover": "cover/gebrauchtwagen-kaufen.jpg"
+ },
+ {
+  "title": "Deine Rechte als Kunde - Kaufen, umtauschen, kündigen",
+  "kat": "Sachbücher",
+  "unter": "Recht im Alltag",
+  "kapitel": 14,
+  "min": 33,
+  "datei": "deine-rechte-als-kunde",
+  "cover": "cover/deine-rechte-als-kunde.jpg"
  }
 ]
