@@ -2922,5 +2922,14 @@
   "min": 300,
   "datei": "tanztee-um-drei",
   "cover": "cover/tanztee-um-drei.jpg"
+ },
+ {
+  "title": "Die Suppe meiner Mutter",
+  "kat": "Romane",
+  "unter": "Familienroman",
+  "kapitel": 80,
+  "min": 301,
+  "datei": "die-suppe-meiner-mutter",
+  "cover": "cover/die-suppe-meiner-mutter.jpg"
  }
 ]
