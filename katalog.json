@@ -2976,5 +2976,14 @@
   "min": 300,
   "datei": "zehn-meter",
   "cover": "cover/zehn-meter.jpg"
+ },
+ {
+  "title": "Gewählt ist gewählt",
+  "kat": "Romane",
+  "unter": "Humor & Satire",
+  "kapitel": 55,
+  "min": 303,
+  "datei": "gewaehlt-ist-gewaehlt",
+  "cover": "cover/gewaehlt-ist-gewaehlt.jpg"
  }
 ]
