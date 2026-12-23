@@ -2868,5 +2868,14 @@
   "min": 35,
   "datei": "fuehrerschein-theorie",
   "cover": "cover/fuehrerschein-theorie.jpg"
+ },
+ {
+  "title": "Leitstelle",
+  "kat": "Romane",
+  "unter": "Thriller",
+  "kapitel": 42,
+  "min": 302,
+  "datei": "leitstelle",
+  "cover": "cover/leitstelle.jpg"
  }
 ]
