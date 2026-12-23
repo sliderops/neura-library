@@ -2967,5 +2967,14 @@
   "min": 310,
   "datei": "das-dorf-ohne-echo",
   "cover": "cover/das-dorf-ohne-echo.jpg"
+ },
+ {
+  "title": "Zehn Meter",
+  "kat": "Romane",
+  "unter": "Jugendroman",
+  "kapitel": 57,
+  "min": 300,
+  "datei": "zehn-meter",
+  "cover": "cover/zehn-meter.jpg"
  }
 ]
