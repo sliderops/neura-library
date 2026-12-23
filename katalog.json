@@ -2699,15 +2699,6 @@
   "cover": "cover/abitur-vorbereitung.jpg"
  },
  {
-  "title": "Führerschein-Theorie Klasse B - Verstehen statt auswendig lernen",
-  "kat": "Lernbücher / Schule",
-  "unter": "Prüfungen",
-  "kapitel": 14,
-  "min": 34,
-  "datei": "fuehrerschein-theorie",
-  "cover": "cover/fuehrerschein-theorie.jpg"
- },
- {
   "title": "Ausbildung schaffen - Berichtsheft, Berufsschule, Abschlussprüfung",
   "kat": "Lernbücher / Schule",
   "unter": "Prüfungen",
@@ -2868,5 +2859,14 @@
   "min": 28,
   "datei": "mieten-ohne-streit",
   "cover": "cover/mieten-ohne-streit.jpg"
+ },
+ {
+  "title": "Führerschein-Theorie Klasse B - Verstehen statt auswendig lernen",
+  "kat": "Lernbücher / Schule",
+  "unter": "Prüfungen",
+  "kapitel": 14,
+  "min": 35,
+  "datei": "fuehrerschein-theorie",
+  "cover": "cover/fuehrerschein-theorie.jpg"
  }
 ]
