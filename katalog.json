@@ -2886,5 +2886,14 @@
   "min": 302,
   "datei": "der-aufzug",
   "cover": "cover/der-aufzug.jpg"
+ },
+ {
+  "title": "Die Schöffin",
+  "kat": "Romane",
+  "unter": "Krimi",
+  "kapitel": 73,
+  "min": 301,
+  "datei": "die-schoeffin",
+  "cover": "cover/die-schoeffin.jpg"
  }
 ]
