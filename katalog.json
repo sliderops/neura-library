@@ -2940,5 +2940,14 @@
   "min": 302,
   "datei": "windpacht",
   "cover": "cover/windpacht.jpg"
+ },
+ {
+  "title": "Erde unter Glas",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 64,
+  "min": 307,
+  "datei": "erde-unter-glas",
+  "cover": "cover/erde-unter-glas.jpg"
  }
 ]
