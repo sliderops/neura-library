@@ -2825,15 +2825,6 @@
   "cover": "cover/der-verein-zur-rettung-der-parkbank.jpg"
  },
  {
-  "title": "Familie Krause macht Urlaub - Zwölf heitere Katastrophen",
-  "kat": "Romane",
-  "unter": "Humor & Satire",
-  "kapitel": 14,
-  "min": 38,
-  "datei": "familie-krause-macht-urlaub",
-  "cover": "cover/familie-krause-macht-urlaub.jpg"
- },
- {
   "title": "Der Screenshot",
   "kat": "Romane",
   "unter": "Jugendroman",
@@ -2868,5 +2859,14 @@
   "min": 200,
   "datei": "die-schaffnerin-von-linie-3",
   "cover": "cover/die-schaffnerin-von-linie-3.jpg"
+ },
+ {
+  "title": "Familie Krause macht Urlaub - Zwölf heitere Katastrophen",
+  "kat": "Romane",
+  "unter": "Humor & Satire",
+  "kapitel": 14,
+  "min": 59,
+  "datei": "familie-krause-macht-urlaub",
+  "cover": "cover/familie-krause-macht-urlaub.jpg"
  }
 ]
