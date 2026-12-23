@@ -2877,5 +2877,14 @@
   "min": 302,
   "datei": "leitstelle",
   "cover": "cover/leitstelle.jpg"
+ },
+ {
+  "title": "Der Aufzug",
+  "kat": "Romane",
+  "unter": "Gegenwartsroman",
+  "kapitel": 44,
+  "min": 302,
+  "datei": "der-aufzug",
+  "cover": "cover/der-aufzug.jpg"
  }
 ]
