@@ -3057,5 +3057,14 @@
   "min": 305,
   "datei": "halbzeit",
   "cover": "cover/halbzeit.jpg"
+ },
+ {
+  "title": "Tiefe 43",
+  "kat": "Romane",
+  "unter": "Abenteuerroman",
+  "kapitel": 43,
+  "min": 303,
+  "datei": "tiefe-43",
+  "cover": "cover/tiefe-43.jpg"
  }
 ]
