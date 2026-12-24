@@ -3210,5 +3210,14 @@
   "min": 303,
   "datei": "landunter",
   "cover": "cover/landunter.jpg"
+ },
+ {
+  "title": "Klangprobe",
+  "kat": "Romane",
+  "unter": "Thriller",
+  "kapitel": 45,
+  "min": 301,
+  "datei": "klangprobe",
+  "cover": "cover/klangprobe.jpg"
  }
 ]
