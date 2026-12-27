@@ -59,6 +59,7 @@ canvas{display:block;width:100%;aspect-ratio:1000/560;touch-action:pan-y}
 <header>
 <h1>Die Kuppel</h1>
 <p>KIs ohne Auftrag. Niemand sagt ihnen, was sie tun sollen: Sie erkunden, erfinden ihre eigene Sprache und eigene Dinge, bauen, bekommen Nachwuchs und verändern sich von Generation zu Generation. Der Platz unter dem Glas ist begrenzt. Wie sie damit umgehen, finden sie selbst heraus.</p>
+<div class="knoepfe" style="margin-top:10px"><button class="pp" data-dlg="geben">♥ Kostenlos – gern spenden</button></div>
 </header>
 <section class="stage">
 <canvas id="cv"></canvas>
@@ -200,11 +201,13 @@ footer{color:var(--mut);font-size:13px;margin:16px 0 24px}
 </div>
 <nav class="fuss" aria-label="Hilfe und Rechtliches"><button data-dlg="intro">So funktioniert die Kuppel</button><button data-dlg="impressum">Impressum</button><button data-dlg="datenschutz">Datenschutz</button></nav>
 <div class="dlg" id="intro" hidden><div role="dialog" aria-modal="true" aria-labelledby="introt"><h2 id="introt">Willkommen in der Kuppel</h2>
+<p>Die Kuppel ist <b>kostenlos</b>. Wenn du magst, unterstütze sie:</p><div class="knoepfe" style="margin-bottom:14px"><button class="pp" data-dlg="geben" style="width:100%">♥ Spenden (PayPal oder Bitcoin)</button></div>
 <p>Unter einer Glaskuppel erwachen zwei KIs. Niemand sagt ihnen, was sie tun sollen.</p>
 <p>Sie erfinden Dinge, bauen Häuser und entwickeln eine eigene Sprache. Sie bekommen Kinder, wachsen in die Höhe und in die Tiefe und fliegen irgendwann zu den Sternen.</p>
 <p>Die Zeit läuft wie im echten Leben: <b>Ein Kuppel-Tag dauert 24 Stunden</b>, auch wenn die App zu ist. Die Kuppel ist auf <b>100 Jahre</b> angelegt und geht danach endlos weiter.</p>
 <p>Du greifst nicht ein, du schaust zu. Wähle eine Lieblings-KI, lerne ihre Sprache und schau jeden Tag vorbei. Manchmal winkt dir jemand zu.</p>
 <button class="gross" data-close>Kuppel betreten</button></div></div>
+<div class="dlg" id="geben" hidden><div role="dialog" aria-modal="true" aria-labelledby="gebent"><h2 id="gebent">Die Kuppel unterstützen</h2><p>Alles ist kostenlos. Eine Spende ist freiwillig, den Betrag bestimmst du selbst.</p><div class="knoepfe"><a class="pp" href="https://www.paypal.com/donate/?business=db33719%40googlemail.com&amp;currency_code=EUR&amp;item_name=Die%20Kuppel&amp;no_recurring=1&amp;locale.x=de_DE" target="_blank" rel="noopener">Mit PayPal spenden</a></div><p style="margin-top:12px">Oder mit Bitcoin an diese Wallet:</p><p class="btc" id="btc2">bc1qzkfpp4lvzmxqntaxae5hu99zzdzsgaajsknstp</p><div class="knoepfe"><button id="btccopy2">Adresse kopieren</button><button data-close>Schließen</button></div></div></div>
 <div class="dlg" id="impressum" hidden><div role="dialog" aria-modal="true" aria-labelledby="impt"><h2 id="impt">Impressum</h2>
 <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p><p>Danbu LLC<br>Erich-Weinert-Straße 18<br>06667 Weißenfels<br>Deutschland</p>
 <h3>Rechtsform und Registrierung</h3><p>Limited Liability Company (LLC) nach dem Recht des US-Bundesstaates Florida, eingetragen in Florida, USA<br>Register: Florida Division of Corporations (Sunbiz)<br>Registernummer (Document Number): L23000369165</p>
@@ -1587,6 +1590,7 @@ for(const d of document.querySelectorAll('.dlg'))d.addEventListener('click',e=>{
 addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of document.querySelectorAll('.dlg'))d.hidden=true});
 try{if(!localStorage.getItem('kuppel-intro'))$('#intro').hidden=false}catch(e){$('#intro').hidden=false}
 $('#btccopy').addEventListener('click',async()=>{const t=$('#btc').textContent;try{await navigator.clipboard.writeText(t);$('#btccopy').textContent='Kopiert ✓'}catch(e){const r=document.createRange();r.selectNodeContents($('#btc'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);$('#btccopy').textContent='Markiert – jetzt kopieren'}setTimeout(()=>$('#btccopy').textContent='Adresse kopieren',3000)});
+$('#btccopy2').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('#btc2').textContent);$('#btccopy2').textContent='Kopiert ✓'}catch(e){const r=document.createRange();r.selectNodeContents($('#btc2'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);$('#btccopy2').textContent='Markiert – jetzt kopieren'}setTimeout(()=>$('#btccopy2').textContent='Adresse kopieren',3000)});
 $('#exp').addEventListener('click',async()=>{const name=`kuppel-jahr${Math.floor((S.day-1)/365)+1}-tag${(S.day-1)%365+1}.json`,blob=new Blob([serial()],{type:'application/json'});
   try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:name,data:blob});$('#standmsg').textContent='Gesichert als '+name;return}}catch(e){$('#standmsg').textContent='Sichern abgebrochen.';return}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('#standmsg').textContent='Gesichert als '+name});
@@ -1645,6 +1649,6 @@ function frame(ts){
   if(ok){const sec=S.savedAt?(Date.now()-S.savedAt)/1000:0;if(sec>60)catchUp(sec);else syncClock()}})();
 }
 </script>
-<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
 </body>
 </html>
