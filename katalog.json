@@ -968,7 +968,7 @@
   "unter": "Krimi",
   "kapitel": 31,
   "min": 299,
-  "datei": "altlast-band-6",
+  "datei": "altlast-band-6", "amazon": "B0HW9JYT8J",
   "cover": "cover/altlast-band-6.jpg"
  },
  {
@@ -977,7 +977,7 @@
   "unter": "Krimi",
   "kapitel": 31,
   "min": 349,
-  "datei": "firn-band-7",
+  "datei": "firn-band-7", "amazon": "B0HWB471J4",
   "cover": "cover/firn-band-7.jpg"
  },
  {
@@ -986,7 +986,7 @@
   "unter": "Krimi",
   "kapitel": 31,
   "min": 375,
-  "datei": "stauwasser-band-8",
+  "datei": "stauwasser-band-8", "amazon": "B0HX2CJS1G",
   "cover": "cover/stauwasser-band-8.jpg"
  },
  {
@@ -995,7 +995,7 @@
   "unter": "Krimi",
   "kapitel": 31,
   "min": 342,
-  "datei": "spaetfrost-band-9",
+  "datei": "spaetfrost-band-9", "amazon": "B0HX2P1GJ5",
   "cover": "cover/spaetfrost-band-9.jpg"
  },
  {
@@ -2102,7 +2102,8 @@
   "kapitel": 15,
   "min": 45,
   "datei": "der-kleine-bagger-und-die-nacht",
-  "cover": "cover/der-kleine-bagger-und-die-nacht.jpg"
+  "cover": "cover/der-kleine-bagger-und-die-nacht.jpg",
+  "hoerbuch": 77
  },
  {
   "title": "Lotta und der Mondspaziergang",
