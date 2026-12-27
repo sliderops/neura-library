@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Stimmtest</title>
+<style>body{font:18px/1.5 system-ui,sans-serif;background:#111827;color:#f3eee2;margin:0;padding:20px;max-width:34em}button{font:inherit;font-weight:700;width:100%;padding:16px;border:0;border-radius:12px;background:#f2b84b;color:#111;margin:12px 0}button:disabled{opacity:.5}#stand{min-height:5em;white-space:pre-line}small{opacity:.7}blockquote{margin:12px 0;opacity:.85}</style>
+<script type="importmap">{"imports":{"onnxruntime-web":"https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.webgpu.bundle.min.mjs"}}</script>
+</head><body>
+<h1>Stimmtest</h1>
+<p>Die Vorlesestimme wird direkt auf deinem Handy erzeugt. Beim ersten Mal werden <b>etwa 380 MB</b> von huggingface.co geladen, bitte nur im WLAN. Die Seite dabei offen lassen.</p>
+<blockquote id="text">Friedhelm Bause hatte eine Genehmigung. Jedenfalls so gut wie. Im März hatte er beim Kreis angerufen. Eine Frau mit sehr ruhiger Stimme hatte ihm erklärt, dass man für die Suche eine Erlaubnis brauche.</blockquote>
+<button id="los">Laden und vorlesen</button>
+<p id="stand"></p>
+<p><small>Künstlich erzeugte Stimme (Supertonic 3).</small></p>
+<script type="module">
+const $ = id => document.getElementById(id);
+const sag = t => { $('stand').textContent = t; };
+const M = new URLSearchParams(location.search).get('basis') === 'lokal' && location.hostname === 'localhost' ? '/modell' : 'https://huggingface.co/Supertone/supertonic-3/resolve/main';
+const ton = new Audio(); let geladen = null;
+function wav(daten, rate) {
+  const v = new DataView(new ArrayBuffer(44 + daten.length * 2)), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + daten.length * 2, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, daten.length * 2, true);
+  daten.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 32767, true));
+  return URL.createObjectURL(new Blob([v], { type: 'audio/wav' }));
+}
+async function laden() {
+  const h = await import('./helper.js'), { stand } = await import('./holen.js');
+  const ort = await import('onnxruntime-web'); ort.env.wasm.wasmPaths = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/';
+  stand.melden = () => sag('Lade Stimme: ' + Math.round(stand.bytes / 1e6) + ' von etwa 399 MB');
+  let weg = 'WebGPU (schnell)', t;
+  try {
+    if (!navigator.gpu || !(await navigator.gpu.requestAdapter())) throw new Error('kein WebGPU');
+    t = await h.loadTextToSpeech(M + '/onnx', { executionProviders: ['webgpu'] });
+  } catch (e) { weg = 'Prozessor (langsamer)'; stand.bytes = 0; t = await h.loadTextToSpeech(M + '/onnx', { executionProviders: ['wasm'] }); }
+  const stil = await h.loadVoiceStyle([M + '/voice_styles/F5.json']);
+  return { tts: t.textToSpeech, stil, weg };
+}
+$('los').onclick = async () => {
+  $('los').disabled = true;
+  ton.src = wav(new Float32Array(800), 8000); ton.play().catch(() => {});
+  try {
+    sag('Einen Moment …');
+    geladen = geladen || await laden();
+    const { tts, stil, weg } = geladen, saetze = $('text').textContent.match(/[^.!?]+[.!?]/g), fertig = [];
+    let rechnen = 0, dauer = 0, laeuft = false, i = 0;
+    const spiele = () => { if (laeuft || i >= fertig.length) return; laeuft = true; ton.src = fertig[i++]; ton.playbackRate = 0.8; ton.preservesPitch = true; ton.onended = () => { laeuft = false; spiele(); }; ton.play().catch(() => { laeuft = false; i--; }); };
+    for (const [n, satz] of saetze.entries()) {
+      sag('Erzeuge Satz ' + (n + 1) + ' von ' + saetze.length + ' …');
+      const t0 = performance.now();
+      const r = await tts.call(satz.trim(), 'de', stil, 5, 1.0, 0.3);
+      rechnen += (performance.now() - t0) / 1000; dauer += r.wav.length / tts.sampleRate / 0.8;
+      fertig.push(wav(r.wav, tts.sampleRate)); spiele();
+    }
+    const q = rechnen / dauer;
+    sag('Fertig.\nTechnik: ' + weg + '\n' + Math.round(rechnen) + ' Sekunden Rechnen für ' + Math.round(dauer) + ' Sekunden Ton.\n' + (q < 0.8 ? 'Schnell genug zum Vorlesen: JA' : q < 1 ? 'Schnell genug: KNAPP' : 'Schnell genug: NEIN, es gäbe Pausen'));
+    $('los').textContent = 'Noch einmal vorlesen';
+  } catch (e) { sag('Das hat nicht geklappt: ' + (e.message || e) + '\nBitte mach davon ein Bildschirmfoto.'); }
+  $('los').disabled = false;
+};
+</script>
+</body></html>
