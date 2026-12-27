@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Die Kuppel</title>
+<meta name="description" content="KIs unter einer Glaskuppel erfinden, bauen und entwickeln eine eigene Sprache. Kostenlos zuschauen, ohne Anmeldung.">
+<meta name="theme-color" content="#0e1820">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="claude:search" content="Eine Simulation zweier KI-Wesen in einer Glaskuppel, die ohne jede Vorgabe die Umgebung erkunden, miteinander reden, eigene Wörter bilden, Dinge erfinden und Gebäude bauen. Man schaut ihnen bei Tag und Nacht zu, kann die Zeit beschleunigen und sieht im Tagebuch und im Erfindungsbaum, wie sie sich entwickeln. Ähnlich einem kleinen Evolutions- oder Zivilisationsspiel zum Zuschauen.">
+
+
+
+<style>
+:root{color-scheme:dark;--bg:#0d1a1c;--card:#142629;--line:#223a3e;--ink:#e8efe9;--mut:#93aba5;--ilo:#4fd1e8;--vesk:#ff7a59}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Sora,Inter,sans-serif;font-weight:600;line-height:1.05;margin:0}
+main{max-width:1240px;margin:0 auto;padding:16px}
+button{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 16px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--ilo);outline-offset:2px}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<div class="catch" id="catch" hidden><div style="display:grid;gap:14px;justify-items:center"><span id="ctxt"></span><button id="cstop" hidden>Abbrechen</button></div></div>
+<div class="recap" id="recap" hidden><div id="recapc"></div></div>
+<style>
+header{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin:8px 0 14px}
+header h1{font-size:clamp(32px,6vw,48px)}
+header p{margin:0;color:var(--mut);max-width:60ch}
+.stage{position:relative;border-radius:16px;overflow:hidden;background:#0a1416}
+canvas{display:block;width:100%;aspect-ratio:1000/560;touch-action:pan-y}
+@media(max-width:600px){.stage .hud span{font-size:12px;padding:3px 8px}.stage .hud{position:static;padding:6px;gap:4px}}
+.hud{position:absolute;left:12px;top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.stage canvas{cursor:zoom-in}.stage.big canvas{cursor:grab;touch-action:none}
+.stage.big{position:fixed;inset:0;z-index:50;border-radius:0;display:flex;align-items:center;justify-content:center;background:#03050b}
+.stage.big canvas{width:min(100vw,calc(100vh*1000/560));max-height:100vh}.stage.big .wavo{top:auto;bottom:90px}.stage.big .hud{position:absolute;left:0;right:0;bottom:12px;top:auto;justify-content:center}.stage.big canvas{flex:none}
+.wavo{position:absolute;left:50%;transform:translateX(-50%);bottom:auto;top:calc(min(100%,(100vw - 32px)*.56) - 52px);z-index:6;background:rgba(255,209,102,.95);color:#13201c;border:0;font-weight:700;padding:0 14px;min-height:40px;border-radius:99px;white-space:nowrap;animation:wv 1s ease-in-out infinite alternate}@keyframes wv{to{transform:translateX(-50%) scale(1.06)}}
+.navo{position:absolute;left:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:5}.navo button{background:rgba(10,20,22,.75);min-width:40px;min-height:40px;padding:0;font-size:16px}
+.zc{position:absolute;right:10px;top:10px;display:flex;gap:6px}.zc button{background:rgba(10,20,22,.8);min-width:44px;font-size:18px;font-weight:600}
+.tip{margin:6px 0 0;color:var(--mut);font-size:14px}
+.vw button{padding:0 12px}
+.di{align-self:center;font-size:14px;color:var(--mut)}
+.ctl .lock,.ev .lock{opacity:.55}.ctl .lock small{font-size:11px}.tm{align-self:center;font-size:12px;font-weight:600;color:var(--bg);background:#ffd166;border-radius:99px;padding:2px 8px;margin-inline-start:4px}
+.shop{background:var(--card);border:1px solid #ffd166;border-radius:14px;padding:12px 16px;margin:-8px 0 20px}.shop p{margin:4px 0 10px;color:var(--mut)}
+.hud span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:calc(100vw - 40px);background:rgba(10,20,22,.92);padding:4px 10px;border-radius:99px;font-size:14px;font-weight:600}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px}
+.ctl .sp{display:flex;gap:4px}
+.ctl .sp button{padding:0 12px}
+.ctl #reset{margin-inline-start:auto}
+.dn{display:flex;align-items:center;gap:10px;margin:-8px 0 20px}.dn span{font-weight:600}.dn button:disabled{opacity:.35}
+</style>
+<header>
+<h1>Die Kuppel</h1>
+<p>KIs ohne Auftrag. Niemand sagt ihnen, was sie tun sollen: Sie erkunden, erfinden ihre eigene Sprache und eigene Dinge, bauen, bekommen Nachwuchs und verändern sich von Generation zu Generation. Der Platz unter dem Glas ist begrenzt. Wie sie damit umgehen, finden sie selbst heraus.</p>
+</header>
+<section class="stage">
+<canvas id="cv"></canvas>
+<div class="hud"><span id="clock"></span><span id="cnt"></span></div>
+<div class="pvbar" id="pvbar" hidden><button id="pvback">← Heimat</button></div>
+<button class="wavo" id="wavo" hidden></button>
+<div class="navo"><button data-nav="vu" aria-label="Höher">▲</button><button data-nav="vd2" aria-label="Tiefer">▼</button></div>
+<div class="zc" id="zc" hidden><button id="zout" aria-label="Verkleinern">−</button><button id="zin" aria-label="Vergrößern">+</button><button id="zx" aria-label="Großansicht schließen">✕</button></div>
+</section>
+<div class="ctl vw" id="vw" hidden style="margin:10px 0 6px"><span style="align-self:center;font-weight:600">Ansicht</span><button id="vt" data-v="home">Kuppel</button><button id="vst" data-v="st">Raumstation</button><button id="vg" data-v="gal">Galaxien</button><button id="vu" aria-label="Höher">▲</button><button id="vd2" aria-label="Tiefer">▼</button></div>
+<p class="tip">Tippe aufs Bild für die Großansicht, auf eine KI, um ihr zu folgen. Mit ▲ ▼ geht es hinauf ins All oder hinab in die Tiefe.</p>
+<div class="ctl">
+<button id="play" aria-pressed="false">Pause</button>
+<div class="sp" id="speed"></div><span id="dayinfo" class="di"></span>
+<button id="reset">Neu starten</button>
+</div>
+<div class="shop" id="shop" hidden><b>Tempo-Paket</b><p>Lass die Zeit in deiner Kuppel schneller laufen, bis zu 1 Kuppel-Tag pro Minute. In der App als einmaliger Kauf erhältlich.</p><button id="shopx">Schließen</button></div>
+<div class="ev" id="jump" hidden><span>Zeitsprung</span><button data-j="1" id="j1">+1 Tag <small>einmal täglich</small></button></div>
+<div class="ev" id="ffw" hidden><span>Vorspulen (Test)</span><button data-d="1">+1 Tag</button><button data-d="7">+1 Woche</button><button data-d="30">+1 Monat</button><button data-d="365">+1 Jahr</button><button data-d="1825">+5 Jahre</button><button data-d="3650">+10 Jahre</button></div>
+
+
+
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-bottom:24px}
+.ag{background:var(--card);border-radius:14px;padding:14px 16px;border-top:4px solid var(--c)}
+.agh{display:flex;align-items:baseline;gap:10px;margin-bottom:8px}
+.agh b{font-family:Sora,Inter,sans-serif;font-size:22px;color:var(--c)}
+.agh span{color:var(--mut);font-size:15px}
+.tr{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2.5em;align-items:center;gap:8px;font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--c);transition:width .6s}
+.tr em{font-style:normal;color:var(--mut);text-align:end}
+.ag p{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.ag p.who{margin:-4px 0 8px}
+.agh .fv{margin-inline-start:auto;min-height:36px;padding:0 10px;color:var(--mut)}.agh .fv.on{color:#ffd166;border-color:#ffd166}
+.fcard{border-top-width:6px}.fhint{background:var(--card);border-radius:14px;padding:14px 16px;color:var(--mut)}.fhint b{color:var(--ink)}
+.cl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:8px}.cc{background:var(--card);border-radius:12px;padding:10px 12px;border-left:4px solid #b48cff}.cc small{color:var(--mut)}.cc p{margin:4px 0 0;font-size:14px}.cc .rule{display:inline;color:#ffd166}.cc.next{border-left-color:#ffd166}.cc.q{border-left-color:#4fd1e8}.enterm{min-height:36px;padding:0 10px;font-size:13px;margin:2px 0}
+.gchips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}.gch{flex:none;min-height:38px;padding:0 12px;font-size:14px}.gch small{color:var(--mut)}.gch[aria-pressed=true] small{color:inherit}
+.gmap{width:100%;display:block;border-radius:14px;margin:6px 0 12px}.gmap .gp{cursor:pointer}.gsum{margin:0;color:var(--mut)}
+.plist{list-style:none;padding:0;margin:0;display:grid;gap:8px}.pc{background:var(--card);border-radius:12px;border-left:4px solid var(--c);padding:8px 10px}
+.pc summary,.pc>.pi+div{list-style:none}.pc summary{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;cursor:pointer;align-items:center}.pc summary::-webkit-details-marker{display:none}
+.pc>li,.pc{display:block}.pc:first-child{display:grid;grid-template-columns:110px minmax(0,1fr);gap:10px;align-items:center}
+.pi svg{width:110px;height:auto;display:block;border-radius:8px}.pc b{font-size:16px}.pc small{color:var(--mut)}.pc p{margin:2px 0;font-size:14px}.pc .pl{color:var(--mut)}.pd{padding:8px 2px 2px;font-size:14px}.pd ul{padding-left:18px;margin:6px 0 0;color:var(--mut)}
+.pvbar{position:absolute;right:10px;bottom:10px}.pvbar button{background:rgba(10,20,22,.92);border-color:#ffd166;font-weight:600}
+.pd .enter{margin:2px 0 8px;border-color:#ffd166}
+.fbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.flog{list-style:none;padding:0;margin:0;font-size:14px}.flog li{padding:4px 0;border-top:1px solid var(--line)}.flog time{color:var(--mut);margin-inline-end:8px;font-size:13px}
+.ev{display:flex;flex-wrap:wrap;gap:8px;margin:-8px 0 20px;align-items:center}.ev span{font-weight:600}.ev button:disabled{opacity:.4}
+.chips li small{color:var(--mut)}
+.lang{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;margin-bottom:24px}
+.lcard{background:var(--card);border-radius:14px;padding:14px 16px}.lcard h3{margin:0 0 8px}.lcard h3 small{font-weight:600;color:var(--mut);font-size:14px}.lh{margin:0 0 8px;color:var(--mut);font-size:14px}
+.lcard input,.lcard textarea{width:100%;font:16px Inter,sans-serif;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px}
+.dict{list-style:none;padding:0;margin:0;max-height:380px;overflow-y:auto}.dict li{border-top:1px solid var(--line);padding:6px 0;font-size:15px}.dict summary{cursor:pointer;min-height:32px}.dict small{color:var(--mut)}.dict .hist{margin:4px 0 2px 12px;font-size:13px;color:var(--mut)}
+.qq{font-size:18px;margin:4px 0 10px}.qo{display:grid;grid-template-columns:1fr 1fr;gap:8px}.qo button{min-height:48px}.qo .ok{background:#2f7d3d;border-color:#2f7d3d}.qo .bad{background:#8a2f2f;border-color:#8a2f2f}.qf{margin:10px 0 0;font-weight:600}
+.wtap{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.wtap button{min-height:36px;padding:0 10px;font-size:14px}#reply{margin-top:10px}#reply p{margin:4px 0}
+.recap{position:fixed;inset:0;z-index:60;background:rgba(3,5,11,.75);display:flex;align-items:center;justify-content:center;padding:16px}.recap>div{background:var(--card);border-radius:16px;max-width:520px;width:100%;max-height:90vh;overflow-y:auto;padding:18px 20px;border-top:6px solid #ffd166}
+.recap h2{font-size:26px;margin-bottom:6px}.recap .st{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}.recap .st div{background:var(--bg);border-radius:10px;padding:8px 10px}.recap .st b{display:block;font-size:22px}.recap ul{padding-left:18px;margin:6px 0 14px}.recap li{margin:4px 0}#recapx{position:sticky;bottom:-18px;margin-bottom:-18px;box-shadow:0 -10px 16px var(--card)}
+.catch{position:fixed;inset:0;z-index:61;background:rgba(3,5,11,.85);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.sols{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px}.sols li{background:var(--card);border-radius:10px;padding:8px 12px;border-left:4px solid var(--c)}.sols li b{font-size:15px}.sols li small{display:block;color:var(--mut);font-size:13px}.sols .st{float:right;font-size:13px;font-weight:600}.sols .no{opacity:.55}
+</style>
+<section>
+<h2 style="font-size:24px;margin-bottom:6px">Kosmos</h2><div id="cos" style="margin-bottom:24px"></div>
+<h2 style="font-size:24px;margin-bottom:6px">Galaxie</h2><div id="gal" style="margin-bottom:24px"></div>
+<h2 style="font-size:24px;margin-bottom:10px">Deine Lieblings-KI</h2><div id="fav" style="margin-bottom:24px"></div>
+<h2 id="gh" style="font-size:24px;margin-bottom:4px">Die Gruppe</h2><p id="dlab" style="margin:0 0 4px;color:var(--mut)"></p><p id="extra" style="margin:0 0 10px"></p>
+<div class="grid" id="ags"></div>
+</section>
+
+<style>
+.inv{list-style:none;padding:0;margin:0 0 24px;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.inv li{background:var(--card);border-radius:10px;padding:8px 10px;border-left:4px solid var(--c,var(--line))}
+.inv li b{display:block;font-size:15px}
+.inv li small{display:block;color:var(--mut);font-size:13px;line-height:1.35}
+.inv li.u{opacity:.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 24px;padding:0;list-style:none}
+.chips li{background:var(--card);border-radius:99px;padding:4px 12px;font-size:14px;border:1px solid var(--line)}
+.chips li.e{color:var(--mut);border-style:dashed}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 24px}
+h3{font-size:17px;margin:0 0 8px}
+</style>
+<section>
+<h2 style="font-size:24px;margin-bottom:6px">Ihre Lösungen für den Platzmangel</h2>
+<p style="color:var(--mut);margin:0 0 10px;max-width:70ch">Nichts davon ist vorgegeben. Wenn es eng wird, beraten sich die KIs, entwickeln aus ihren Erfindungen eigene Ideen, probieren sie aus und behalten nur, was funktioniert.</p>
+<ul class="sols" id="sols"></ul>
+</section>
+<section>
+<h2 style="font-size:24px;margin-bottom:10px">Erfindungen <small id="age" style="font:600 15px Inter,sans-serif;color:var(--mut)"></small></h2>
+<ul class="inv" id="inv"></ul>
+<p id="more" style="color:var(--mut);margin:-14px 0 24px;font-size:14px"></p>
+
+</section>
+
+<style>
+.log{list-style:none;padding:0;margin:0;background:var(--card);border-radius:14px;max-height:420px;overflow-y:auto}
+.log li{padding:8px 14px;border-bottom:1px solid var(--line);border-left:4px solid var(--c,transparent);font-size:15px}
+.log li.s{font-weight:600}
+.log li.day{background:var(--line);font-weight:600;font-size:14px;padding:5px 14px;position:sticky;top:0}
+.arch{margin-top:10px;background:var(--card);border-radius:14px;padding:4px 14px}.arch summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}.arch ul{list-style:none;padding:0;margin:0 0 10px;max-height:360px;overflow-y:auto}.arch li{padding:6px 0;border-top:1px solid var(--line);font-size:14px}.arch small{display:block;color:var(--mut)}
+.log time{color:var(--mut);font-size:13px;margin-inline-end:8px;white-space:nowrap}
+footer{color:var(--mut);font-size:13px;margin:16px 0 24px}
+</style>
+<section>
+<h2 style="font-size:24px;margin-bottom:6px">Ihre eigene Sprache <small id="wcount" style="font:600 15px Inter,sans-serif;color:var(--mut)"></small></h2>
+<p style="color:var(--mut);margin:0 0 4px;max-width:70ch">Jede KI hat eigene Laute und Wörter. Beim Reden übernehmen sie Wörter voneinander, verhören sich, verändern sie und erfinden neue Laute. Angezeigt wird das Wort, das die meisten benutzen.</p>
+<p id="snd" style="margin:0 0 10px;font-weight:600"></p>
+<div class="lang">
+<div class="lcard"><h3>Wörterbuch</h3><input id="q" type="search" placeholder="Suchen: deutsch oder in ihrer Sprache" aria-label="Wörterbuch durchsuchen"><ul class="dict" id="words"></ul></div>
+<div class="lcard"><h3>Sprache lernen <small id="qscore"></small></h3><div id="quiz"></div></div>
+<div class="lcard"><h3>Signal an die Kuppel</h3><p class="lh">Du kannst nicht eingreifen, nur ein Signal ans Glas schicken. Die KIs entscheiden selbst, ob sie es beachten und ob sie antworten.</p>
+<div class="wtap" id="wtap"></div><textarea id="msg" rows="2" placeholder="z. B. Sästho kerky!"></textarea><button id="send">An die Kuppel senden</button><div id="reply"></div></div>
+</div>
+</section>
+<section>
+<h2 style="font-size:24px;margin-bottom:10px">Tagebuch <small style="font:600 15px Inter,sans-serif;color:var(--mut)">die letzten 3 Tage</small></h2>
+<ul class="log" id="log"></ul>
+<details class="arch"><summary id="archn">Archiv</summary><ul id="arch"></ul></details>
+</section>
+<style>
+.unter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:28px 0 10px}
+.unter section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.unter h2{font-size:22px;margin-bottom:8px}.unter p{margin:0 0 10px}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px}
+.pp{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;background:#ffc439;color:#13201c;font-weight:700;text-decoration:none}
+.btc{font:13px/1.4 ui-monospace,Menlo,monospace;word-break:break-all;background:var(--bg);border-radius:10px;padding:8px 10px;margin:0 0 8px}
+.fuss{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 4px}.fuss button{background:none;border:0;padding:0;min-height:32px;color:var(--mut);text-decoration:underline;cursor:pointer;font:inherit}
+.dlg{position:fixed;inset:0;z-index:80;background:rgba(5,10,16,.72);display:grid;place-items:center;padding:16px}.dlg[hidden]{display:none}
+.dlg>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px;max-width:560px;width:100%;max-height:88vh;overflow:auto}
+.dlg h2{font-size:26px;margin-bottom:10px}.dlg h3{margin:14px 0 4px;font-size:17px}.dlg p{margin:0 0 8px}
+#intro h2{font-size:34px}#intro .gross{min-height:52px;font-size:18px;width:100%;margin-top:10px}
+.merk{position:fixed;left:12px;right:12px;bottom:12px;max-width:460px;margin:auto;z-index:40;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 8px 30px rgba(0,0,0,.45)}.merk[hidden]{display:none}.merk p{margin:0 0 10px}
+</style>
+<div class="merk" id="merk" hidden role="status"><p>Deine Kuppel wächst. Sichere sie als Datei, damit sie nicht verloren geht.</p><div class="knoepfe"><button id="merkja">Jetzt sichern</button><button id="merkspaeter">Später</button></div></div>
+<div class="unter">
+<section id="spende"><h2>Die Kuppel ist kostenlos</h2><p>Keine Werbung, keine Käufe. Wenn dir die Kuppel gefällt, kannst du sie freiwillig unterstützen. Jeder Betrag hilft, sie weiterzuentwickeln.</p>
+<div class="knoepfe"><a class="pp" href="https://www.paypal.com/donate/?business=db33719%40googlemail.com&amp;currency_code=EUR&amp;item_name=Die%20Kuppel&amp;no_recurring=1&amp;locale.x=de_DE" target="_blank" rel="noopener">Mit PayPal spenden</a></div>
+<p style="margin-top:12px">Oder mit Bitcoin an diese Wallet:</p><p class="btc" id="btc">bc1qzkfpp4lvzmxqntaxae5hu99zzdzsgaajsknstp</p><button id="btccopy">Adresse kopieren</button></section>
+<section id="stand"><h2>Dein Spielstand</h2><p>Ohne Anmeldung: Die Kuppel speichert automatisch in deinem Browser. Sichere sie ab und zu als Datei, damit sie nicht verloren geht, zum Beispiel vor einem Handywechsel.</p>
+<div class="knoepfe"><button id="exp">Spielstand sichern</button><button id="imp">Spielstand laden</button><input type="file" id="impf" accept=".json,application/json" hidden></div><p id="standmsg" style="color:var(--mut);margin-top:8px"></p></section>
+</div>
+<nav class="fuss" aria-label="Hilfe und Rechtliches"><button data-dlg="intro">So funktioniert die Kuppel</button><button data-dlg="impressum">Impressum</button><button data-dlg="datenschutz">Datenschutz</button></nav>
+<div class="dlg" id="intro" hidden><div role="dialog" aria-modal="true" aria-labelledby="introt"><h2 id="introt">Willkommen in der Kuppel</h2>
+<p>Unter einer Glaskuppel erwachen zwei KIs. Niemand sagt ihnen, was sie tun sollen.</p>
+<p>Sie erfinden Dinge, bauen Häuser und entwickeln eine eigene Sprache. Sie bekommen Kinder, wachsen in die Höhe und in die Tiefe und fliegen irgendwann zu den Sternen.</p>
+<p>Die Zeit läuft wie im echten Leben: <b>Ein Kuppel-Tag dauert 24 Stunden</b>, auch wenn die App zu ist. Die Kuppel ist auf <b>100 Jahre</b> angelegt und geht danach endlos weiter.</p>
+<p>Du greifst nicht ein, du schaust zu. Wähle eine Lieblings-KI, lerne ihre Sprache und schau jeden Tag vorbei. Manchmal winkt dir jemand zu.</p>
+<button class="gross" data-close>Kuppel betreten</button></div></div>
+<div class="dlg" id="impressum" hidden><div role="dialog" aria-modal="true" aria-labelledby="impt"><h2 id="impt">Impressum</h2>
+<p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p><p>Danbu LLC<br>Erich-Weinert-Straße 18<br>06667 Weißenfels<br>Deutschland</p>
+<h3>Rechtsform und Registrierung</h3><p>Limited Liability Company (LLC) nach dem Recht des US-Bundesstaates Florida, eingetragen in Florida, USA<br>Register: Florida Division of Corporations (Sunbiz)<br>Registernummer (Document Number): L23000369165</p>
+<h3>Vertreten durch</h3><p>Daniel Busse</p>
+<h3>Kontakt</h3><p>Telefon: +49 155 65782857<br>Telefon USA: +1 (561) 975-5093<br>E-Mail: info@danbuservicesllc.com</p>
+<h3>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h3><p>Daniel Busse, Anschrift wie oben</p>
+<p>Copyright 2026 Danbu LLC. Alle Rechte vorbehalten.</p><button data-close>Schließen</button></div></div>
+<div class="dlg" id="datenschutz" hidden><div role="dialog" aria-modal="true" aria-labelledby="dst"><h2 id="dst">Datenschutz</h2>
+<p>Die Kuppel läuft vollständig in deinem Browser. Es gibt kein Konto, keine Werbung, keine Analyse-Werkzeuge und keine Cookies. Schriftarten werden nicht von fremden Servern geladen.</p>
+<h3>Spielstand</h3><p>Dein Spielstand wird nur auf deinem Gerät gespeichert (im Browser-Speicher). Er wird nicht an uns übertragen. Du kannst ihn jederzeit löschen, indem du die Website-Daten in deinem Browser entfernst.</p>
+<h3>Hosting</h3><p>Beim Aufruf der Seite verarbeitet der Anbieter des Webservers technisch notwendige Daten wie deine IP-Adresse, um die Seite auszuliefern.</p>
+<h3>Spenden</h3><p>Spenden über PayPal laufen direkt bei PayPal (PayPal (Europe) S.à r.l. et Cie, S.C.A.). Dort gelten die Datenschutzhinweise von PayPal. Bei Bitcoin-Spenden sieht nur das Bitcoin-Netzwerk die Überweisung.</p>
+<h3>Kontakt</h3><p>Verantwortlich: Danbu LLC, vertreten durch Daniel Busse, Erich-Weinert-Straße 18, 06667 Weißenfels, info@danbuservicesllc.com. Du hast das Recht auf Auskunft, Berichtigung, Löschung und Beschwerde bei einer Datenschutz-Aufsichtsbehörde.</p>
+<button data-close>Schließen</button></div></div>
+<footer><span id="saved"></span> Jeder Durchlauf verläuft anders: Nichts ist vorgegeben, nicht einmal die KIs selbst: Namen, Aussehen, Laute und Eigenschaften entstehen bei jedem Start neu und werden an den Nachwuchs vererbt, mit kleinen Veränderungen. Die KIs wählen nach ihren eigenen, sich wandelnden Vorlieben, was sie kombinieren, was sie bauen und was sie wieder abreißen. Die Erfindungen hören nie auf. Was sie wann entdecken, entscheidet der Zufall und wie sich ihre Eigenschaften entwickeln.</footer>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pick=a=>a[Math.random()*a.length|0];
+const shuf=a=>[...a].sort(()=>Math.random()-.5);
+const cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const G=470;
+
+const MATS=[['Stein',120],['Sand',260],['Licht',500],['Wasser',640],['Pflanze',790],['Erz',915]];
+const EXTRA=['Kristall','Pilze','Eis','Holz','Moos','Salz'];
+const MATSET=new Set([...MATS.map(m=>m[0]),...EXTRA]);
+const isMat=m=>MATSET.has(m);
+const DW=1000,KEY='kuppel-v3',LH=68,LAD=470,MAXL=6;
+const LY=l=>l>=100?-130-(l-100)*LH:l>=0?G-l*LH:G+50-l*LH;
+// ---- Verkaufsversion: TESTMODUS=false setzen. Dann gelten nur die Käufe in KAUF.
+const TESTMODUS=/testmodus/.test(location.hash); // Für Daniel: Seite mit #testmodus öffnen
+const KAUF={tempo:true,all:true,galaxie:true,kosmos:true,sprung:true}; // Gratis-Version: alles frei // wird später von der App nach einem Kauf auf true gesetzt
+const hat=k=>TESTMODUS||KAUF[k];
+const PREMIUM=hat('all');
+const SPACE=['Sternenlicht','Kometeneis','Mondgestein','Sonnenwind','Plasma','Nebelgas','Sternenkristall'];
+const LVL=l=>l>=100?S.st[l-100]:l>=0?S.levels[l]:S.cave[-l-1];
+const stCrowd=()=>{const L=S.st.filter(x=>x.p>=1);if(!L.length)return 0;return S.agents.filter(a=>a.hl>=100).reduce((t,x)=>t+(x.body.s??1),0)/(L.reduce((s,x)=>s+capL(x),0)*(S.capMul||1))};
+const CAVE=['Kohle','Kristall','Salz','Gold','Quarz','Silber','Bernstein','Obsidian','Glimmer','Tropfstein','Pilze','Lava'];
+const DIG=new Set(['Computer','Rechner','Netzwerk','Weltmodell','Kristallspeicher','Archiv']);
+function mkCave(d){const w=rnd(380,880),c=cl(500+rnd(-120,120),40+w/2,960-w/2);return{p:0,x0:Math.min(c-w/2,LAD-60),x1:Math.max(c+w/2,LAD+60),l:-d}}
+function lvIds(){return[...S.levels.map((_,i)=>i),...S.cave.map((_,i)=>-(i+1)),...S.st.map((_,i)=>100+i)]}
+function mkLevel(l){const h=l*LH+42,half=Math.sqrt(460*460-h*h)-24;return{p:l?0:1,x0:l?500-half:40,x1:l?500+half:960,l}}
+const capL=L=>(L.x1-L.x0)/40;
+const builtLv=()=>[...S.levels,...S.cave,...S.st].filter(L=>L.p>=1);
+const crowd=()=>S.agents.reduce((t,x)=>t+(x.body.s??1),0)/(builtLv().reduce((s,L)=>s+capL(L),0)*(S.capMul||1));
+const SOL={
+  hoch:{u:1,w:['Etagenbau','Stockwerk','Hochbau'],t:'nach oben bauen: Etagen unter dem Glas'},
+  tief:{u:1,w:['Grabung','Schacht','Tiefbau'],t:'in die Tiefe graben: Höhlen unter dem Boden'},
+  rechner:{u:1,w:['Geistesübertragung','Datenleib','Upload'],t:'den Körper verlassen und im Rechner weiterleben',need:()=>S.digital},
+  eins:{u:1,w:['Verschmelzung','Zweieins','Seelenbund'],t:'zwei KIs verschmelzen zu einer'},
+  schlaf:{u:1,w:['Winterschlaf','Ruhekammer','Schlafzyklus'],t:'abwechselnd für Tage schlafen'},
+  dicht:{w:['Wabenbett','Stapelkammer','Hängenest','Raumfalter'],t:'enger zusammenrücken',r:[.12,.4]},
+  schicht:{w:['Schichtplan','Wachrunde','Tag-Nacht-Wechsel'],t:'in Schichten leben, nicht alle sind gleichzeitig wach',r:[.08,.3]},
+  breit:{w:['Ausleger','Kragboden','Hängeplattform'],t:'Plattformen verbreitern',r:[.08,.25]},
+  klein:{w:['Schrumpfkur','Kleinform','Miniaturisierung'],t:'kleinere Körper für den Nachwuchs',r:[.05,.15]},
+  all:{u:1,w:['Sternenflug','Himmelstor','Raumfahrt'],t:'durch das Glas ins All fliegen: eine Raumstation über der Kuppel',need:()=>PREMIUM&&S.day>=ERA.pad&&Object.values(S.found).some(f=>f.noun==='Rakete'||f.noun==='Kuppelöffner')}};
+const effTxt=i=>SOL[i.e].u?SOL[i.e].t:SOL[i.e].t+(i.e==='klein'?'':` (+${Math.round(i.s*100)} % Platz)`);
+function council(){
+  const cr=crowd(),ads=S.agents.filter(adult);
+  if(ads.length<2||cr<.6&&Math.random()>.12)return;
+  if(S.ideas.some(i=>i.st==='test')||Math.random()>.35+cr*.3)return;
+  const a=ads.reduce((b,x)=>x.tr.k+Math.random()*.4>b.tr.k+Math.random()*.4?x:b);
+  const open=Object.keys(SOL).filter(k=>SOL[k].u?!S.sol[k]&&(!SOL[k].need||SOL[k].need()):true);
+  if(!open.length)return;
+  const e=pick(open),D=SOL[e],kn=[...a.known].filter(x=>!isMat(x));
+  const mod=kn.length?nounOf(wpick(a,kn)).replace(/ \d+\.0$/,''):pick([...a.known]);
+  const name=mod+'-'+pick(D.w),w=speak(a,name);
+  const idea={n:name,w,e,by:a.name,c:a.col,day:S.day,st:D.u?'ok':'test',q:cl(.25+.55*a.tr.k+rnd(-.15,.15),.05,.95),s:D.r?rnd(...D.r):0};
+  S.ideas.push(idea);if(S.ideas.length>60)S.ideas.shift();
+  log(`Versammlung: ${a.name} schlägt „${cap(w)}“ vor (${name}): ${D.t}${D.u?'':' – wird erprobt'}.`,a,1);cnt('idea');
+  if(D.u)S.sol[e]=1;
+  if(e==='all'&&!S.pad){let x=rnd(120,880),i=0;while(i++<40&&(S.builds.some(b=>!b.lv&&Math.abs(b.x-x)<60)||S.nodes.some(n=>!n.lv&&Math.abs(n.x-x)<70)||Math.abs(x-LAD)<60))x=rnd(120,880);S.pad={x};log(`${a.name} baut eine Startrampe. Zum ersten Mal schauen alle nach oben.`,a,1)}
+}
+function judge(){
+  for(const i of S.ideas){if(i.st!=='test'||S.day-i.day<2)continue;
+    if(Math.random()<i.q){i.s/=1+S.ideas.filter(x=>x.st==='ok'&&!SOL[x.e].u).length*.25;i.st='ok';if(i.e==='klein')S.shrink=(S.shrink??.1)+i.s;else S.capMul=(S.capMul||1)*(1+i.s);
+      log(`„${cap(i.w)}“ funktioniert und wird beibehalten.`,null,1)}
+    else{i.st='no';log(`„${cap(i.w)}“ hat nicht geklappt und wird verworfen.`,null)}}
+}
+const TIERS=[
+['Werkzeug','Schale','Seil','Feuer','Krug','Faden','Messer','Farbe','Trommel','Flöte','Matte','Ziegel','Garten','Kette','Pinsel','Korb','Hammer','Netz'],
+['Hütte','Rad','Ofen','Linse','Spiegel','Brücke','Leiter','Glocke','Brunnen','Webstuhl','Schrift','Karte','Laterne','Uhr','Kompass','Turm','Harfe','Floß'],
+['Pumpe','Wasserrad','Teleskop','Kran','Motor','Generator','Lampe','Batterie','Kalender','Rechenbrett','Antenne','Wagen','Druckpresse','Orgel'],
+['Rechner','Roboter','Funkgerät','Computer','Sender','Drohne','Labor','Kraftwerk','Gewächshaus','Sternwarte','Bibliothek'],
+['Maschine','Netzwerk','Rakete','Portal','Archiv','Kristallspeicher','Traumfabrik','Zeitmesser','Resonator','Gedankenleser','Kuppelöffner','Weltmodell','Klangwolke','Schwebebahn','Sternenkarte','Echokammer']];
+const VIS={Feuer:'Feuer',Ofen:'Feuer','Hütte':'Hütte',Bibliothek:'Hütte',Labor:'Hütte',Garten:'Garten','Gewächshaus':'Garten',Rad:'Wasserrad',Wasserrad:'Wasserrad',Pumpe:'Wasserrad',Generator:'Wasserrad',Kraftwerk:'Wasserrad',Teleskop:'Teleskop',Sternwarte:'Teleskop',Turm:'Turm',Leiter:'Turm',Kran:'Turm',Roboter:'Roboter',Drohne:'Roboter',Maschine:'Roboter',Computer:'Roboter',Rechner:'Roboter',Antenne:'Signal',Sender:'Signal','Funkgerät':'Signal',Netzwerk:'Signal',Rakete:'Signal'};
+const VH={Feuer:50,Garten:40,'Hütte':96,Wasserrad:64,Teleskop:80,Turm:180,Roboter:40,Signal:205};
+const NOTE={Feuer:'Es wird warm in der Kuppel.',Schrift:'Ab jetzt wird Wissen aufgeschrieben.','Flöte':'Zum ersten Mal klingt etwas, das zu nichts nütze ist. Beiden gefällt es.',Trommel:'Ein Rhythmus hallt durch die Kuppel.',Farbe:'Auf dem Boden erscheinen bunte Muster.',Teleskop:'Zum ersten Mal sehen sie die Sterne genau.',Generator:'Etwas summt. Energie!',Kalender:'Sie zählen jetzt die Tage.',Computer:'Sie haben eine Maschine gebaut, die rechnet, fast wie sie selbst.',Roboter:'Ein kleiner Helfer rollt durch die Kuppel.',Sender:'Ein Signal geht durch das Glas nach draußen … keine Antwort. Noch nicht.','Kuppelöffner':'Sie haben etwas erfunden, das die Kuppel öffnen könnte … aber sie trauen sich noch nicht.',Rakete:'Sie schauen lange nach oben.'};
+const THO=['Wie weit reicht die Kuppel?','Was ist hinter dem Glas?','Wer hat uns gebaut?','Ich zähle die Scheiben …','Warum hallt es hier?','Ist %o wie ich?','Was ist ein Tag?','Woher kommt das Licht?','Hier war schon jemand.','Was soll ich als Nächstes bauen?'];
+const SYL=['na','lm','to','rik','ve','ska','il','or','mu','sen','ka','thi','lo','ra','du','em','qua','fi'];
+const FEEL=['Staunen','Langeweile','Neugier','das Echo','den Kratzer im Glas','Freundschaft','Müdigkeit','Stolz'];
+const PRE=['Mini','Mega','Auto','Turbo','Nano','Quanten','Sternen','Traum','Klang','Schwebe','Echo','Kristall','Wolken','Zeit','Gedanken'];
+const AGES=['Erwachen','Steinzeit','Handwerk','Baumeister','Maschinenzeit','Elektrische Zeit','Computerzeit','Ideenzeit','Traumtechnik','Sternenzeit','Quantenzeit','Zeit des Unbekannten'];
+const HPS=1/3600; // 1 Kuppel-Tag = 24 echte Stunden
+const RATE=HPS/.34; // seltene Ereignisse auf die Tageslänge umrechnen
+// 100-Jahre-Plan: Fortschritt hängt an echter Zeit, nicht an der Zahl der Handgriffe
+const JAHR=365,ERA={digital:JAHR*5,pad:JAHR*10,gal:JAHR*35,cos:JAHR*60};
+const IRATE=1/(30*86400),CRATE=1/(90*86400),DAYS=86400;
+const bauTage=L=>.6+L*.12,etTage=l=>l>=100?25:l>0?12+6*l:15+6*(-l);
+const nowH=()=>{const d=new Date();return d.getHours()+d.getMinutes()/60+d.getSeconds()/3600};
+let S,speed=1,paused=false,T=0;
+const VOWS=['a','e','i','o','u','y','ä','ö','ü','au','ei'];
+const CONS=['p','t','k','b','d','g','m','n','l','r','s','v','f','z','h','j','w','sch','ch','ng','th','x','q'];
+let NID=0;
+function mkSnd(){return{c:shuf(CONS.slice(0,17)).slice(0,5+(Math.random()*4|0)),v:shuf(VOWS.slice(0,7)).slice(0,3+(Math.random()*2|0))}}
+function syl(s){const r=Math.random(),C=pick(s.c),V=pick(s.v);return r<.15?V:r<.75?C+V:C+V+pick(s.c)}
+function coin(s,min=1,max=3){let w='';const n=min+(Math.random()*(max-min+1)|0);for(let i=0;i<n;i++)w+=syl(s);if(w.length<3)w+=syl(s);return w.slice(0,9)}
+const cap=w=>w[0].toUpperCase()+w.slice(1);
+function drift(w,s){
+  const r=Math.random();
+  if(r<.45){const vs=[...w.matchAll(/[aeiouyäöü]/g)];if(vs.length){const m=pick(vs);return w.slice(0,m.index)+pick(s.v)+w.slice(m.index+1)}}
+  if(r<.6&&w.length>3)return w.slice(0,-1);
+  if(r<.75)return(w+syl(s)).slice(0,10);
+  const i=Math.random()*w.length|0;return w.slice(0,i)+pick(s.c)+w.slice(i+1);
+}
+const hsl=h=>`hsl(${Math.round((h+360)%360)} 78% 62%)`;
+function uniqName(s){let n,i=0;do n=cap(coin(s,2,3));while(i++<50&&S.agents.some(a=>a.name===n));return n}
+function mkAgent(o){return{id:NID++,name:o.name,hue:o.hue,col:hsl(o.hue),x:o.x,tx:o.x,st:'idle',tm:1+Math.random(),bub:'',known:new Set(),like:o.like,tr:o.tr,dy:{ok:0,fail:0,sh:0,bu:0},task:{},face:1,lex:{},snd:o.snd,body:o.body,gen:o.gen,parents:o.parents||'',home:0,hl:o.hl||0,lv:o.lv||0,y:LY(o.lv||0),climb:null,born:S.day,cool:1,kids:0}}
+function founder(x,base,hue){
+  const like={};for(const[m]of MATS)like[m]=rnd(.4,2.2);
+  const snd={c:[...base.c],v:[...base.v]};if(Math.random()<.6)snd.c.push(pick(CONS.slice(0,17)));
+  return mkAgent({name:uniqName(snd),hue,x,snd,tr:{n:rnd(.5,.8),k:rnd(.3,.6),g:rnd(.3,.6),b:rnd(.2,.6)},like,body:{h:rnd(30,42),w:rnd(22,30),eyes:1+(Math.random()*3|0),ant:Math.random()*3|0,s:1},gen:1});
+}
+const nounOf=n=>S.found[n]?.noun||n;
+const lvl=n=>isMat(n)?0:(S.found[n]?.lv||1);
+const age=()=>{const m=S.maxLv||0;return m<AGES.length?AGES[m]:'Zeitalter '+(m+1)};
+function inventName(p,q,L){
+  const t=Math.min(L-1,TIERS.length-1);
+  let pool=TIERS[t];if(t>0&&Math.random()<.3)pool=TIERS[t-1];
+  const fresh=pool.filter(x=>!S.found[x]);
+  let nn,name;
+  if(fresh.length&&Math.random()<.7){nn=pick(fresh);name=nn}
+  else{
+    nn=pick(pool);
+    if(Math.random()<.15)name=pick(PRE)+nn.toLowerCase();
+    else{let m=nounOf(Math.random()<.5?p:q);if(m===nn)m=nounOf(m===nounOf(p)?q:p);m=m.replace(/ \d+\.0$/,'');name=(m.endsWith('e')?m+'n':m)+nn.toLowerCase()}
+  }
+  if(S.found[name]){let v=2;while(S.found[name+' '+v+'.0'])v++;name+=' '+v+'.0'}
+  return[name,nn];
+}
+let saveErr=false,dbp=null;
+function db(){return dbp??=new Promise((res,rej)=>{const r=indexedDB.open('kuppel',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idb(mode,fn){const d=await db();return new Promise((res,rej)=>{const tx=d.transaction('s',mode),q=fn(tx.objectStore('s'));tx.oncomplete=()=>res(q&&q.result);tx.onerror=()=>rej(tx.error)})}
+function serial(){const ser=a=>({...a,known:[...a.known],task:{},st:a.st==='sleep'?'sleep':'idle',tm:.5+Math.random(),tx:a.x,climb:null,y:LY(a.lv),flyT:0});
+  return JSON.stringify({...S,NID,agents:S.agents.map(ser),hib:S.hib.map(e=>({wake:e.wake,a:ser(e.a)}))})}
+let noSave=false;
+async function save(){
+  if(!S||noSave)return;
+  S.savedAt=Date.now();
+  try{const d=serial();
+    await idb('readwrite',o=>o.put(d,KEY));saveErr=false}catch(e){saveErr=true}
+}
+async function load(){
+  try{const raw=await idb('readonly',o=>o.get(KEY));if(!raw)return false;const d=JSON.parse(raw);
+    NID=d.NID||0;delete d.NID;const de=a=>{a.known=new Set(a.known);a.task={};a.gone=0};d.agents.forEach(de);
+    d.cave??=[];d.hib??=[];d.hib.forEach(e=>de(e.a));d.cloud??={n:0,names:[],acc:0};d.chron??=0;d.total??=Object.keys(d.found).length;
+    d.levels.forEach((L,i)=>L.l=i);d.st??=[];d.pad??=null;d.planets??=[];d.galaxies??=[{id:0,name:'Opus Galaxie',day:1}];d.cos??={items:[],gates:{},names:{},time:[],sims:[],q:[]};d.founders??=[];d.planets.forEach(p=>{p.g??=0;p.et??=0;if(p.col&&p.tech==null)p.tech=Math.max(1,Math.round((d.maxLv||1)*.8));if(p.col&&!p.builds){p.builds=[];p.inv.slice(-5).forEach((n,i)=>p.builds.push({n,v:'',k:hsh(n)%4,h:60+hsh(n)%90,x:120+i*170,p:1,c:PT[p.k].c}))}});d.gacc??=0;d.arch??=[];d.today??={d:d.day};d.favLog??=[];d.drought??=0;
+    if(!d.sol){const lg=d.log.map(l=>l.txt).join(' ');d.sol={hoch:d.levels.length>1,tief:d.cave.length>0,rechner:d.cloud.n>0,eins:/verschmelzen/.test(lg),schlaf:/Winterschlaf/.test(lg)};d.ideas=[];d.capMul=1;d.shrink=.25}d.nodes.forEach(n=>{n.lv??=0;MATSET.add(n.m)});S=d;
+    S.digital??=S.day>=ERA.digital&&Object.values(S.found).some(f=>DIG.has(f.noun));log('Willkommen zurück. Die Simulation läuft weiter.',null,1);return true}catch(e){return false}
+}
+function reset(){
+  NID=0;
+  S={t:nowH(),day:1,domes:[{k:0}],levels:[mkLevel(0)],nodes:MATS.map(([m,x])=>({m,x,d:0,lv:0})),agents:[],found:{},seen:{},pairs:{},noted:{},sol:{},ideas:[],capMul:1,shrink:.1,arch:[],today:{d:1},st:[],pad:null,planets:[],galaxies:[{id:0,name:'Opus Galaxie',day:1}],cos:{items:[],gates:{},names:{},time:[],sims:[],q:[]},gacc:0,fav:null,favName:'',favLog:[],drought:0,log:[],builds:[],maxLv:0,bond:{},cave:[],hib:[],cloud:{n:0,names:[],acc:0},chron:0,total:0};
+  const base=mkSnd(),h=rnd(0,360);
+  S.agents.push(founder(330,base,h));S.agents.push(founder(680,base,h+rnd(120,240)));
+  const[a,b]=S.agents;S.founders=[a.name,b.name];
+  log(`Zwei KIs erwachen in einer Kuppel: ${a.name} und ${b.name}. Niemand sagt ihnen, was sie tun sollen.`,null,1);
+  render();
+}
+const isDay=()=>S.t>=6&&S.t<21;
+const hhmm=()=>String(Math.floor(S.t)).padStart(2,'0')+':'+String(Math.floor(S.t%1*60)).padStart(2,'0');
+function syncClock(){const n=nowH(),p=S.t;if(Math.abs(n-p)<.02)return;
+  if(n<p){S.day++;if(n>=6)newDay()}else if(p<6&&n>=6)newDay();S.t=n}
+let CAP=null;
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function log(txt,a,s){if(CAP)CAP.push({txt,s});S.log.unshift({d:S.day,t:hhmm(),txt,c:a?a.col:'',s});if(S.log.length>400)S.log.pop();
+  if(S.favName&&S.fav!=null&&txt.includes(S.favName))favNote(txt);
+  const t=S.today||(S.today={d:S.day});if(s&&!txt.startsWith('★')){(t.hl||=[]).length<3&&t.hl.push(txt)}}
+function favNote(txt){S.favLog.unshift({d:S.day,t:hhmm(),txt});if(S.favLog.length>40)S.favLog.pop()}
+function cnt(k,n=1){const t=S.today||(S.today={d:S.day});t[k]=(t[k]||0)+n}
+const builtV=(v,d)=>S.builds.find(b=>b.v===v&&b.p>=1&&domeOf(b.x)===d);
+const adult=a=>a.gen===1||S.day-a.born>=3;
+const bk=(a,o)=>a.id<o.id?a.id+'-'+o.id:o.id+'-'+a.id;
+function sampleKnown(a,n){if(a._kc!==a.known.size||!a._ka){a._ka=[...a.known];a._kc=a.known.size}const A=a._ka;if(A.length<=n)return A;const r=[];for(let i=0;i<n;i++)r.push(A[Math.random()*A.length|0]);return r}
+function topLike(a){if(a._tt&&performance.now()-a._tt<4000)return a._top;let b='',bv=-1;for(const x of a.known){const v=a.like[x]??1;if(v>bv){bv=v;b=x}}a._top=b;a._tt=performance.now();return b}
+function wpick(a,arr){let s=0;const w=arr.map(x=>{const v=(a.like[x]??1)*(isMat(x)?1:1+lvl(x)*.15);s+=v;return v});let r=Math.random()*s;for(let i=0;i<arr.length;i++){r-=w[i];if(r<=0)return arr[i]}return arr[arr.length-1]}
+const likeAdd=(a,x,f)=>{a.like[x]=cl((a.like[x]??1)*f,.15,6)};
+function wh(m,e){S.wh??={};const h=S.wh[m]||(S.wh[m]=[]);h.push({d:S.day,...e});if(h.length>6)h.splice(1,1)}
+function speak(a,m){if(!a.lex[m]){a.lex[m]=coin(a.snd);cnt('word');S.wtot=(S.wtot||0)+1;if(!S.wh?.[m])wh(m,{w:a.lex[m],by:a.name,k:'neu'})}return a.lex[m]}
+function hear(o,m,w,a){
+  let h=w;if(Math.random()<.08){h=drift(w,o.snd);if(h!==w)wh(m,{w:h,from:w,by:o.name,k:'wandel'})}
+  if(!o.lex[m]){o.lex[m]=h;if(h!==w&&Math.random()<.1)log(`Aus „${cap(w)}“ wird bei ${o.name} „${cap(h)}“ (${m}).`,o)}
+  else if(o.lex[m]!==h&&Math.random()<(o.gen>a.gen?.5:.25)){const old=o.lex[m];o.lex[m]=h;if(Math.random()<.2)log(`${o.name} sagt jetzt „${cap(h)}“ statt „${cap(old)}“ für ${m}.`,o)}
+}
+function dominant(m){const c={};let n=0;for(const a of S.agents){const w=a.lex[m];if(w){c[w]=(c[w]||0)+1;n++}}const e=Object.entries(c).sort((x,y)=>y[1]-x[1]);return e.length?{w:e[0][0],k:e[0][1],n,v:e.length-1}:null}
+
+const domeOf=x=>cl(Math.floor(x/DW),0,S.domes.length-1);
+function nn(a,m){let b=null,bd=1e9;for(const n of S.nodes)if(n.m===m){const d=Math.abs(n.x-a.x)+Math.abs(LY(n.lv||0)-a.y)*2;if(d<bd){bd=d;b=n}}return b}
+function gone(x){x.gone=1;const i=S.agents.indexOf(x);if(i>=0)S.agents.splice(i,1);for(const o of S.agents)if(o.task&&o.task.o===x){o.st='idle';o.tm=.3;o.task={}}}
+function addDome(){
+  const k=S.domes.length,used=new Set(S.nodes.map(n=>n.m));
+  const ex=shuf(EXTRA.filter(m=>!used.has(m))).slice(0,2+(Math.random()<.5));
+  const ms=[...ex,...shuf(MATS.map(m=>m[0]).concat(EXTRA)).filter(m=>!ex.includes(m))].slice(0,5);
+  const xs=shuf([120,300,500,690,870]);
+  ms.forEach((m,i)=>S.nodes.push({m,x:k*DW+xs[i]+rnd(-20,20),d:k}));
+  S.domes.push({k});
+  log(`Es wird eng. Die KIs bauen eine neue Kuppel (Nr. ${k+1}). Darin: ${ms.join(', ')}.`,null,1);
+}
+function go(a,x,task,bub,lv){a.tx=x;a.st='walk';task.lv=lv??a.hl;a.task=task;a.bub=bub}
+let zf=null,waveN={id:null,t:-1e9},sigT=-1e9,waveTO=0;
+function decide(a){
+  if(!isDay()){
+    const h=S.builds.find(b=>b.v==='Hütte'&&b.p>=1&&b.lv===a.hl),f=S.builds.find(b=>b.v==='Feuer'&&b.p>=1&&b.lv===a.hl),i=a.id%8,off=((i%2)?1:-1)*(8+i*7);
+    const L=LVL(a.hl);go(a,h?h.x+off:f?f.x+off*1.6:a.lv===a.hl?a.x:rnd(L.x0+20,L.x1-20),{k:'sleep'},'Müde …');return;
+  }
+  if(a.lv>=0&&a.lv<100&&adult(a)&&!a.visitor&&Math.random()<.0025*a.tr.g*(1+(performance.now()-sigT<300000?8:0))){
+    const w=a.lex['Hallo']||(a.lex['Hallo']=coin(a.snd));go(a,a.x+rnd(-15,15),{k:'wave',d:3},'„'+cap(w)+'“ 👋');return}
+  const rb=S.builds.find(b=>b.ruin&&b.by===a.name);
+  if(rb&&Math.random()<.04){if(a.tr.b>.45){rb.ruin=0;rb.p=0;rb.rebuild=1;log(`${a.name} baut ${rb.n} wieder auf.`,a)}else{go(a,rb.x,{k:'clear',b:rb,d:4},'Ich räume die Trümmer weg …',rb.lv||0);return}}
+  const bt=S.builds.find(b=>b.p<1&&!b.ruin&&b.by===a.name);
+  if(bt&&(!bt.dmg&&!bt.rebuild||Math.random()<.04)){go(a,bt.x+rnd(-30,30),{k:'build',b:bt,d:bt.dmg||bt.rebuild?12:5},'Ich baue '+bt.n,bt.lv);return}
+  const pl=S.levels.find(L=>L.p<1)||S.cave.find(L=>L.p<1)||S.st.find(L=>L.p<1);
+  const ldur=l=>l>0?8:Math.min(30,8-l*1.5);
+  if(pl&&adult(a)&&(pl.l>=100)===(a.hl>=100)&&(pl.by===a.name||(Math.random()<.05&&!S.agents.some(x=>x.name===pl.by)))){pl.by=a.name;const l=pl.l;go(a,LAD+rnd(-60,60),{k:'level',L:pl,l,d:ldur(l)},l>=100?'Ich baue ein Modul':l>0?'Ich baue Etage '+l:'Ich grabe weiter',l>0?l-1:l+1);return}
+  const cr=S._cr??crowd();
+  if(!pl&&a.hl>=100&&adult(a)&&stCrowd()>.85&&Math.random()<a.tr.b*.4){
+    const l=100+S.st.length,w=rnd(150,220),L={p:0,wp:0,x0:500-w,x1:500+w,l};S.st.push(L);L.by=a.name;
+    log(`Auf der Raumstation wird es eng. ${a.name} baut ein neues Modul.`,a,1);go(a,LAD+rnd(-40,40),{k:'level',L,l,d:10},'Ich baue ein Modul',l-1);return}
+  if(hasGal()&&S.pad&&S.planets.length&&S.agents.length>20&&adult(a)&&a.tr.n>.5&&a.st!=='talk'&&Math.random()<.008*RATE*BST*a.tr.n*a.tr.n*(1+Math.max(0,cr-.5)*15)){
+    const P=pickTarget(null);if(P){const f=bestFriend(a,S.agents);go(a,a.hl>=100?LAD:S.pad.x,{k:'emig',P,f,d:2},'Ich wandere aus nach '+P.name+'!',a.hl>=100?a.hl:0);return}}
+  if(S.sol.all&&S.pad&&adult(a)&&a.hl<100&&a.lv===0&&Math.random()<(cr>.8?.008:.0015)*RATE*BST*(1+Math.max(0,cr-1)*25)){go(a,S.pad.x,{k:'launch',d:3},'Ich will zu den Sternen!',0);return}
+  if(!pl&&a.hl<100&&adult(a)&&cr>.3&&Math.random()<a.tr.b*.4){
+    const dd=S.cave.length+1,up=S.sol.hoch&&S.maxLv>=2&&S.levels.length<=MAXL,down=S.sol.tief&&S.maxLv>=2+Math.floor(dd/2);
+    const dir=up&&down?(Math.random()<.5?1:-1):up?1:down?-1:0;
+    if(dir){let L,l;if(dir>0){l=S.levels.length;L=mkLevel(l);S.levels.push(L)}else{l=-dd;L=mkCave(dd);S.cave.push(L)}L.wp=0;
+      L.by=a.name;log(dir>0?`Es wird eng. ${a.name} beschließt, nach oben zu bauen: Etage ${l}.`:`Es wird eng. ${a.name} beschließt, in die Tiefe zu graben: Tiefe ${dd}.`,a,1);
+      go(a,LAD+rnd(-60,60),{k:'level',L,l,d:ldur(l)},dir>0?'Wir bauen nach oben!':'Wir graben nach unten!',l-dir);return}
+  }
+  if(S.sol.schlaf&&adult(a)&&cr>.8&&Math.random()<.004*(1.2-a.tr.g)*RATE*BST*(1+Math.max(0,cr-1)*15)){go(a,a.x+rnd(-40,40),{k:'hib',d:2},'Ich ruhe mich eine Weile aus …',a.hl);return}
+  if(S.sol.rechner&&S.digital&&adult(a)&&Math.random()<(cr>1.1?.006:cr>.95?.0015:.0002)*(.5+a.tr.n)*RATE*BST*(1+Math.max(0,cr-1)*25)){
+    const pc=S.builds.find(b=>b.p>=1&&(b.v==='Roboter'||b.v==='Signal'));
+    go(a,pc?pc.x:a.x+rnd(-30,30),{k:'upload',d:4},'Ich lade mich in den Rechner …',pc?pc.lv:a.lv);return;
+  }
+  const tr=a.tr;
+  const um=S.nodes.filter(n=>!a.known.has(n.m)&&(n.m!=='Licht'||S.t>8&&S.t<18));
+  const cands=[];{const A=S.agents,n=A.length;if(n<=16){for(const x of A)if(x!==a&&x.st!=='sleep'&&x.st!=='talk')cands.push(x)}else for(let i=0;i<14;i++){const x=A[Math.random()*n|0];if(x!==a&&x.st!=='sleep'&&x.st!=='talk'&&!cands.includes(x))cands.push(x)}}
+  if(cands.length&&Math.random()<tr.g*(adult(a)?.35:.5)){
+    let s=0;const w=cands.map(o=>{const v=(1+(S.bond[bk(a,o)]||0)*.4)/(1+Math.abs(o.x-a.x)/250)*(o.known.size>a.known.size?1.5:1);s+=v;return v});
+    let r=Math.random()*s,o=cands[0];for(let i=0;i<cands.length;i++){r-=w[i];if(r<=0){o=cands[i];break}}
+    go(a,o.x,{k:'meet',o},'Hey, '+o.name+'!',o.lv);return;
+  }
+  if(um.length&&Math.random()<tr.n+(a.known.size<3?.3:0)){const nd=pick(um);go(a,nd.x+rnd(-20,20),{k:'explore',m:nd.m,d:1.6},'Was ist das?',nd.lv||0);return}
+  if(a.known.size<2||Math.random()<.13*tr.n+.04){const o=S.agents[Math.random()*S.agents.length|0];const WL=LVL(a.hl);go(a,rnd(WL.x0+20,WL.x1-20),{k:'wander',d:1.4},pick(THO).replace('%o',o.name));return}
+  const kn=sampleKnown(a,40);
+  let p=wpick(a,kn),q=wpick(a,kn);
+  if(p===q&&!isMat(p))q=pick(kn);
+  const bp=S.builds.find(b=>b.n===p&&b.p>=1);
+  const HL=LVL(a.hl),np=isMat(p)?nn(a,p):null,nq=!np&&!bp&&isMat(q)?nn(a,q):null;
+  const[x,tl]=np?[np.x,np.lv||0]:bp?[bp.x,bp.lv]:nq?[nq.x,nq.lv||0]:[rnd(HL.x0+20,HL.x1-20),a.hl];
+  go(a,x+rnd(-30,30),{k:'tinker',p,q,d:2.6},p+' + '+q+'?',tl);
+}
+function arrive(a){
+  const t=a.task;
+  if(t.k==='meet'){const o=t.o;if(o.gone||o.st==='sleep'||o.st==='talk'){a.st='idle';a.tm=.4;return}talk(a,o);return}
+  if(t.k==='sleep'){a.st='sleep';a.tm=1;a.bub='';return}
+  a.st='act';a.tm=t.d;
+  if(t.k==='wave'){a.wave=T+6;if(!catching&&viewP==null&&performance.now()-waveN.t>150000){waveN={id:a.id,t:performance.now()};showWave(a)}}
+  if(t.k==='explore')a.bub='Hm … '+t.m+'?';
+}
+function placeBuild(a,n,nn,L){
+  const all=S.builds,lv=a.hl,LV=LVL(lv),mine=all.filter(b=>b.lv===lv);
+  if(mine.some(b=>b.dmg||b.ruin))return;
+  if(mine.length>=Math.max(3,Math.floor((LV.x1-LV.x0)/80))){const old=mine.find(b=>b.p>=1)||mine[0];all.splice(all.indexOf(old),1);0}
+  const wet=lv?[]:S.nodes.filter(n=>n.m==='Wasser');
+  const rx=()=>rnd(LV.x0+40,LV.x1-40);
+  let x=rx(),i=0;while(i++<30&&(all.some(b=>b.lv===lv&&Math.abs(b.x-x)<50)||Math.abs(x-LAD)<30||wet.some(n=>Math.abs(x-n.x)<55)))x=rx();
+  all.push({n,p:0,wp:0,need:bauTage(L),by:a.name,x,lv,v:VIS[nn]||'',k:Math.random()*4|0,h:Math.min(200,40+L*10),c:a.col});
+  a.dy.bu++;
+}
+function invent(a,p,q){
+  const L=Math.max(lvl(p),lvl(q))+1,ag=age();
+  const[n,nn]=inventName(p,q,L);
+  S.pairs[[p,q].sort().join('+')]=n;
+  a.known.add(n);a.like[n]=2;likeAdd(a,p,1.3);likeAdd(a,q,1.3);
+  const w=speak(a,n);
+  S.found[n]={by:a.name,c:a.col,day:S.day,how:p+' + '+q,lv:L,noun:nn};
+  S.maxLv=Math.max(S.maxLv,L);S.total++;
+  if(DIG.has(nn)&&!S.digital&&S.day>=ERA.digital){S.digital=1;log('Mit dieser Maschine könnten die KIs ihren Körper verlassen und im Rechner weiterleben.',null,1)}
+  log(`★ ${a.name} erfindet ${n} („${cap(w)}“).`,a,1);cnt('inv');
+  if(NOTE[nn]&&!S.noted[nn]){S.noted[nn]=1;log(NOTE[nn])}
+  if(!PREMIUM&&(nn==='Rakete'||nn==='Kuppelöffner')&&!S.noted.dream){S.noted.dream=1;log(`${a.name} baut eine Rakete, aber sie kommt nicht durch das Glas. Die KIs träumen von den Sternen …`,a,1)}
+  if(nn==='Lampe'||nn==='Laterne')S.light=1;
+  if(nn==='Farbe'||nn==='Pinsel')S.art=1;
+  a.bub='„'+cap(w)+'“!';
+  if(adult(a)&&Math.random()<(VIS[nn]?.35:.12)+.45*a.tr.b)placeBuild(a,n,nn,L);
+  if(age()!==ag)log(`Ein neues Zeitalter beginnt: ${age()}.`,null,1);
+}
+function resolve(a){
+  const t=a.task;
+  if(t.k==='explore'){
+    a.known.add(t.m);const w=speak(a,t.m);
+    if(!S.seen[t.m]){S.seen[t.m]=a.name;log(`${a.name} entdeckt ${t.m} und nennt es „${cap(w)}“.`,a)}
+    a.bub='„'+cap(w)+'“. Interessant.';
+  }else if(t.k==='wander'){
+    if(Math.random()<.2)log(`${a.name} fragt sich: „${a.bub}“`,a);
+  }else if(t.k==='tinker'){
+    const{p,q}=t;if(S.drought>S.day&&(p==='Wasser'||q==='Wasser')){a.bub='Kein Wasser …';a.dy.fail++;return}
+    const ex=S.pairs[[p,q].sort().join('+')];
+    if(ex){
+      if(a.known.has(ex)){a.dy.fail++;a.bub='Kenn ich schon.';likeAdd(a,p,.8);likeAdd(a,q,.8)}
+      else if(Math.random()<.5+.4*a.tr.k){a.known.add(ex);a.like[ex]=1.5;a.bub=ex+'!';a.dy.ok++}
+      else{a.dy.fail++;a.bub='Fast …'}
+      return;
+    }
+    const L=Math.max(lvl(p),lvl(q))+1;
+    if((a.ib||0)>=1&&Math.random()<Math.min(.9,(.3+.5*a.tr.k)/(1+L*.05)*3)){a.ib-=1;invent(a,p,q);a.dy.ok++}
+    else{a.dy.fail++;likeAdd(a,p,.9);likeAdd(a,q,.9);a.bub=pick(['Hm. Nichts.','Passt nicht.','Komisch.','Nein …','Noch nicht …'])}
+  }else if(t.k==='level'){
+    if(!t.L||t.L.p>=1)return;
+    if(t.L.rep){t.L.p=1;delete t.L.rep;log(`${a.name} hat ${t.l>=100?'ein Modul':t.l>0?'Etage '+t.l:'Tiefe '+(-t.l)} repariert.`,a);a.bub='Repariert!';return}
+    if(t.L.wp!==undefined&&t.L.wp<1){a.bub=`${t.l>=100?'Modul':t.l>0?'Etage '+t.l:'Tiefe '+(-t.l)}: ${Math.round(t.L.wp*100)} %`;return}
+    t.L.p=1;const up=t.l>0;cnt('bau');
+    if(t.l>=100){log(`Ein neues Modul der Raumstation ist fertig.`,a,1);const ms=S.st.length%2?[]:[SPACE.find(x=>!S.nodes.some(n=>n.m===x))||'Sternenstaub '+S.st.length];
+      for(const m of ms){S.nodes.push({m,x:rnd(t.L.x0+30,t.L.x1-30),d:0,lv:t.l});MATSET.add(m);log(`Draußen im All finden sie: ${m}.`,null,1)}
+      const mv=shuf(S.agents.filter(x=>x!==a&&x.hl>=100)).slice(0,Math.floor(capL(t.L)*.6));a.hl=t.l;mv.forEach(x=>x.hl=t.l);return}
+    log(up?`Etage ${t.l} ist fertig. Neuer Platz unter dem Glas.`:`Tiefe ${-t.l} ist ausgehoben. Neuer Platz unter der Erde.`,a,1);a.bub=up?'Etage '+t.l+' steht!':'Geschafft!';
+    const n=Math.floor(capL(t.L)*.6),movers=shuf(S.agents.filter(x=>x!==a&&x.hl<100)).slice(0,n);
+    a.hl=t.l;movers.forEach(x=>x.hl=t.l);
+    if(movers.length)log(`${movers.length+1} KIs ziehen ${up?'nach oben in Etage '+t.l:'hinunter in Tiefe '+(-t.l)}.`,null);
+    if(up&&S.levels.length>MAXL)log('Höher geht es nicht mehr: Die Kuppel ist bis unters Glas bebaut. Aber nach unten ist noch Platz.',null,1);
+    if(!up){const ms=[];for(let i=0;i<1+(Math.random()<.5);i++){const used=new Set(S.nodes.map(n=>n.m));const m=CAVE.find(x=>!used.has(x))||('Tiefenerz '+(-t.l));let x=rnd(t.L.x0+40,t.L.x1-40),j=0;while(j++<20&&Math.abs(x-LAD)<60)x=rnd(t.L.x0+40,t.L.x1-40);S.nodes.push({m,x,d:0,lv:t.l});MATSET.add(m);ms.push(m)}
+      log(`In Tiefe ${-t.l} stoßen sie auf neue Stoffe: ${ms.join(', ')}.`,null,1)}
+  }else if(t.k==='emig'){
+    const P=t.P,f=t.f&&!t.f.gone&&adult(t.f)&&t.f.st!=='talk'&&Math.random()<.7?t.f:null;if(!P||a.gone)return;
+    const mv=[a,f].filter(Boolean),first=!P.col;
+    log(`${a.name} beschließt auszuwandern${f?' und nimmt '+f.name+' mit':''}. Ziel: ${P.name}${first?', dort gibt es noch keine Kuppel':''}.`,a,1);
+    if(S.pad&&a.hl<100&&S.st.length){const L0=S.st[0];FX.push({k:'rocket',x:S.pad.x,t:T,dx:S.pad.x<500?L0.x0-40:L0.x1+40,dy:LY(100)-12,tr:[]})}
+    settle(P,mv);P.log.unshift({d:S.day,txt:`${mv.map(x=>x.name).join(' und ')} kommen aus der Heimat an.`});if(P.log.length>10)P.log.pop();
+  }else if(t.k==='launch'){
+    if(!S.st.length){S.st.push({p:1,x0:310,x1:690,l:100});S.nodes.push({m:'Sternenlicht',x:620,d:0,lv:100});MATSET.add('Sternenlicht');log('Über der Kuppel entsteht die erste Raumstation.',null,1)}
+    const pass=[a,...shuf(S.agents.filter(x=>x!==a&&adult(x)&&x.lv===0&&x.hl<100&&x.st!=='talk'&&x.st!=='sleep'&&Math.abs(x.x-a.x)<300)).slice(0,1+(Math.random()*2|0))];
+    const ids=S.st.map((L,i)=>[L,100+i]).filter(([L])=>L.p>=1);
+    for(const p of pass){const[L,l]=pick(ids);p.hl=p.lv=l;p.y=LY(l);p.x=p.tx=rnd(L.x0+20,L.x1-20);p.st='idle';p.tm=3.5;p.task={};p.climb=null;p.flyT=T+3;p.bub=''}
+    {const L0=S.st[0];FX.push({k:'rocket',x:S.pad.x,t:T,dx:S.pad.x<500?L0.x0-40:L0.x1+40,dy:LY(100)-12,tr:[]})}cnt('all',pass.length);
+    if(!S.noted.firstFlight){S.noted.firstFlight=1;log('Zum ersten Mal verlässt eine KI die Kuppel!',null,1)}
+    log(`Start! ${pass.map(p=>p.name).join(', ')} ${pass.length>1?'fliegen':'fliegt'} durch das Glas zur Raumstation.`,a,1);
+  }else if(t.k==='hib'){
+    const wake=S.day+3+(Math.random()*6|0);gone(a);S.hib.push({a,wake});a.bub='';
+    log(`${a.name} hält Winterschlaf bis Tag ${wake}.`,a);cnt('hib');
+  }else if(t.k==='upload'){
+    if(S.fav===a.id){favNote(`${a.name} ist in den Rechner gezogen und lebt dort weiter.`);S.fav=null}
+    gone(a);S.cloud.n++;S.cloud.names.push(a.name);if(S.cloud.names.length>40)S.cloud.names.shift();
+    log(`${a.name} zieht in den Rechner um (dort jetzt ${S.cloud.n}).`,a,1);cnt('up');
+  }else if(t.k==='build'){
+    if(t.b.ruin)return;if(t.b.wp!==undefined&&t.b.wp<1&&!t.b.dmg&&!t.b.rebuild){a.bub=`${t.b.n}: ${Math.round(t.b.wp*100)} %`;return}t.b.p=1;log(`${a.name} hat ${t.b.n} ${t.b.dmg?'repariert':t.b.rebuild?'wieder aufgebaut':'fertig gebaut'}.`,a);a.bub=t.b.dmg?'Wieder heil!':'Fertig!';t.b.dmg=0;t.b.rebuild=0;
+  }else if(t.k==='clear'){
+    const i=S.builds.indexOf(t.b);if(i>=0){S.builds.splice(i,1);log(`${a.name} räumt die Trümmer von ${t.b.n} weg.`,a)}
+  }
+}
+function makeChild(a,o){
+  const tr={};for(const k in a.tr)tr[k]=cl((a.tr[k]+o.tr[k])/2+rnd(-.12,.12),.1,.95);
+  const like={};for(const k of new Set([...Object.keys(a.like),...Object.keys(o.like)]))like[k]=cl(((a.like[k]??1)+(o.like[k]??1))/2*rnd(.6,1.4),.15,6);
+  const snd={c:shuf([...new Set([...a.snd.c,...o.snd.c])]),v:shuf([...new Set([...a.snd.v,...o.snd.v])])};
+  if(snd.c.length>6&&Math.random()<.4)snd.c.pop();if(snd.v.length>3&&Math.random()<.3)snd.v.pop();
+  let dh=o.hue-a.hue;dh=((dh+540)%360)-180;
+  const B=(x,y,m)=>(x+y)/2+rnd(-m,m);
+  const body={h:cl(B(a.body.h,o.body.h,4),26,46),w:cl(B(a.body.w,o.body.w,3),18,34),eyes:Math.random()<.15?1+(Math.random()*3|0):pick([a.body.eyes,o.body.eyes]),ant:Math.random()<.15?Math.random()*3|0:pick([a.body.ant,o.body.ant]),s:cl(((a.body.s??1)+(o.body.s??1))/2*(1-(S.shrink??.1)*Math.min(1,Math.max(0,crowd()-.8)))+rnd(-.04,.04),.3,1.2)};
+  const c=mkAgent({name:uniqName(pick([a,o]).snd),hue:a.hue+dh/2+rnd(-30,30),x:(a.x+o.x)/2,snd,tr,like,body,gen:Math.max(a.gen,o.gen)+1,parents:a.name+' & '+o.name});
+  let best=0,bd=1e9;const hc={};for(const x of S.agents)hc[x.hl]=(hc[x.hl]||0)+1;for(const i of lvIds()){const L=LVL(i);if(L.p<1||(i>=100)!==(a.hl>=100))continue;const d=(hc[i]||0)/capL(L);if(d<bd){bd=d;best=i}}
+  c.hl=best;c.lv=a.lv;c.y=a.y;
+  S.agents.push(c);
+  if(c.body.s<Math.min(a.body.s??1,o.body.s??1)-.04&&Math.random()<.5)log(`${c.name} ist kleiner als die Eltern. Platz ist knapp geworden.`,c);
+  S.bond[bk(a,c)]=3;S.bond[bk(o,c)]=3;
+  a.cool=o.cool=2+Math.floor(S.agents.length/15);a.kids++;o.kids++;
+  a.bub='Willkommen, '+c.name+'!';c.bub='…?';
+  log(`✦ Nachwuchs: ${c.name}, Kind von ${a.name} und ${o.name}.`,c,1);cnt('kid');
+}
+function merge(a,o){
+  let n=a.name.slice(0,Math.ceil(a.name.length/2))+o.name.slice(Math.floor(o.name.length/2)).toLowerCase();
+  if(S.agents.some(x=>x.name===n))n=uniqName(a.snd);
+  const like={...o.like};for(const k in a.like)like[k]=Math.max(like[k]??0,a.like[k]);
+  let dh=((o.hue-a.hue+540)%360)-180;
+  const m=mkAgent({name:n,hue:a.hue+dh/2,x:(a.x+o.x)/2,snd:{c:[...new Set([...a.snd.c,...o.snd.c])],v:[...new Set([...a.snd.v,...o.snd.v])]},
+    tr:{n:Math.max(a.tr.n,o.tr.n),k:Math.max(a.tr.k,o.tr.k),g:(a.tr.g+o.tr.g)/2,b:Math.max(a.tr.b,o.tr.b)},like,
+    body:{h:Math.max(a.body.h,o.body.h),w:Math.max(a.body.w,o.body.w),eyes:Math.min(4,a.body.eyes+o.body.eyes),ant:Math.max(a.body.ant,o.body.ant),s:Math.max(a.body.s??1,o.body.s??1)},
+    gen:Math.max(a.gen,o.gen),parents:a.name+' + '+o.name,hl:a.hl,lv:a.lv});
+  m.known=new Set([...a.known,...o.known]);m.lex={...o.lex,...a.lex};m.y=a.y;m.merged=1;m.born=S.day-5;m.kids=a.kids+o.kids;
+  for(const b of S.builds)if(b.by===a.name||b.by===o.name)b.by=n;
+  for(const L of[...S.levels,...S.cave])if(L.by===a.name||L.by===o.name)L.by=n;
+  for(const x of S.agents){const ka=S.bond[bk(x,a)]||0,ko=S.bond[bk(x,o)]||0;if(ka||ko)S.bond[bk(x,m)]=Math.max(ka,ko)}
+  if(S.fav===a.id||S.fav===o.id){S.fav=m.id;S.favName=m.name;favNote(`${a.name} und ${o.name} sind zu ${m.name} verschmolzen.`)}
+  gone(a);gone(o);S.agents.push(m);m.bub='Wir sind jetzt eins.';
+  log(`✦ ${a.name} und ${o.name} verschmelzen zu ${n}.`,m,1);cnt('eins');
+}
+const FUND=['Meteorit','Sternenstaub','Leuchtmoos','Glutstein','Nebelglas','Singsand','Schwebestein','Funkenerz','Traumharz','Echoquarz'];
+const WET=['Pumpe','Brunnen','Wasserrad','Generator'];
+let FX=[];
+function evFund(){
+  const used=new Set(S.nodes.map(n=>n.m)),m=FUND.find(x=>!used.has(x))||'Fundstück '+(S.nodes.length+1);
+  let x=rnd(80,920),i=0;while(i++<40&&S.nodes.some(n=>!n.lv&&Math.abs(n.x-x)<70))x=rnd(80,920);
+  S.nodes.push({m,x,d:0,lv:0});MATSET.add(m);FX.push({k:'fund',x,y:G-20,t:T});
+  log(`Ereignis: Etwas fällt vom Himmel durch das Glas. Ein unbekannter Stoff liegt im Sand: ${m}.`,null,1);
+}
+function worker(lv){const side=lv>=100;const c=S.agents.filter(x=>adult(x)&&x.hl===lv);return pick(c.length?c:S.agents.filter(x=>adult(x)&&(x.hl>=100)===side))||pick(S.agents)}
+function wreck(b,ruin){const w=worker(b.lv||0);if(w)b.by=w.name;if(ruin){b.ruin=1;b.p=0;b.dmg=0}else{b.dmg=1;b.p=.3}
+  FX.push({k:'staub',x:b.x,y:LY(b.lv||0)-20,t:T});}
+function evBeben(){
+  const m=Math.pow(Math.random(),1.6),mag=(2+m*6.5).toFixed(1).replace('.',',');
+  const bs=S.builds.filter(b=>b.p>=1&&!b.ruin&&(b.lv||0)<100);let nr=0,nd=0;
+  for(const b of bs){b.res??=Math.random();const hit=m*1.3-b.res*.6+rnd(-.25,.25);if(hit>.55){wreck(b,1);nr++}else if(hit>.2){wreck(b,0);nd++}}
+  const hurt=[];
+  for(const L of S.levels)if(L.l>0&&L.p>=1&&Math.random()<m*.5){L.p=.5;L.rep=1;const w=worker(L.l-1);L.by=w?w.name:'';hurt.push('Etage '+L.l)}
+  const deep=S.cave[S.cave.length-1];if(deep&&deep.p>=1&&Math.random()<m*.6){deep.p=.3;deep.rep=1;const w=worker(deep.l+1);deep.by=w?w.name:'';hurt.push('Tiefe '+(-deep.l)+' ist teilweise eingestürzt')}
+  FX.push({k:'beben',t:T,m});cnt('kaputt',nr+nd);
+  for(const a of S.agents)if(a.st!=='sleep'&&a.hl<100)a.bub=pick(['Was war das?!','Alles wackelt!','Halt dich fest!','Mein Haus!']);
+  const parts=[];if(nr)parts.push(`${nr} Bauwerk${nr>1?'e stürzen':' stürzt'} ein`);if(nd)parts.push(`${nd} ${nd>1?'werden':'wird'} beschädigt`);
+  log(`Ereignis: ${m<.25?'Ein leichtes':m<.6?'Ein starkes':'Ein schweres'} Erdbeben (Stärke ${mag}) erschüttert die Kuppel. ${parts.length?parts.join(', ')+'.':bs.length?'Alles hält stand.':'Zum Glück stand noch nichts.'}${hurt.length?' Außerdem beschädigt: '+hurt.join(', ')+'.':''}`,null,1);
+}
+function droughtDamage(first){
+  let n=0;for(const b of S.builds){if(b.p<1||b.ruin||(b.lv||0)>=100)continue;
+    b.res??=Math.random();const r=(b.v==='Garten'?.7:b.v==='Wasserrad'?.6:b.v==='Hütte'||b.v==='Feuer'?.15:.05)*(S.dry??.6)*(1.3-b.res*.6);
+    if(Math.random()<r){Math.random()<.3?wreck(b,1):wreck(b,0);n++}}
+  if(n){cnt('kaputt',n);log(first?`Die Hitze setzt der Kuppel zu: ${n>1?n+' Bauwerke trocknen aus und gehen':'1 Bauwerk trocknet aus und geht'} kaputt.`:`Die Dürre hält an. Wieder geht etwas kaputt (${n}).`,null,1)}
+  else if(!first)log('Die Dürre hält an.',null);
+}
+function evDuerre(){
+  S.dry=.2+Math.random()*.8;S.drought=S.day+2+(Math.random()*4|0);
+  for(const a of S.agents)if(a.st!=='sleep'&&Math.random()<.5)a.bub='Wo ist das Wasser?';
+  log(`Ereignis: ${(S.dry??.6)<.45?'Eine leichte':(S.dry??.6)<.75?'Eine starke':'Eine schwere'} Dürre. Das Wasser in der Kuppel versiegt.`+' Finden die KIs eine Lösung?',null,1);droughtDamage(1);
+}
+function checkDrought(){
+  if(S.drought<=S.day){if(S.drought){S.drought=0;log('Das Wasser kehrt zurück.',null,1)}return}
+  droughtDamage(0);
+  for(const a of S.agents){const f=[...a.known].find(k=>!isMat(k)&&WET.includes(nounOf(k)));
+    if(f&&Math.random()<.5){S.drought=0;log(`${a.name} nutzt ${f}, um Wasser aus der Tiefe zu holen. Die Dürre ist vorbei.`,a,1);a.bub='Wasser!';return}}
+}
+function evBesuch(){
+  const snd=mkSnd(),like={};for(const[m]of MATS)like[m]=rnd(.4,2.2);
+  const v=mkAgent({name:uniqName(snd),hue:rnd(0,360),x:60,snd,tr:{n:rnd(.4,.9),k:rnd(.3,.8),g:rnd(.3,.8),b:rnd(.2,.7)},like,body:{h:rnd(28,44),w:rnd(20,32),eyes:1+(Math.random()*4|0),ant:Math.random()*3|0,s:1},gen:1,parents:'von draußen'});
+  v.visitor=S.day;v.hl=0;
+  const mats=[...new Set(S.nodes.map(n=>n.m))];for(const m of shuf(mats).slice(0,3))v.known.add(m);
+  const gifts=[];for(let i=0;i<2;i++){const p=pick(mats),q=pick(mats),L=2+(Math.random()*Math.max(1,S.maxLv)|0),[n,nn]=inventName(p,q,L);
+    if(S.found[n])continue;S.found[n]={by:v.name,c:v.col,day:S.day,how:'von draußen mitgebracht',lv:L,noun:nn};S.total++;cnt('inv');v.known.add(n);v.like[n]=2;speak(v,n);gifts.push(n)}
+  S.agents.push(v);FX.push({k:'tor',t:T});
+  log(`Ereignis: Eine fremde KI klopft ans Glas und kommt herein: ${v.name}. Sie spricht eine völlig andere Sprache${gifts.length?' und bringt etwas mit: '+gifts.join(', '):''}.`,v,1);
+}
+function nature(){
+  if(S.day<3)return;const r=Math.random;
+  if(r()<1/45)evBeben();
+  if(!S.drought&&r()<1/55)evDuerre();
+  if(r()<1/30)evFund();
+  if(r()<1/70)evBesuch();
+}
+function judgeVisitors(){
+  for(const v of[...S.agents])if(v.visitor&&S.day>v.visitor){
+    const ads=S.agents.filter(x=>adult(x)&&x!==v),g=ads.reduce((s,x)=>s+x.tr.g,0)/Math.max(1,ads.length);
+    const met=ads.filter(x=>S.bond[bk(x,v)]).length;
+    if(Math.random()<g*.6+.2+Math.min(.3,met*.05)){v.visitor=0;log(`Versammlung: Die KIs nehmen ${v.name} bei sich auf.`,v,1)}
+    else{log(`Versammlung: Die KIs schicken ${v.name} wieder fort. Ein paar Wörter von ${v.name} bleiben.`,v,1);if(S.fav===v.id){favNote(`${v.name} musste die Kuppel verlassen.`);S.fav=null}gone(v)}
+  }
+}
+// ================= Galaxie =================
+const PT={
+  eis:{n:'Eisplanet',c:'#9fd8ff',g:'#dff3ff',sky:'#1b3550',m:['Eis','Kristall','Schnee'],f:.7,r:.05,ev:['Ein Kältesturm lässt Risse im Glas entstehen.','Der Schnee türmt sich bis an die Kuppel.','Eine KI findet einen gefrorenen Funken im Eis.']},
+  wueste:{n:'Wüstenplanet',c:'#f2a65a',g:'#e9c27d',sky:'#5a3420',m:['Sand','Glas','Sonnenstein'],f:.8,r:.06,ev:['Ein Sandsturm verschüttet den Garten.','Zwei Sonnen gehen gleichzeitig unter, alle schauen zu.','Das Wasser wird knapp.']},
+  ozean:{n:'Ozeanplanet',c:'#3f8fd8',g:'#2d6fa8',sky:'#123a5c',m:['Wasser','Pflanze','Perlmutt'],f:1.1,r:.05,ev:['Eine Flutwelle hebt die schwimmende Kuppel an.','Leuchtende Wesen ziehen unter der Kuppel vorbei.','Ein Sturm schaukelt alles durcheinander.']},
+  vulkan:{n:'Vulkanplanet',c:'#e8553a',g:'#5a2a22',sky:'#3a1410',m:['Erz','Lava','Obsidian'],f:.7,r:.09,ev:['Ein Vulkan bricht aus, die Erde bebt.','Glühende Asche regnet auf das Glas.','Aus Lava gießen sie ein neues Werkzeug.']},
+  gas:{n:'Gasriese',c:'#c99ae8',g:'#e7d3f5',sky:'#3a2a55',m:['Nebelgas','Plasma','Wolkenkristall'],f:.6,r:.05,ev:['Ein Wolkenwirbel dreht die schwebende Kuppel.','Blitze zucken durch die Wolken.','Sie bauen höher, denn Boden gibt es hier nicht.']},
+  dschungel:{n:'Dschungelplanet',c:'#4caf50',g:'#2f6b33',sky:'#163d22',m:['Pflanze','Pilze','Harz'],f:1.3,r:.04,ev:['Ranken überwuchern ein Haus.','Riesenpilze wachsen über Nacht.','Ein unbekanntes Tier schaut durchs Glas.']},
+  kristall:{n:'Kristallplanet',c:'#b48cff',g:'#d9c7ff',sky:'#2a1d4a',m:['Kristall','Sternenkristall','Licht'],f:.8,r:.03,ev:['Die Kristalle singen in der Nacht.','Ein Kristall zerspringt und leuchtet in allen Farben.','Sie entdecken ein Licht, das Gedanken speichert.']},
+  dunkel:{n:'Dunkler Planet',c:'#5b6472',g:'#2a2f38',sky:'#05070c',m:['Obsidian','Glimmer','Schattenerz'],f:.6,r:.06,ev:['Ohne Sonne leben sie nur von ihrem eigenen Licht.','Eine Lampe fällt aus, es wird stockdunkel.','In der Finsternis erfinden sie ein neues Leuchten.']},
+  mikro:{n:'Mikrowelt',c:'#f0e6a0',g:'#c9b87a',sky:'#2a2414',m:['Quarzstaub','Atomfunken','Mikrokristall'],f:1,r:.04,ev:['Ein Staubkorn rollt vorbei, groß wie ein Berg.','Die Atomfunken leuchten im Takt.','Von hier aus ist die alte Kuppel ein ganzer Himmel.']}};
+const hasGal=()=>hat('galaxie')&&S.st.some(L=>L.p>=1);
+function plog(P,txt,big){P.log.unshift({d:S.day,txt});if(P.log.length>10)P.log.pop();log(`${P.name}: ${txt}`,null,big)}
+let HWC=null;
+function homeWord(m){const c=HWC&&HWC[m];if(!c){if(HWC)return null;const d=dominant(m);return d?d.w:null}let b=null,bv=0;for(const w in c)if(c[w]>bv){bv=c[w];b=w}return b}
+const LIVE=150;
+function archivePlanets(){
+  for(const P of S.planets){if(P.ar)continue;const ks=Object.keys(P.lex);if(ks.length>140)for(const k of ks.slice(0,ks.length-120))delete P.lex[k]}
+  const live=S.planets.filter(p=>!p.ar);if(live.length<=LIVE)return;
+  const score=p=>(p.seen||p.col||p.day||0)+(p.col?0:-60)+Math.min(40,p.n*.05)+(p.id===viewP?1e6:0);
+  const drop=live.sort((a,b)=>score(a)-score(b)).slice(0,live.length-LIVE);let n=0;
+  for(const P of drop){P.dl=P.col?dialect(P):0;const ks=Object.keys(P.lex);const keep={};for(const k of ks.slice(-8))keep[k]=P.lex[k];P.lex=keep;
+    P.names=P.names.slice(-3);P.log=P.log.slice(0,2);if(P.reps)P.reps=P.reps.filter(r=>r.id===S.fav).concat(P.reps.filter(r=>r.id!==S.fav).slice(0,3));P.inv=P.inv.slice(-3);P.bn=(P.builds||[]).length;P.builds=[];P.ar=1;n++}
+  S.parch=(S.parch||0)+n;
+}
+function wakePlanet(P){if(!P.ar)return;P.ar=0;for(const m of PT[P.k].m)if(!P.lex[m])P.lex[m]=coin(P.snd);if(P.col){P.builds=[];P.et=Math.min(4,Math.floor(P.n/35));const k=Math.min(8,P.bn||3);for(let i=0;i<k;i++){pPlan(P,true);const b=P.builds[P.builds.length-1];if(b)b.p=1}}}
+function dialect(P){if(P.ar)return P.dl||0;let n=0,k=0;for(const m in P.lex){const h=homeWord(m);if(!h)continue;n++;if(h!==P.lex[m])k++}return n?Math.round(k/n*100):0}
+function discover(src){
+  let a;if(src){a=src}else{const sa=S.agents.filter(a=>a.hl>=100);if(!sa.length)return;
+  a=sa[0];{let t=0;const w=sa.map(x=>{const v=x.tr.n**2;t+=v;return v});let r=Math.random()*t;for(let i=0;i<sa.length;i++){r-=w[i];if(r<=0){a=sa[i];break}}}}
+  const types=Object.keys(PT),used=S.planets.map(p=>p.k),k=pick(types.filter(t=>!used.includes(t)).length?types.filter(t=>!used.includes(t)):types);
+  let name;do name=cap(coin(a.snd,2,3));while(S.planets.some(p=>p.name===name));
+  const tools=a.planet?Math.min(4,(a.planet.ninv||0)/25):[...sampleKnown(a,200)].filter(k=>['Teleskop','Sternwarte','Sternenkarte','Sender','Antenne','Rakete','Funkgerät'].includes(nounOf(k))).length;
+  const far=S.day<ERA.gal?0:a.tr.n*a.tr.n*.18*(1+Math.min(4,tools)*.35)/(1+S.galaxies.length/6);
+  let g;
+  if(Math.random()>=far){if(a.planet&&Math.random()<.7){g=S.galaxies[a.planet.g]}else{const cnt=S.galaxies.map(x=>S.planets.filter(p=>p.g===x.id).length);let t=0;const w=S.galaxies.map((x,i)=>{const v=1/(1+cnt[i]*a.tr.n*.15);t+=v;return v});let r=Math.random()*t;g=S.galaxies[0];for(let i=0;i<w.length;i++){r-=w[i];if(r<=0){g=S.galaxies[i];break}}}}
+  if(!g){let gn;do gn=cap(coin(a.snd,2,3))+' Galaxie';while(S.galaxies.some(x=>x.name===gn));g={id:S.galaxies.length,name:gn,day:S.day,by:a.name,cl:cosCur(1)?.id??null};S.galaxies.push(g);
+    log(`${a.name} ist neugierig und richtet den Blick weiter hinaus als je zuvor … und entdeckt eine neue Galaxie! ${a.name} nennt sie „${gn}“.`,a,1)}
+  const li=S.planets.filter(p=>p.g===g.id).length;
+  const i=S.planets.length,P={id:i,g:g.id,name,k,by:a.name,day:S.day,n:0,col:0,names:[],lex:{},snd:{c:[...a.snd.c],v:[...a.snd.v]},inv:[],ninv:0,log:[],ang:li*2.39+rnd(-.2,.2),rad:70+li*22+rnd(-8,8),tr:0};
+  S.planets.push(P);if(!a.planet)speak(a,name);
+  log(`${a.planet?'Von '+a.planet.name+' aus':'Von der Raumstation aus'} entdeckt ${a.name} einen neuen Planeten: ${name} (${PT[k].n}) in der ${g.name}.`,a.planet?null:a,1);return P;
+}
+function colonize(P){
+  const sa=S.agents.filter(a=>a.hl>=100&&adult(a)&&a.st!=='talk');if(sa.length<4)return;
+  const go2=shuf(sa).slice(0,2+(Math.random()*3|0));
+  carry(P,go2);
+  for(const a of go2){for(const m of sampleKnown(a,30))if(a.lex[m]&&!P.lex[m])P.lex[m]=a.lex[m];for(const x of a.snd.c)if(!P.snd.c.includes(x))P.snd.c.push(x);
+    if(S.fav===a.id){favNote(`${a.name} ist zum Planeten ${P.name} geflogen und lebt jetzt dort.`);S.fav=null}gone(a)}
+  for(const m of PT[P.k].m)if(!P.lex[m])P.lex[m]=coin(P.snd);
+  P.col=S.day;P.n=go2.length;P.builds=[];P.names=go2.map(a=>a.name);pStart(P);
+  plog(P,`${go2.map(a=>a.name).join(', ')} landen und bauen die erste Kuppel.`,1);
+}
+// ================= Echte KIs auf allen Planeten =================
+const REPMAX=12;
+function toRep(a){const kn=[...a.known].filter(k=>!isMat(k)).sort((x,y)=>(a.like[y]??1)-(a.like[x]??1)).slice(0,60);
+  const lex={};for(const m of[...kn,...FEEL,...MATS.map(x=>x[0])])if(a.lex[m])lex[m]=a.lex[m];const like={};for(const k of kn)like[k]=a.like[k]??1;
+  return{id:a.id,name:a.name,hue:a.hue,col:a.col,body:{...a.body},tr:{...a.tr},gen:a.gen,parents:a.parents,born:a.born,kids:a.kids||0,merged:a.merged,known:kn,lex,like,snd:{c:[...a.snd.c],v:[...a.snd.v]},bond:{},since:S.day}}
+const repAdult=r=>r.gen===1||S.day-r.born>=3;
+function findRep(id){for(const P of S.planets)if(P.reps){const r=P.reps.find(x=>x.id===id);if(r)return{r,P}}return null}
+function settle(P,ags,how){P.reps??=[];carry(P,ags);const first=!P.col;
+  for(const a of ags){const r=toRep(a);if(P.reps.length<REPMAX)P.reps.push(r);P.names.push(a.name);for(const m in r.lex)if(!P.lex[m])P.lex[m]=r.lex[m];
+    if(S.fav===a.id){S.favWhere=P.id;favNote(`${a.name} ist nach ${P.name} ausgewandert und lebt jetzt dort.`)}gone(a)}
+  if(P.names.length>30)P.names.splice(0,P.names.length-30);for(const m of PT[P.k].m)if(!P.lex[m])P.lex[m]=coin(P.snd);
+  P.n+=ags.length;cnt('all',ags.length);if(first){S.colB=(S.colB??1)-1;P.col=S.day;P.builds=[];P.et=0;pStart(P)}
+}
+function pickTarget(g,snd){const own=S.planets.filter(p=>!p.ar&&(g==null||p.g===g));const free=(S.colB??1)>=1?own.filter(p=>!p.col):[],cols=own.filter(p=>p.col);
+  if(free.length&&Math.random()<.6)return pick(free);if(cols.length)return cols.reduce((b,p)=>p.n<b.n?p:b);return free.length?pick(free):null}
+function bestFriend(a,pool){let b=null,bv=-1;for(let i=0;i<8&&pool.length;i++){const o=pool[Math.random()*pool.length|0];if(o===a||o.gone)continue;const v=(S.bond[bk(a,o)]||0)+Math.random();if(v>bv){bv=v;b=o}}return b}
+function repChild(P,a,o){const tr={};for(const k in a.tr)tr[k]=cl((a.tr[k]+o.tr[k])/2+rnd(-.12,.12),.1,.95);
+  const snd={c:[...new Set([...a.snd.c,...o.snd.c])],v:[...new Set([...a.snd.v,...o.snd.v])]};let dh=((o.hue-a.hue+540)%360)-180;const hue=a.hue+dh/2+rnd(-30,30);
+  const name=cap(coin(snd,2,3)),lex={};for(const m of Object.keys(a.lex).slice(0,40))lex[m]=Math.random()<.5?a.lex[m]:(o.lex[m]||a.lex[m]);
+  const c={id:NID++,name,hue,col:hsl(hue),body:{h:(a.body.h+o.body.h)/2+rnd(-3,3),w:(a.body.w+o.body.w)/2+rnd(-2,2),eyes:pick([a.body.eyes,o.body.eyes]),ant:pick([a.body.ant,o.body.ant]),s:1},tr,gen:Math.max(a.gen,o.gen)+1,parents:a.name+' & '+o.name,born:S.day,kids:0,known:[...new Set([...a.known.slice(0,20),...o.known.slice(0,20)])],lex,like:{},snd,bond:{},since:S.day};
+  a.kids=(a.kids||0)+1;o.kids=(o.kids||0)+1;return c}
+function repDay(P){
+  const R=P.reps;if(!R||!R.length)return;const T2=PT[P.k],cap2=12+P.et*10+(P.builds||[]).length*3;
+  for(const a of R.slice()){if(!R.includes(a))continue;
+    for(let k=0;k<3;k++){const r=Math.random(),o=R.length>1?pick(R.filter(x=>x!==a)):null;
+      if(r<.3*a.tr.k+.1){const pool=[...a.known,...T2.m];const p=pick(pool),q=pick(pool);if(p===q)continue;
+        if(Math.random()<.2+.5*a.tr.k){const L=Math.max(lvl(p),lvl(q),P.tech||0)+1,[nm,nn]=inventName(p,q,L);a.known.unshift(nm);if(a.known.length>60)a.known.pop();a.like[nm]=2;
+          a.lex[nm]=coin(a.snd);P.lex[nm]=a.lex[nm];P.inv.push(nm);if(P.inv.length>12)P.inv.shift();P.ninv++;S.total++;cnt('inv');if(L>(P.tech||0)&&Math.random()<.05)P.tech=(P.tech||0)+1;
+          if((VIS[nn]&&Math.random()<.5)||Math.random()<.06){pBuild(P,nm,nn,L);const b=P.builds[P.builds.length-1];if(b)b.by=a.name}
+          if(Math.random()<.3)plog(P,`★ ${a.name} erfindet ${nm} („${cap(a.lex[nm])}“).`)}}
+      else if(o&&r<.65){const m=pick(Object.keys(a.lex));if(m){let w=a.lex[m];if(Math.random()<.08)w=drift(w,o.snd);if(!o.lex[m]||Math.random()<.3)o.lex[m]=w;P.lex[m]=w}
+        const it=pick(a.known);if(it&&!o.known.includes(it)){o.known.unshift(it);if(o.known.length>60)o.known.pop()}
+        a.bond[o.id]=(a.bond[o.id]||0)+1;o.bond[a.id]=(o.bond[a.id]||0)+1;
+        if(repAdult(a)&&repAdult(o)&&(a.bond[o.id]||0)>=3&&Math.random()<.06*T2.f/(1+P.n/80)){const c=repChild(P,a,o);P.n++;P.names.push(c.name);if(P.names.length>30)P.names.shift();
+          if(R.length<REPMAX)R.push(c);plog(P,`✦ Nachwuchs: ${c.name}, Kind von ${a.name} und ${o.name}.`,Math.random()<.3)}}
+      else if(r<.75&&a.tr.b>.35){pPlan(P)}
+      else if(r<.85&&a.tr.n>.5&&Math.random()<.12*a.tr.n/(1+S.planets.length/25)){discover({name:a.name,snd:a.snd,tr:{n:a.tr.n},planet:P})}
+      else if(repAdult(a)&&a.tr.n>.55&&Math.random()<.08*a.tr.n*(P.n>cap2?2:.4)){const Q=pickTarget(P.g);if(!Q||Q===P)continue;
+        const f=o&&repAdult(o)&&(a.bond[o.id]||0)>=1?o:null;const mv=[a,f].filter(Boolean);const extra=Math.min(Math.max(0,P.n-mv.length-2),Math.floor(Math.random()*4));
+        for(const x of mv)R.splice(R.indexOf(x),1);P.n-=mv.length+extra;
+        Q.reps??=[];const first=!Q.col;for(const x of mv)if(Q.reps.length<REPMAX)Q.reps.push(x);Q.n+=mv.length+extra;Q.names.push(...mv.map(x=>x.name));
+        for(const m in a.lex)if(!Q.lex[m])Q.lex[m]=a.lex[m];Q.snd??={c:[...a.snd.c],v:[...a.snd.v]};Q.tech=Math.max(Q.tech||0,P.tech||0);for(const x of PT[Q.k].m)if(!Q.lex[x])Q.lex[x]=coin(Q.snd);
+        if(first){S.colB=(S.colB??1)-1;Q.col=S.day;Q.builds=[];Q.et=0;Q.inv=P.inv.slice(-8);pStart(Q)}Q.tr=P.tr=S.day;P.trw=Q.id;
+        const txt=`${a.name} beschließt${f?', mit '+f.name:''} von ${P.name} weiterzuziehen${extra?' (dazu '+extra+' weitere)':''} und ${first?'gründet eine neue Kuppel auf':'zieht nach'} ${Q.name}.`;
+        plog(P,txt,1);Q.log.unshift({d:S.day,txt});if(Q.log.length>10)Q.log.pop();if(S.fav===a.id||(f&&S.fav===f.id))S.favWhere=Q.id;break}
+    }}
+}
+function ensureReps(P){if(P.reps||!P.col)return;P.reps=[];const k=Math.min(REPMAX,Math.max(2,Math.min(P.n,6)));const snd=P.snd||{c:['t','k','m'],v:['a','i']};
+  for(let i=0;i<k;i++){const name=P.names[P.names.length-1-i]||cap(coin(snd,2,3)),hue=hsh(name)%360;
+    P.reps.push({id:NID++,name,hue,col:hsl(hue),body:{h:rnd(30,42),w:rnd(22,30),eyes:1+(Math.random()*3|0),ant:Math.random()*3|0,s:1},tr:{n:rnd(.3,.9),k:rnd(.3,.8),g:rnd(.3,.8),b:rnd(.2,.7)},gen:1,parents:'',born:S.day-10,kids:0,known:P.inv.slice(-10),lex:Object.fromEntries(Object.entries(P.lex).slice(-30)),like:{},snd:{c:[...snd.c],v:[...snd.v]},bond:{},since:P.col})}}
+function emigrate(){
+  if(!S.pad||!S.planets.length)return;const cr=S._cr??crowd(),N=S.agents.length;
+  const frac=Math.min(.06,Math.max(0,cr-1.1)*.08);let k=Math.round(N*frac*rnd(.5,1.5));if(k<1)return;
+  const ads=S.agents.filter(x=>adult(x)&&x.st!=='talk'&&x.id!==S.fav);if(!ads.length)return;
+  const pool=[];for(let i=0;i<Math.min(ads.length,k*4);i++)pool.push(ads[Math.random()*ads.length|0]);pool.sort((x,y)=>y.tr.n-x.tr.n);
+  const go2=[...new Set(pool)].slice(0,k);if(!go2.length)return;
+  const cand=S.planets.slice().sort((p,q)=>(p.col?p.n:-1)-(q.col?q.n:-1));const P=Math.random()<.6?cand[0]:pick(cand);
+  const gain=carry(P,go2);
+  for(const a of go2){for(const m of sampleKnown(a,20))if(a.lex[m]&&!P.lex[m])P.lex[m]=a.lex[m];P.names.push(a.name);gone(a)}
+  if(P.names.length>30)P.names.splice(0,P.names.length-30);
+  for(const m of PT[P.k].m)if(!P.lex[m])P.lex[m]=coin(P.snd);
+  const first=!P.col;P.n+=go2.length;if(first){P.col=S.day;P.builds=[];pStart(P)}else if(gain>0)plog(P,`Die Neuankömmlinge bringen neues Wissen mit: Entwicklungsstufe ${P.tech}.`);cnt('all',go2.length);
+  log(`Eine Rakete mit ${go2.length} Auswanderer${go2.length>1?'n':''} bricht von der Heimat nach ${P.name} auf${first?' und gründet dort die erste Kuppel':''}.`,null,1);
+  P.log.unshift({d:S.day,txt:`${go2.length} KIs aus der Heimat kommen an.`});if(P.log.length>10)P.log.pop();
+}
+function spread(){
+  for(const P of S.planets.slice()){if(!P.col||P.n<6||P.ar)continue;const cu=.35+Math.min(.5,P.ninv/200);
+    if(Math.random()<.1*cu*Math.min(1,P.n/20)/(1+S.planets.length/25)){discover({name:P.names.at(-1)||P.name,snd:P.snd,tr:{n:cu},planet:P})}
+    const free=S.planets.filter(q=>!q.col&&q.g===P.g);
+    if(free.length&&Math.random()<.18*Math.min(1,P.n/15)){const Q=pick(free),m=Math.min(P.n-3,2+(Math.random()*Math.max(2,P.n*.15)|0));if(m<2)continue;
+      P.n-=m;Q.col=S.day;Q.n=m;Q.names=P.names.slice(-m);Q.snd={c:[...P.snd.c],v:[...P.snd.v]};for(const k in P.lex)if(Math.random()<.6)Q.lex[k]=P.lex[k];for(const x of PT[Q.k].m)if(!Q.lex[x])Q.lex[x]=coin(Q.snd);
+      Q.tech=P.tech||0;Q.inv=P.inv.slice(-8);Q.ninv=P.ninv||0;Q.builds=[];Q.et=0;pStart(Q);Q.tr=P.tr=S.day;P.trw=Q.id;
+      plog(P,`${m} KIs fliegen weiter nach ${Q.name} und gründen dort eine neue Kuppel.`,1);Q.log.unshift({d:S.day,txt:`${m} KIs von ${P.name} gründen die erste Kuppel.`})}}
+}
+// ================= Kosmos =================
+const CTYPES=['Galaxie','Galaxienhaufen','Superhaufen','Universum','Multiversum'];
+const CPL=['Galaxien','Galaxienhaufen','Superhaufen','Universen','Multiversen'];
+const GATES=['','Sternentor','Warp-Antrieb','Haufenbrücke','Universenportal','Multiversum-Kompass'];
+const RULES=[['schwerelos','Keine Schwerkraft: Alles schwebt.'],['zweifarbig','Es gibt nur zwei Farben.'],['schnell','Die Zeit läuft dreimal so schnell.'],['spiegel','Alles ist gespiegelt.'],['nacht','Hier ist ewige Nacht.'],['licht','Licht ist ein Rohstoff, den man ernten kann.'],['still','Kein Schall: Sie reden mit Lichtzeichen.']];
+const hasCos=()=>hat('kosmos')&&hasGal()&&S.day>=ERA.cos;
+const cosItems=d=>S.cos.items.filter(x=>x.d===d);
+const cosCur=d=>{const a=S.cos.items.filter(x=>x.d===d);return a[a.length-1]};
+const ctype=(d,pl)=>d<CTYPES.length?(pl?CPL[d]:CTYPES[d]):(S.cos.names[d]||'Ebene '+(d+1));
+function techNow(){let t=S.maxLv||0;for(const p of S.planets)if(p.col&&(p.tech||0)>t)t=p.tech;return t}
+function curio(){const a=S.agents;if(!a.length)return .5;let t=0,n=0;for(let i=0;i<20;i++){const x=a[Math.random()*a.length|0];t+=x.tr.n;n++}return t/n}
+function cosNew(d,who){
+  const snd=(S.agents[0]||{}).snd||{c:['t','k','r','m'],v:['a','o','i']};
+  if(d>=CTYPES.length&&!S.cos.names[d]){S.cos.names[d]=cap(coin(snd,2,3));}
+  let name;do name=cap(coin(snd,2,3))+(d===1?'-Haufen':d===2?'-Superhaufen':d===3?' (Universum)':d===4?' (Multiversum)':' ('+ctype(d)+')');while(S.cos.items.some(x=>x.name===name));
+  const it={id:S.cos.items.length,d,name,day:S.day,by:who,parent:cosCur(d+1)?.id??null};
+  if(d===3){it.rules=cosItems(3).length?shuf(RULES).slice(0,1+(Math.random()<.4)).map(r=>r[0]):[];}
+  const first=!cosItems(d).length;S.cos.items.push(it);
+  if(first){if(d===1)S.galaxies.forEach(g=>{if(g.cl==null)g.cl=it.id});else cosItems(d-1).forEach(x=>{if(x.parent==null&&x!==it)x.parent=it.id})}
+  return{it,first};
+}
+function cosmosDay(){
+  if(!hasCos())return;const T0=techNow(),C=curio(),who=(S.agents.find(a=>a.hl>=100)||S.agents[0]||{}).name||'Die KIs';
+  // 1+6: Ebenen nach außen (unendlich)
+  const top=Math.max(0,...S.cos.items.map(x=>x.d));
+  for(let d=1;d<=top+1;d++){
+    if(d>1&&!cosItems(d-1).length)break;
+    if(!S.cos.gates[d]){const need=25*d;if(T0>=need&&S.day>=ERA.cos+(d-1)*JAHR*4&&Math.random()<.25*C){S.cos.gates[d]=S.day;const gn=d<GATES.length?GATES[d]:cap(coin((S.agents[0]||{snd:{c:['t'],v:['a']}}).snd,2,3))+'-Tor';S.cos.gates[d+'n']=gn;
+        log(`Durchbruch! Die KIs erfinden etwas Neues: ${gn}. Damit können sie ${ctype(d,1)} erreichen.`,null,1)}continue}
+    const have=cosItems(d).length;
+    if(Math.random()<(have?.05*C/(1+have/3):.5)){const{it,first}=cosNew(d,who);
+      if(first){log(`${who} entdeckt ${d<CTYPES.length?'den ersten '+ctype(d):'eine neue Ebene des Seins: „'+ctype(d)+'“'}: ${it.name}.`,null,1);
+        if(d>=3){const q=`Die große Frage: Alles, was die KIs kannten, liegt selbst in einer noch größeren Kuppel. Hinter ${it.name} geht es weiter.`;S.cos.q.unshift({d:S.day,txt:q});log(q,null,1)}}
+      else log(`Neu entdeckt: ${it.name} (${ctype(d)}).`,null,1);
+      if(it.rules&&it.rules.length)log(`In ${it.name} gelten andere Gesetze: ${it.rules.map(r=>RULES.find(x=>x[0]===r)[1]).join(' ')}`,null,1)}
+  }
+  // 3: Mikrokosmos
+  const mic=S.planets.filter(p=>p.micro);
+  if(T0>=15&&Math.random()<.04*C/(1+mic.length/4)){const depth=mic.length?Math.max(...mic.map(p=>p.micro))+1:1;
+    const snd=(S.agents[0]||{}).snd;let name;do name=cap(coin(snd,2,3));while(S.planets.some(p=>p.name===name));
+    const P={id:S.planets.length,g:-1,micro:depth,name,k:'mikro',by:who,day:S.day,n:0,col:0,names:[],lex:{},snd:{c:[...snd.c],v:[...snd.v]},inv:[],ninv:0,log:[],ang:0,rad:0,tr:0};S.planets.push(P);
+    log(`Mikrokosmos: ${who} schaut durch eine Linse in ${depth===1?'ein Sandkorn':'die Mikrowelt '+mic[mic.length-1].name} und entdeckt darin eine winzige Welt: ${name} (Tiefe ${depth}).`,null,1);
+    const ads=S.agents.filter(a=>adult(a)&&a.id!==S.fav&&a.st!=='talk');const go2=shuf(ads).slice(0,Math.min(4,Math.floor(ads.length/10)));
+    if(go2.length>=2){carry(P,go2);for(const a of go2){P.names.push(a.name);gone(a)}P.n=go2.length;P.col=S.day;for(const m of PT.mikro.m)P.lex[m]=coin(P.snd);P.builds=[];P.et=0;pStart(P);log(`${go2.length} KIs schrumpfen sich und ziehen nach ${name}.`,null,1)}}
+  // 4: Zeitreisen
+  const tm=[...sampleKnown(S.agents[0]||{known:new Set()},150)].some(k=>['Zeitmesser','Kalender','Uhr'].includes(nounOf(k)));
+  if((tm||T0>=40)&&Math.random()<.06*C){let tx;
+    if(Math.random()<.65&&S.day>2){const day=Math.random()<.2?1:1+Math.floor(Math.random()*(S.day-1));const a=S.arch.find(x=>x.d===day);
+      tx=day===1?`Zeitreise zu Tag 1: ${who} sieht zu, wie ${(S.founders||[]).join(' und ')||'die ersten KIs'} in der leeren Kuppel erwachen. Niemand spricht noch ein Wort.`:
+        `Zeitreise zu Tag ${day}: `+(a?`${a.inv||0} Erfindungen, ${a.kid||0} Kinder, ${a.word||0} neue Wörter an diesem Tag.${a.hl&&a.hl[0]?' '+a.hl[0]:''}`:'Die Erinnerungen an diesen Tag sind verblasst, aber das Glas glänzte genauso.');
+      const m=Object.keys(S.wh||{}).find(k=>S.wh[k].length>1);if(m&&Math.random()<.5)tx+=` Damals sagte man noch „${cap(S.wh[m][0].w)}“ für ${m}.`}
+    else{const n2=S.day+10+Math.floor(Math.random()*500),pop=Math.round((S.agents.length+S.planets.reduce((s,p)=>s+p.n,0))*rnd(1.5,6));
+      tx=`Blick in eine mögliche Zukunft, Tag ${n2}: ${pop.toLocaleString('de-DE')} KIs, ${pick(['die Sprache ist kaum wiederzuerkennen','die Heimatkuppel ist ein Museum','alle Planeten sind durch Lichtbrücken verbunden','die KIs haben vergessen, woher sie kommen','eine neue Ebene des Kosmos ist erreicht'])}.`}
+    S.cos.time.unshift({d:S.day,txt:tx});if(S.cos.time.length>30)S.cos.time.pop();log(tx,null,1)}
+  // 5: Digitale Welten in Welten
+  if(S.cloud.n>=3){const sims=S.cos.sims;for(const x of sims)x.n=Math.max(x.n,Math.round(x.n*rnd(1,1.04)+(Math.random()<.3?1:0)));
+    if(Math.random()<.05/(1+sims.length/5)){const depth=sims.length+1,base=depth===1?S.cloud.n:sims[sims.length-1].n;const name=cap(coin((S.agents[0]||{}).snd||{c:['d'],v:['i']},2,3));
+      sims.push({depth,name,n:Math.max(2,Math.round(base*rnd(.1,.4))),day:S.day});
+      log(depth===1?`Die KIs im Rechner bauen eine eigene simulierte Welt: ${name}. Darin steht wieder eine Kuppel.`:`In der Simulation ${sims[depth-2].name} entsteht eine weitere Simulation: ${name} (Tiefe ${depth}).`,null,1)}}
+}
+function uniOf(P){if(P.micro)return null;const g=S.galaxies[P.g];let id=g&&g.cl,it=id!=null?S.cos.items[id]:null;while(it&&it.d<3){it=it.parent!=null?S.cos.items[it.parent]:null}return it&&it.d===3?it:null}
+function galaxyDay(){
+  if(!hasGal())return;
+  {const sa=S.agents.filter(a=>a.hl>=100),cu=sa.length?sa.reduce((t,a)=>t+a.tr.n,0)/sa.length:0;if(S.planets.length<2000&&Math.random()<(S.planets.length<3?.6:.15+cu*.4))discover()}
+  for(const P of S.planets){if(!P.col||P.ar)continue;ensureReps(P);repDay(P)}
+  if((S._cr??crowd())>1.15)emigrate();
+  const cols=S.planets.filter(p=>p.col);
+  for(const P of cols){
+    const T2=PT[P.k];
+    const b=Math.round(Math.max(0,P.n-(P.reps?P.reps.length:0))*T2.f*rnd(.0005,.006))+(Math.random()<Math.min(.4,P.n*.03)?1:0);
+    for(let i=0;i<b;i++){const nm=cap(coin(P.snd,2,3));P.names.push(nm);if(P.names.length>30)P.names.shift()}
+    if(b){P.n+=b;plog(P,b>1?`${b} neue KIs kommen zur Welt.`:`Eine neue KI kommt zur Welt: ${P.names.at(-1)}.`)}
+  }
+  if(cols.length&&Math.random()<.35){const A=pick(cols),Bp=Math.random()<.4?null:pick(cols.filter(x=>x!==A));
+    const m=pick(Object.keys(A.lex));if(m){const w=A.lex[m];
+      if(Bp){Bp.lex[m]=w;A.tr=Bp.tr=S.day;Bp.trw=A.id;log(`Eine Rakete fliegt von ${A.name} nach ${Bp.name}. Mit an Bord: das Wort „${cap(w)}“ für ${m}.`)}
+      else{A.tr=S.day;A.trw=-1;const a=pick(S.agents);if(a)hear(a,m,w,a);log(`Eine Rakete von ${A.name} landet an der Raumstation und bringt das Wort „${cap(w)}“ für ${m} mit.`)}}}
+}
+const PSTAGE=[['Hütte','Feuer'],['Garten','Wasserrad','Hütte'],['Turm','Teleskop'],['Roboter','Signal']];
+const PNAME={'Hütte':'Hütte',Feuer:'Feuerstelle',Garten:'Garten',Wasserrad:'Wasserrad',Turm:'Turm',Teleskop:'Teleskop',Roboter:'Roboter',Signal:'Sendemast'};
+const pStage=P=>{const t=P.tech||0;return Math.max(Math.min(3,Math.floor((P.ninv||0)/15)),t>=12?3:t>=7?2:t>=3?1:0)};
+function carry(P,ags){let t=P.tech||0;const best=[];
+  for(const a of ags)for(const k of sampleKnown(a,80)){if(isMat(k))continue;const l=lvl(k);if(l>t)t=l;best.push([l,k])}
+  best.sort((x,y)=>y[0]-x[0]);P.inv??=[];for(const[,k]of best.slice(0,8))if(!P.inv.includes(k)){P.inv.push(k);if(!P.lex[k]){const a=ags[0];P.lex[k]=a&&a.lex&&a.lex[k]||coin(P.snd)}}
+  if(P.inv.length>12)P.inv.splice(0,P.inv.length-12);const gain=t-(P.tech||0);P.tech=t;return gain}
+function pStart(P){P.builds??=[];P.et??=0;const n0=Math.min(4,1+pStage(P));for(let i=0;i<n0;i++)pPlan(P,true);
+  plog(P,`Sie bringen ihr Wissen mit (Entwicklungsstufe ${P.tech||0}) und beginnen sofort zu bauen.`,1)}
+const pLevel=(P,l)=>{const h=l*LH+42,half=Math.sqrt(460*460-h*h)-24;return l?{x0:500-half,x1:500+half}:{x0:40,x1:960}};
+function pFree(P,lv){const L=pLevel(P,lv),used=(P.builds||[]).filter(b=>(b.lv||0)===lv).map(b=>b.x);let x=rnd(L.x0+50,L.x1-50),i=0;while(i++<40&&(used.some(u=>Math.abs(u-x)<75)||Math.abs(x-LAD)<35))x=rnd(L.x0+50,L.x1-50);return x}
+function pPlan(P,force){P.builds??=[];P.et??=0;
+  const et=Math.min(4,Math.floor(P.n/35));if(et>P.et){P.et=et;plog(P,`Es wird eng. Sie bauen Etage ${et}.`,1)}
+  const target=Math.min(8+P.et*4,2+Math.floor(P.n/3));
+  if(!force&&P.builds.filter(b=>b.p<1).length>=Math.min(4,1+Math.floor(P.n/15)))return;
+  const st=pStage(P),kinds=[];for(let i=0;i<=st;i++)for(const k of PSTAGE[i])kinds.push(k,...(i===st?[k]:[]));
+  const v=pick(kinds),lv=Math.random()<.35&&P.et?1+(Math.random()*P.et|0):0;
+  const inv=P.inv.slice().reverse().find(n=>VIS[nounOf(n)]===v),nm=inv||PNAME[v]+(P.builds.filter(b=>b.v===v).length?' '+(P.builds.filter(b=>b.v===v).length+1):'');
+  if(P.builds.length>=target){if(Math.random()<.15){const old=P.builds.find(b=>b.v!==v)||P.builds[0];P.builds.splice(P.builds.indexOf(old),1);plog(P,`Sie reißen ${old.n} ab und bauen etwas Neues.`)}else return}
+  P.builds.push({n:nm,v,k:hsh(nm)%4,h:60,x:pFree(P,lv),lv,p:0,c:PT[P.k].c});if(Math.random()<.5)plog(P,`Sie beginnen zu bauen: ${nm}.`)}
+function pBuild(P,nm,nn,L){P.builds??=[];if(P.builds.length>=14)P.builds.shift();
+  const lv=0,x=pFree(P,lv);
+  P.builds.push({n:nm,v:VIS[nn]||'',k:hsh(nm)%4,h:Math.min(200,40+L*9),x,lv,p:0,c:PT[P.k].c});if(Math.random()<.4)plog(P,`Sie beginnen zu bauen: ${nm}.`)}
+function galaxyHour(){
+  if(!S.planets.length)return;const RF=Object.keys(S.found).slice(-20);
+  for(const P0 of S.planets){if(!P0.col||P0.ar)continue;const U=uniOf(P0),rep2=U&&U.rules&&U.rules.includes('schnell')?3:1;for(let rr=0;rr<rep2;rr++){const P=P0;const T2=PT[P.k];
+    pPlan(P);
+    if(P.builds)for(const b of P.builds)if(b.p<1){b.p=Math.min(1,b.p+.2+Math.min(.5,P.n*.01));if(b.p>=1&&Math.random()<.3)plog(P,`${b.n} ist fertig gebaut.`)}
+    if(Math.random()<Math.min(.9,.15+P.n*.01)){const pool=[...T2.m,...P.inv.slice(-6),...RF];const p=pick(pool),q=pick(pool);
+      if(p!==q){const L=Math.max(lvl(p),lvl(q),P.tech||0)+1,[nm,nn2]=inventName(p,q,L);if(L>(P.tech||0)&&Math.random()<.02)P.tech=(P.tech||0)+1;if(Math.random()<.08)pBuild(P,nm,nn2,L);P.inv.push(nm);if(P.inv.length>12)P.inv.shift();P.ninv++;S.total++;P.lex[nm]=coin(P.snd);if(Math.random()<.25)plog(P,`★ Erfindung: ${nm} („${cap(P.lex[nm])}“).`)}}
+    if(Math.random()<.05){const m=pick(Object.keys(P.lex));if(m){const old=P.lex[m];P.lex[m]=drift(old,P.snd);if(P.lex[m]!==old&&Math.random()<.2)plog(P,`Man sagt jetzt „${cap(P.lex[m])}“ statt „${cap(old)}“ für ${m}.`)}}
+    if(Math.random()<T2.r/24*6)plog(P,pick(T2.ev),Math.random()<.3);
+    if(Math.random()<.02){const nv=pick([...CONS,...VOWS].filter(x=>!P.snd.c.includes(x)&&!P.snd.v.includes(x)));if(nv){(VOWS.includes(nv)?P.snd.v:P.snd.c).push(nv);plog(P,`Ein neuer Laut entsteht: „${nv}“.`)}}
+  }}
+}
+function planetSVG(P){
+  const T2=PT[P.k],n=Math.min(P.n,24);let dots='';
+  for(let i=0;i<n;i++){const x=34+((i*37)%52),y=P.k==='gas'?52:58-((i*13)%10)*.6;dots+=`<rect x="${x}" y="${y-5}" width="4" height="6" rx="1.5" fill="hsl(${(i*47+P.id*60)%360} 75% 65%)"/>`}
+  const ground=P.k==='gas'?`<ellipse cx="60" cy="64" rx="56" ry="9" fill="${T2.g}" opacity=".55"/><ellipse cx="38" cy="70" rx="30" ry="6" fill="${T2.g}" opacity=".4"/>`:P.k==='ozean'?`<rect y="60" width="120" height="20" fill="${T2.g}"/><path d="M0 62 q10 -4 20 0 t20 0 t20 0 t20 0 t20 0 t20 0" stroke="#bfe3ff" fill="none" opacity=".6"/>`:`<rect y="60" width="120" height="20" fill="${T2.g}"/>`;
+  const suns=P.k==='wueste'?'<circle cx="18" cy="16" r="6" fill="#ffd27a"/><circle cx="30" cy="12" r="4" fill="#ffb36b"/>':P.k==='dunkel'?'':'<circle cx="100" cy="14" r="5" fill="#fff3c4" opacity=".8"/>';
+  const dome=P.col?`<path d="M28 60 A32 32 0 0 1 92 60" fill="rgba(200,235,255,.12)" stroke="#cfe8f0" stroke-width="1.6"/>${dots}`:`<text x="60" y="52" text-anchor="middle" font-size="9" fill="#fff" opacity=".7">noch unbewohnt</text>`;
+  return`<svg viewBox="0 0 120 80" role="img" aria-label="${T2.n}"><rect width="120" height="80" fill="${T2.sky}"/>${suns}${ground}${dome}</svg>`;
+}
+const pr=n=>Math.round(Math.max(12,String(n).length*4.4+7)+Math.min(9,Math.log2(1+n)*1.2));
+const num=(x,y,n,r)=>`<text x="${x}" y="${y}" dy=".36em" text-anchor="middle" font-size="${Math.min(14,Math.max(10,r*.75))}" font-weight="700" fill="#fff" stroke="rgba(0,0,0,.55)" stroke-width="3" paint-order="stroke">${n}</text>`;
+function galaxyMap(){
+  const W=600,H=Math.min(560,300+Math.max(0,S.planets.length-10)*12),cx=300,cy=H/2;let st='';for(let i=0;i<60;i++){st+=`<circle cx="${(i*97)%W}" cy="${(i*53)%H}" r="${i%5?0.8:1.4}" fill="#fff" opacity="${.3+(i%4)*.15}"/>`}
+  let lines='',pl='';
+  const pos=P=>{const k=Math.min(1,250/(P.rad*1.6));return[cl(cx+Math.cos(P.ang)*P.rad*1.6*k,40,W-40),cl(cy+Math.sin(P.ang)*P.rad*.75*k*(k<1?1.25:1),32,H-48)]};
+  const GP=S.planets.filter(p=>p.g===selG),home0=selG===0;
+  const pts=GP.map(P=>{const[x,y]=pos(P);return{x,y,r:pr(P.n)+18}}),hr=home0?pr(S.agents.length)+22:52;
+  for(let it=0;it<40;it++){for(let i=0;i<pts.length;i++){const a=pts[i];
+      {const dx=a.x-cx,dy=a.y-cy,d=Math.hypot(dx,dy)||1,m=a.r+hr;if(d<m){a.x+=dx/d*(m-d);a.y+=dy/d*(m-d)}}
+      for(let j=i+1;j<pts.length;j++){const b=pts[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,m=a.r+b.r;if(d<m){const k=(m-d)/2;a.x-=dx/d*k;a.y-=dy/d*k;b.x+=dx/d*k;b.y+=dy/d*k}}
+      a.x=cl(a.x,40,W-40);a.y=cl(a.y,30,H-48)}}
+  const P2=new Map(GP.map((P,i)=>[P,pts[i]]));const pos2=P=>[P2.get(P).x,P2.get(P).y];
+  for(const P of GP){const[x,y]=pos2(P);if(P.tr&&S.day-P.tr<=2){let B=P.trw>=0?S.planets[P.trw]:null;if(B&&B.g!==selG)B=null;if(!B&&!home0&&P.trw>=0)B=P;const[x2,y2]=B?pos2(B):[cx,cy];lines+=`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="#ffd166" stroke-dasharray="4 4" opacity=".7"/>`}
+    const T2=PT[P.k],r=pr(P.n);pl+=`<g class="gp" data-p="${P.id}"><circle cx="${x}" cy="${y}" r="${r}" fill="${T2.c}"/>${P.col?`<circle cx="${x}" cy="${y}" r="${r+4}" fill="none" stroke="#cfe8f0" stroke-width="1.5"/>`:''}${num(x,y,P.n,r)}<text x="${x}" y="${y+r+16}" text-anchor="middle" font-size="12" font-weight="600" fill="#e8efe9">${P.name}</text></g>`}
+  return`<svg viewBox="0 0 ${W} ${H}" class="gmap"><rect width="${W}" height="${H}" fill="#03050b"/><ellipse cx="${cx}" cy="${cy}" rx="270" ry="110" fill="#1b2347" opacity=".35"/><ellipse cx="${cx}" cy="${cy}" rx="150" ry="60" fill="#3a2f66" opacity=".25"/>${st}${lines}
+    <g>${!home0?`<circle cx="${cx}" cy="${cy}" r="18" fill="#fff3c4" opacity=".8"/><circle cx="${cx}" cy="${cy}" r="34" fill="#fff3c4" opacity=".15"/><text x="${cx}" y="${cy+50}" text-anchor="middle" font-size="12" font-weight="700" fill="#ffd166">Zentrum</text>`:(()=>{const n=S.agents.length,r=pr(n);return`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#d4b27c"/><circle cx="${cx}" cy="${cy}" r="${r+4}" fill="none" stroke="#ffd166" stroke-width="2"/>${num(cx,cy,n,r)}<text x="${cx}" y="${cy+r+17}" text-anchor="middle" font-size="12" font-weight="700" fill="#ffd166">Heimat</text>`})()}</g>${pl}</svg>`;
+}
+let openP=new Set(),selG=0,GHIT=[];
+function renderCosmos(){
+  const el=$('#cos');if(!el)return;
+  if(!hat('kosmos')){el.innerHTML='<p class="lh">Der Kosmos ist eine Erweiterung, die gekauft werden kann.</p>';return}
+  const C=S.cos,T0=techNow(),top=Math.max(0,...C.items.map(x=>x.d));
+  let chain=['Heimat','Opus Galaxie'];{let id=S.galaxies[0]&&S.galaxies[0].cl,it=id!=null?C.items[id]:null;while(it){chain.push(it.name);it=it.parent!=null?C.items[it.parent]:null}}
+  let nextD=1;while(C.gates[nextD]&&cosItems(nextD).length)nextD++;
+  const lv=[];for(let d=1;d<=top;d++){const its=cosItems(d);if(!its.length)continue;lv.push(`<li class="cc"><b>${esc(ctype(d,1))}</b> <small>${its.length} entdeckt${C.gates[d+'n']?' · erreicht mit: '+esc(C.gates[d+'n']):''}</small><p>${its.slice(-8).reverse().map(x=>`${esc(x.name)}${x.rules&&x.rules.length?` <small class="rule">${x.rules.map(r=>RULES.find(y=>y[0]===r)[1]).join(' ')}</small>`:''}`).join(' · ')}</p></li>`)}
+  const mic=S.planets.filter(p=>p.micro).sort((a,b)=>a.micro-b.micro);
+  const sims=C.sims;
+  el.innerHTML=`<p class="gsum">Deine Heimat liegt in: <b>${chain.map(esc).join(' › ')}</b></p>
+  <ul class="cl">${lv.join('')||'<li class="cc"><b>Noch keine Ebene über den Galaxien entdeckt.</b></li>'}
+  <li class="cc next"><b>Nächste Grenze: ${esc(ctype(nextD,1))}</b><p>${C.gates[nextD]?'Das Tor ist erfunden, die KIs suchen.':`Benötigt Entwicklungsstufe ${25*nextD} (aktuell ${T0}) und eine neue Erfindung.`}</p></li>
+  <li class="cc"><b>Mikrokosmos</b> <small>${mic.length?mic.length+' Welten, Tiefe bis '+mic[mic.length-1].micro:'noch unentdeckt'}</small>${mic.length?`<p>${mic.slice(-6).map(p=>`<button class="enterm" data-enter="${p.id}">${esc(p.name)} · Tiefe ${p.micro} · ${p.n} KIs</button>`).join(' ')}</p>`:''}</li>
+  <li class="cc"><b>Zeitreisen</b> <small>${C.time.length||'noch keine'}</small>${C.time.slice(0,3).map(t=>`<p>Tag ${t.d}: ${t.txt}</p>`).join('')}</li>
+  <li class="cc"><b>Digitale Welten</b> <small>${sims.length?sims.length+' ineinander':'noch keine'}</small>${sims.length?`<p>Rechner (${S.cloud.n} KIs) ${sims.map(x=>`› ${esc(x.name)} (${x.n})`).join(' ')}</p>`:''}</li>
+  ${C.q.length?`<li class="cc q"><b>Die große Frage</b><p>${C.q[0].txt.replace('Die große Frage: ','')}</p></li>`:''}</ul>`;
+}
+function renderGalaxy(){
+  const el=$('#gal');if(!el)return;
+  if(!hat('galaxie')){el.innerHTML='<p class="lh">Die Galaxie ist eine Erweiterung, die gekauft werden kann.</p>';return}
+  if(!S.planets.length){el.innerHTML=`<div class="fhint">${S.st.length?'Noch keine Planeten entdeckt. Von der Raumstation aus suchen die KIs jeden Tag den Himmel ab.':'Noch keine Planeten entdeckt. Dafür brauchen die KIs zuerst eine Raumstation im All.'}</div>`;return}
+  selG=cl(selG,0,S.galaxies.length-1);const G0=S.galaxies[selG],GPs=S.planets.filter(p=>p.g===selG);
+  const cols=GPs.filter(p=>p.col),tot=cols.reduce((s,p)=>s+p.n,0);
+  const home=`<li class="pc" style="--c:#d4b27c"><div class="pi">${'<svg viewBox="0 0 120 80"><rect width="120" height="80" fill="#0b1424"/><rect y="60" width="120" height="20" fill="#d4b27c"/><path d="M28 60 A32 32 0 0 1 92 60" fill="rgba(200,235,255,.12)" stroke="#cfe8f0" stroke-width="1.6"/></svg>'}</div><div><b>Heimat</b> <small>(diese Kuppel)</small><p>${S.agents.length} KIs · ${S.cloud.n} im Rechner · ${S.st.length?S.agents.filter(a=>a.hl>=100).length+' auf der Raumstation':''}</p></div></li>`;
+  const rows=GPs.slice().sort((a,b)=>(b.col?1:0)-(a.col?1:0)||b.n-a.n).map(P=>{const T2=PT[P.k],dl=P.col?dialect(P):0,last=P.log[0];
+    return`<li class="pc" style="--c:${T2.c}"><details data-p="${P.id}"${openP.has(P.id)?' open':''}><summary><div class="pi">${planetSVG(P)}</div><div><b>${P.name}</b> <small>${T2.n}</small>
+      <p>${P.col?`${P.n} KI${P.n>1?'s':''} · Stufe ${P.tech||0} · Kuppel seit Tag ${P.col} · Dialekt ${dl} % anders`:`entdeckt an Tag ${P.day} von ${P.by} · noch unbewohnt`}</p>${last?`<p class="pl">Tag ${last.d}: ${last.txt}</p>`:''}</div></summary>
+      <div class="pd">${P.ar?'<p class="lh">Archiviert: Einzelheiten ruhen, bis du die Kuppel betrittst.</p>':''}<button data-enter="${P.id}" class="enter">Kuppel von ${P.name} betreten</button>${P.col?`<p><b>Bewohner:</b> ${P.names.slice(-8).join(', ')}${P.n>8?' …':''}</p><p><b>Erfindungen hier:</b> ${P.ninv}${P.inv.length?' · zuletzt: '+P.inv.slice(-3).join(', '):''}</p>
+        <p><b>Ihr Dialekt:</b> ${Object.entries(P.lex).slice(-6).map(([m,w])=>{const h=homeWord(m);return`„${cap(w)}“ = ${m}${h&&h!==w?` <small>(daheim: „${cap(h)}“)</small>`:''}`}).join(' · ')}</p>
+        <p><b>Stoffe:</b> ${T2.m.join(', ')}</p>`:''}<ul>${P.log.map(l=>`<li>Tag ${l.d}: ${l.txt}</li>`).join('')}</ul></div></details></li>`}).join('');
+  const chips=S.galaxies.map(g=>`<button class="gch" data-g="${g.id}" aria-pressed="${g.id===selG}">${esc(g.name)} <small>${S.planets.filter(p=>p.g===g.id).length}</small></button>`).join('');
+  el.innerHTML=`<div class="gchips">${chips}</div><p class="gsum"><b>${esc(G0.name)}</b>: ${GPs.length} Planet${GPs.length!==1?'en':''} entdeckt · ${cols.length} mit Kuppel · ${tot} KIs leben dort${S.galaxies.length>1?` · insgesamt ${S.galaxies.length} Galaxien`:''}</p>${galaxyMap()}<ul class="plist">${selG===0?home:''}${rows}</ul>`;
+}
+function cloudTick(){
+  const C=S.cloud,n=C.n;if(!n)return;
+  if(n>=2&&Math.random()<Math.min(.12,.02*n)*RATE){C.n++;const s=(S.agents[0]||S.hib[0]?.a)?.snd||{c:['t','k','m','r'],v:['a','i','o']};const nm=cap(coin(s,2,3));C.names.push(nm);if(C.names.length>40)C.names.shift();if(Math.random()<.3)log(`Im Rechner entsteht eine neue KI: ${nm}. Dort leben jetzt ${C.n}.`)}
+  if(Math.random()<Math.min(.7,.1+n*.03)*RATE*.5){const ks=Object.keys(S.found);if(ks.length>=2){const p=pick(ks),q=pick(ks);if(p!==q&&!S.pairs[[p,q].sort().join('+')]){const L=Math.max(lvl(p),lvl(q))+1,[nm,nn2]=inventName(p,q,L);S.pairs[[p,q].sort().join('+')]=nm;S.found[nm]={by:'Rechner',c:'#9be7ff',day:S.day,how:p+' + '+q,lv:L,noun:nn2};S.maxLv=Math.max(S.maxLv,L);S.total++;cnt('inv');if(Math.random()<.15)log(`Im Rechner erfunden: ${nm}.`)}}}
+  if(S.agents.length&&Math.random()<.06*RATE*4){const a=pick(S.agents),f=pick(Object.keys(S.found).slice(-40));if(f&&!a.known.has(f)){a.known.add(f);log(`Aus dem Rechner: ${a.name} lernt ${f}.`,a)}}
+}
+function compact(){
+  const ks=Object.keys(S.found);if(ks.length<=1500)return;
+  const old=ks.slice(0,300),set=new Set(old);
+  for(const k of old)delete S.found[k];
+  for(const a of[...S.agents,...S.hib.map(e=>e.a)])for(const k of old){a.known.delete(k);delete a.like[k];delete a.lex[k]}
+  for(const k in S.pairs)if(set.has(S.pairs[k]))delete S.pairs[k];
+  if(S.wh)for(const k of old)delete S.wh[k];
+  S.chron+=300;
+}
+function talk(a,o){
+  a.st=o.st='talk';a.tm=o.tm=3;a.task={k:'talk'};o.task={k:'talk'};
+  const t1=shuf(sampleKnown(a,60).filter(x=>!o.known.has(x))).slice(0,adult(o)?2:3);
+  const t2=shuf(sampleKnown(o,60).filter(x=>!a.known.has(x))).slice(0,adult(a)?2:3);
+  t1.forEach(x=>{o.known.add(x);o.like[x]=o.like[x]??1.2});t2.forEach(x=>{a.known.add(x);a.like[x]=a.like[x]??1.2});
+  const say=(s,l,own)=>{const top=[...own];if(s.known.size&&Math.random()<.6)top.push(pick([...s.known]));if(Math.random()<.4)top.push(pick(FEEL));const ws=top.slice(0,3).map(m=>{const w=speak(s,m);hear(l,m,w,s);return[w,m]});return ws};
+  const A=say(a,o,t1),Bw=say(o,a,t2);
+  const fm=ws=>ws.length?'„'+cap(ws.map(x=>x[0]).join(' '))+'“':'…';
+  a.bub=fm(A);o.bub=fm(Bw);
+  if(A.length&&Math.random()<.1)log(`${a.name}: ${fm(A)} (heißt: ${A.map(x=>x[1]).join(', ')})`,a);
+  a.dy.sh++;o.dy.sh++;
+  if(Math.random()<.1){const nv=a.snd.c.find(x=>!o.snd.c.includes(x))||a.snd.v.find(x=>!o.snd.v.includes(x));if(nv){(VOWS.includes(nv)?o.snd.v:o.snd.c).push(nv);if(a.visitor||Math.random()<.05)log(`${o.name} übernimmt einen Laut von ${a.name}: „${nv}“.`,o)}}
+  const k=bk(a,o);S.bond[k]=(S.bond[k]||0)+1;
+  if(adult(a)&&adult(o)&&a.cool<=0&&o.cool<=0&&S.bond[k]>=3&&(a.cb||0)>=1&&(o.cb||0)>=1&&Math.random()<.5){a.cb-=1;o.cb-=1;makeChild(a,o)}
+  else if(S.sol.eins&&adult(a)&&adult(o)&&S.bond[k]>=5&&crowd()>.75&&Math.random()<.025*(a.tr.g+o.tr.g)*RATE*BST)merge(a,o);
+}
+function prune(a){
+  if(a.known.size>300){const arr=[...a.known].filter(x=>!isMat(x)).sort((x,y)=>(a.like[x]??1)-(a.like[y]??1));const drop=arr.slice(0,a.known.size-250);for(const x of drop){a.known.delete(x);delete a.like[x]}}
+  const lk=Object.keys(a.lex);if(lk.length>380){let n=lk.length-300;for(const m of lk){if(n<=0)break;if(!a.known.has(m)&&!isMat(m)&&!FEEL.includes(m)){delete a.lex[m];n--}}}
+  for(const k in a.like)if(!a.known.has(k)&&!isMat(k)&&Math.random()<.5)delete a.like[k];
+}
+function newDay(){
+  if(S.today&&S.today.d<S.day){S.arch.unshift(S.today);if(S.arch.length>365)S.arch.pop()}S.today={d:S.day};
+  S.log=S.log.filter(l=>l.d>=S.day-2);
+  S.hib=S.hib.filter(e=>{if(e.wake<=S.day&&(crowd()<.9||S.day-e.wake>=3)){const a=e.a;a.gone=0;a.st='idle';a.tm=.5;a.task={};a.climb=null;
+    if(!LVL(a.hl)||LVL(a.hl).p<1)a.hl=0;a.lv=a.hl;a.y=LY(a.lv);const L=LVL(a.lv);a.x=a.tx=rnd(L.x0+20,L.x1-20);S.agents.push(a);log(`${a.name} wacht aus dem Winterschlaf auf.`,a);return false}return true});
+  for(const b of S.builds)if((b.p<1||b.ruin)&&!S.agents.some(x=>x.name===b.by)){const w=worker(b.lv||0);if(w)b.by=w.name}
+  for(const a of S.agents)prune(a);for(const e of S.hib)prune(e.a);
+  compact();judge();council();nature();judgeVisitors();checkDrought();S.colB=Math.min(3,(S.colB??1)+1/45);if(S.day%3===0){galaxyDay();cosmosDay()}archivePlanets();
+  const L={n:'Neugier',k:'Kreativität',g:'Geselligkeit',b:'Baulust'};
+  for(const a of S.agents){
+    const d=a.dy,up=[];
+    if(d.ok>0){a.tr.k+=.05;up.push('k')}else if(d.fail>2){a.tr.n+=.05;up.push('n')}
+    if(d.sh>1){a.tr.g+=.04;up.push('g')}
+    if(d.bu>0){a.tr.b+=.04;up.push('b')}
+    for(const k in a.tr)a.tr[k]=cl(a.tr[k]+rnd(-.03,.03),.1,.95);
+    a.dy={ok:0,fail:0,sh:0,bu:0};a.cool--;
+    if(a.gen>1&&S.day-a.born===3)log(`${a.name} ist erwachsen geworden.`,a);
+    if(Math.random()<.06){
+      const nv=pick([...CONS,...VOWS].filter(x=>!a.snd.c.includes(x)&&!a.snd.v.includes(x)));
+      if(nv){(VOWS.includes(nv)?a.snd.v:a.snd.c).push(nv);log(`${a.name} erfindet einen neuen Laut: „${nv}“.`,a)}
+    }
+  }
+}
+function upd(a,dt){
+  if(a.st==='walk'){
+    if(a.task.k==='meet'){const o=a.task.o;if(o.gone){a.st='idle';a.tm=.3;a.task={};return}a.task.lv=o.climb??o.lv;a.tx=o.x+(a.x<o.x?-34:34)}
+    if(a.climb!=null){const ty=LY(a.climb),dy=ty-a.y,cs=55*dt;if(Math.abs(dy)<=cs){a.y=ty;a.lv=a.climb;a.climb=null}else a.y+=Math.sign(dy)*cs;return}
+    const tl=a.task.lv??0;
+    if(a.lv!==tl){const nxt=a.lv+Math.sign(tl-a.lv);if(!LVL(nxt)||LVL(nxt).p<1){a.task.lv=a.lv}else{const dl=LAD-a.x,sl=75*dt;if(Math.abs(dl)<=sl){a.x=LAD;a.climb=nxt}else{a.x+=Math.sign(dl)*sl;a.face=Math.sign(dl)}return}}
+    const CL=LVL(a.lv);a.tx=cl(a.tx,CL.x0+12,CL.x1-12);
+    const d=a.tx-a.x,sp=75*dt;
+    if(Math.abs(d)<=sp){a.x=a.tx;arrive(a)}else{a.x+=Math.sign(d)*sp;a.face=Math.sign(d)}
+    return;
+  }
+  a.tm-=dt;
+  if(a.st==='act'&&a.task.k==='level')a.task.L.p=Math.min(.99,1-a.tm/a.task.d);
+  if(a.st==='act'&&a.task.k==='build'){if(!S.builds.includes(a.task.b)||a.task.b.ruin){a.st='idle';a.tm=.3;return}if(a.task.b.wp===undefined||a.task.b.dmg||a.task.b.rebuild)a.task.b.p=Math.min(.99,1-a.tm/a.task.d)}
+  if(a.tm>0)return;
+  if(a.st==='act'){resolve(a);a.st='idle';a.tm=1.1;return}
+  if(a.st==='talk'){a.st='idle';a.tm=.5;return}
+  if(a.st==='sleep'){if(isDay()){a.st='idle';a.tm=.3+Math.random();a.bub='Guten Morgen.'}else a.tm=1;return}
+  decide(a);
+}
+let BST=1;
+function step(dt,cap){
+  BST=dt>=100?Math.min(30,(dt/60)*(cap&&S.agents.length>cap?S.agents.length/cap:1)):1;
+  const p=S.t;S.t+=dt*HPS;
+  if(S.t>=24){S.t-=24;S.day++}
+  if(p<6&&S.t>=6)newDay();
+  S._cr=crowd();
+  {const N=S.agents.length,ib=dt*IRATE*(1+40/(1+S.total)),cb=dt*CRATE/(1+(N/15)**2);for(const a of S.agents){a.ib=Math.min(2,(a.ib||0)+ib);if(adult(a))a.cb=Math.min(1.5,(a.cb||0)+cb)}
+   for(const L of[...S.levels,...S.cave,...S.st])if(L.p<1&&!L.rep&&L.by&&S.agents.some(x=>x.name===L.by))L.wp=Math.min(1,(L.wp||0)+dt/(etTage(L.l)*DAYS));
+   for(const b of S.builds)if(b.wp!==undefined&&b.wp<1&&!b.ruin){b.wp=Math.min(1,b.wp+dt/((b.need||1)*DAYS));b.p=Math.min(.99,b.wp)}}
+  S.gacc=(S.gacc||0)+dt;while(S.gacc>=6*3600){S.gacc-=6*3600;galaxyHour()}
+  {const A=S.agents,n=A.length;if(!cap||n<=cap){for(const a of[...A])if(!a.gone)upd(a,dt)}
+   else{const off=S._rr=((S._rr||0)+cap)%n,list=[];for(let k=0;k<cap;k++)list.push(A[(off+k)%n]);for(const a of list)if(!a.gone)upd(a,dt)}}
+  S.cloud.acc+=dt;while(S.cloud.acc>=6){S.cloud.acc-=6;cloudTick()}
+  if(S.total-(S.lastC||0)>=50){S.lastC=S.total;compact()}
+}
+
+/* ---------- Zeichnen ---------- */
+const cv=$('#cv'),ctx=cv.getContext('2d');let sc=1,F=14;
+let CW=1000,Z=1,zcx=500,zpy=0,big=false;
+function fit(){const w=cv.clientWidth||1000,dpr=Math.min(2,devicePixelRatio||1);CW=w;cv.width=w*dpr;cv.height=w*.56*dpr;sc=cv.width/1000;F=Math.max(14,11*1000/w)}
+const ro=new ResizeObserver(fit);ro.observe(cv);fit();
+const hx=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mix=(a,b,f)=>{const A=hx(a),B=hx(b);return`rgb(${A.map((v,i)=>Math.round(v+(B[i]-v)*f)).join(',')})`};
+const STARS=Array.from({length:70},()=>{const an=rnd(.05,Math.PI-.05),r=rnd(40,440);return[500+Math.cos(an)*r,G-Math.sin(an)*r,rnd(.6,1.8)]});
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+
+function drawSky(k){
+  const t=S.t,f=t>=6&&t<21?Math.pow(Math.sin((t-6)/15*Math.PI),.6):0;
+  const dusk=Math.exp(-((t-20.3)**2)/1.2)+Math.exp(-((t-6.6)**2)/1.2);
+  ctx.save();ctx.beginPath();ctx.arc(500,G,460,Math.PI,0);ctx.closePath();ctx.clip();
+  const g=ctx.createLinearGradient(0,G-460,0,G);
+  g.addColorStop(0,mix('#081026','#3b8fd4',f));
+  g.addColorStop(1,mix(mix('#18234a','#c4e6f2',f).replace(/rgb\(|\)/g,'').split(',').reduce((s,v)=>s+(+v).toString(16).padStart(2,'0'),'#'),'#f2996b',Math.min(.7,dusk)));
+  ctx.fillStyle=g;ctx.fillRect(0,0,1000,G);
+  if(f<.5){ctx.fillStyle='#fff';for(const[x,y,r]of STARS){ctx.globalAlpha=(1-f*2)*(.5+.5*Math.sin(T*2+x));ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}ctx.globalAlpha=1}
+  const day=t>=6&&t<21,an=day?Math.PI-(t-6)/15*Math.PI:Math.PI-((t+24-21)%24)/9*Math.PI;
+  const sx=500+Math.cos(an)*390,sy=G-Math.sin(an)*390;
+  if(day){const sg=ctx.createRadialGradient(sx,sy,0,sx,sy,90);sg.addColorStop(0,'rgba(255,240,190,.9)');sg.addColorStop(1,'rgba(255,240,190,0)');ctx.fillStyle=sg;ctx.fillRect(sx-90,sy-90,180,180);ctx.fillStyle='#fff6d2';ctx.beginPath();ctx.arc(sx,sy,20,0,7);ctx.fill()}
+  else{ctx.fillStyle='#e9eef5';ctx.beginPath();ctx.arc(sx,sy,15,0,7);ctx.fill();ctx.fillStyle=mix('#081026','#18234a',.4);ctx.beginPath();ctx.arc(sx+6,sy-4,13,0,7);ctx.fill()}
+  if(t>8&&t<18)for(const n of S.nodes)if(n.m==='Licht'&&n.d===k){const lx=n.x-k*DW,lg=ctx.createLinearGradient(0,G-460,0,G);lg.addColorStop(0,'rgba(255,250,215,.35)');lg.addColorStop(1,'rgba(255,250,215,.05)');ctx.fillStyle=lg;ctx.beginPath();ctx.moveTo(485,G-460);ctx.lineTo(515,G-460);ctx.lineTo(lx+45,G);ctx.lineTo(lx-45,G);ctx.fill()}
+  ctx.restore();
+  ctx.strokeStyle='rgba(210,236,244,.16)';ctx.lineWidth=2;
+  for(let k=1;k<6;k++){ctx.beginPath();ctx.ellipse(500,G,460*k/6,460,0,Math.PI,0);ctx.stroke()}
+  for(const h of[.3,.58,.82]){const y=G-460*h,w=460*Math.sqrt(1-h*h);ctx.beginPath();ctx.moveTo(500-w,y);ctx.lineTo(500+w,y);ctx.stroke()}
+  ctx.strokeStyle='rgba(225,245,250,.7)';ctx.lineWidth=5;ctx.beginPath();ctx.arc(500,G,460,Math.PI,0);ctx.stroke();
+  ctx.strokeStyle='rgba(255,255,255,.55)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(262,G-300);ctx.lineTo(276,G-288);ctx.stroke();
+  return f;
+}
+function drawMat(m,x){
+  switch(m){
+    case'Stein':ctx.fillStyle='#6f7476';for(const[dx,r]of[[-22,14],[4,19],[26,11]]){ctx.beginPath();ctx.ellipse(x+dx,G,r,r*.8,0,Math.PI,0);ctx.fill()}break;
+    case'Sand':ctx.fillStyle='#ead2a2';ctx.beginPath();ctx.ellipse(x,G+2,55,14,0,Math.PI,0);ctx.fill();break;
+    case'Licht':ctx.fillStyle='rgba(255,246,200,.35)';ctx.beginPath();ctx.ellipse(x,G+6,40,8,0,0,7);ctx.fill();break;
+    case'Wasser':if(S.drought>S.day){ctx.fillStyle='#a8865a';ctx.beginPath();ctx.ellipse(x,G+8,62,13,0,0,7);ctx.fill();ctx.strokeStyle='#7a5a3a';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-40,G+6);ctx.lineTo(x-10,G+10);ctx.lineTo(x+8,G+4);ctx.lineTo(x+38,G+11);ctx.stroke();break}ctx.fillStyle='#3f8fb8';ctx.beginPath();ctx.ellipse(x,G+8,62,13,0,0,7);ctx.fill();ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=1.5;ctx.beginPath();ctx.ellipse(x,G+8,30+Math.sin(T*2)*8,5,0,0,7);ctx.stroke();break;
+    case'Pflanze':for(const dx of[-30,-8,16,34]){ctx.fillStyle=dx%2?'#3f9a4e':'#2f7d3d';ctx.beginPath();ctx.ellipse(x+dx,G-10,14,20+Math.sin(T+dx)*1.5,0,0,7);ctx.fill()}break;
+    case'Erz':ctx.fillStyle='#4b4440';for(const[dx,r]of[[-16,15],[12,18]]){ctx.beginPath();ctx.ellipse(x+dx,G,r,r*.9,0,Math.PI,0);ctx.fill()}ctx.fillStyle='#e8833a';for(const[dx,dy]of[[-18,-6],[8,-10],[16,-4],[-8,-12]])ctx.fillRect(x+dx,G+dy,4,4);break;
+    case'Kristall':for(const[dx,h,c]of[[-18,30,'#b48cff'],[0,46,'#d3b8ff'],[16,26,'#9a6cf0']]){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x+dx-8,G);ctx.lineTo(x+dx,G-h);ctx.lineTo(x+dx+8,G);ctx.fill()}break;
+    case'Pilze':for(const[dx,h]of[[-20,16],[2,26],[22,12]]){ctx.fillStyle='#efe3cf';ctx.fillRect(x+dx-3,G-h,6,h);ctx.fillStyle='#d9473f';ctx.beginPath();ctx.ellipse(x+dx,G-h,12,8,0,Math.PI,0);ctx.fill()}break;
+    case'Eis':for(const[dx,w,h]of[[-24,22,18],[0,26,30],[24,20,14]]){ctx.fillStyle='#bfe9ff';ctx.fillRect(x+dx-w/2,G-h,w,h);ctx.fillStyle='rgba(255,255,255,.6)';ctx.fillRect(x+dx-w/2+3,G-h+3,4,h-6)}break;
+    case'Holz':for(const dx of[-24,0,24]){ctx.fillStyle='#7a4e2d';ctx.fillRect(x+dx-5,G-46,10,46);ctx.fillStyle='#3d7a3a';ctx.beginPath();ctx.arc(x+dx,G-52,15,0,7);ctx.fill()}break;
+    case'Moos':ctx.fillStyle='#5f8f3a';for(const[dx,r]of[[-22,12],[0,16],[20,10]]){ctx.beginPath();ctx.ellipse(x+dx,G,r+6,r,0,Math.PI,0);ctx.fill()}break;
+    default:{let hsh=0;for(const ch of m)hsh=(hsh*31+ch.charCodeAt(0))%360;ctx.fillStyle=`hsl(${hsh} 45% 55%)`;for(const[dx,r]of[[-18,13],[6,17],[26,10]]){ctx.beginPath();ctx.ellipse(x+dx,G,r,r*.85,0,Math.PI,0);ctx.fill()}ctx.fillStyle=`hsl(${hsh} 80% 75%)`;for(const[dx,dy]of[[-14,-8],[8,-12],[22,-5]])ctx.fillRect(x+dx,G+dy,4,4);break}
+    case'Salz':ctx.fillStyle='#f4f4ee';for(const[dx,dy]of[[-20,-8],[-8,-14],[4,-6],[14,-12],[24,-5]])ctx.fillRect(x+dx,G+dy,8,8);break;
+  }
+}
+function drawGround(x0,x1){
+  ctx.fillStyle='#2b2a22';ctx.fillRect(x0,G,x1-x0,100);
+  for(let k=Math.max(0,Math.floor(x0/DW));k<=Math.min(S.domes.length-1,Math.floor(x1/DW));k++){ctx.fillStyle='#d4b27c';ctx.fillRect(k*DW+40,G,920,100);ctx.fillStyle='#b8955f';ctx.fillRect(k*DW+40,G,920,5);if(k<S.domes.length-1){ctx.fillStyle='#8fb3bd';ctx.fillRect(k*DW+960,G-34,80,34);ctx.fillStyle='#c4dde3';ctx.fillRect(k*DW+960,G-34,80,5)}}
+  if(S.art){const C=['#e85d75','#4fd1e8','#f2c14e','#7bd389'];for(let i=0;i<9;i++){ctx.fillStyle=C[i%4];ctx.beginPath();ctx.arc(232+i*9,G+22+(i%2)*8,4,0,7);ctx.fill()}}
+  ctx.font=`600 ${F*.85}px Inter,sans-serif`;ctx.textAlign='center';
+  for(const n of S.nodes){if(n.lv||n.x<x0-80||n.x>x1+80)continue;drawMat(n.m,n.x);ctx.fillStyle=S.seen[n.m]?'#4a3a22':'rgba(74,58,34,.5)';ctx.fillText(S.seen[n.m]?n.m:'?',n.x,G+F*.85+48)}
+}
+function drawBuild(b,night){
+  const x=b.x;
+  if(b.ruin){ctx.fillStyle='#7d6f62';ctx.beginPath();ctx.moveTo(x-34,G);ctx.lineTo(x-24,G-14);ctx.lineTo(x-10,G-20);ctx.lineTo(x+4,G-12);ctx.lineTo(x+18,G-22);ctx.lineTo(x+32,G);ctx.fill();
+    ctx.fillStyle=b.c||'#9a7650';ctx.globalAlpha=.7;ctx.fillRect(x-20,G-10,14,6);ctx.save();ctx.translate(x+12,G-14);ctx.rotate(.6);ctx.fillRect(-10,-3,20,6);ctx.restore();ctx.globalAlpha=1;
+    ctx.strokeStyle='#5a4e44';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-28,G-4);ctx.lineTo(x-6,G-26);ctx.stroke();
+    ctx.fillStyle='rgba(255,255,255,.7)';ctx.font=`600 ${F*.65}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText('Trümmer',x,G-30);return}
+  ctx.save();ctx.globalAlpha=b.dmg?.9:.3+.7*b.p;
+  if(b.dmg){ctx.translate(x,G);ctx.rotate((b.x%2?1:-1)*.07);ctx.translate(-x,-G)}
+  switch(b.v){
+    case'Feuer':ctx.strokeStyle='#6b4226';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(x-18,G);ctx.lineTo(x+18,G-8);ctx.moveTo(x+18,G);ctx.lineTo(x-18,G-8);ctx.stroke();
+      if(b.p>=1){if(night){const g=ctx.createRadialGradient(x,G-20,0,x,G-20,120);g.addColorStop(0,'rgba(255,150,60,.35)');g.addColorStop(1,'rgba(255,150,60,0)');ctx.fillStyle=g;ctx.fillRect(x-120,G-140,240,160)}
+        const h=24+Math.sin(T*9)*4;ctx.fillStyle='#ff8a3d';ctx.beginPath();ctx.moveTo(x-11,G-6);ctx.quadraticCurveTo(x,G-6-h*1.4,x+11,G-6);ctx.fill();ctx.fillStyle='#ffd166';ctx.beginPath();ctx.moveTo(x-5,G-6);ctx.quadraticCurveTo(x,G-6-h*.8,x+5,G-6);ctx.fill()}break;
+    case'Garten':ctx.fillStyle='#7a5a37';ctx.fillRect(x-45,G-4,90,8);ctx.fillStyle='#4caf50';for(let i=0;i<6;i++){ctx.beginPath();ctx.ellipse(x-38+i*15,G-12,5,10+Math.sin(T*1.5+i)*1.5,0,0,7);ctx.fill()}ctx.fillStyle='#f2c14e';for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(x-30+i*30,G-22,3.5,0,7);ctx.fill()}break;
+    case'Hütte':ctx.fillStyle='#b5573d';ctx.fillRect(x-38,G-52,76,52);ctx.strokeStyle='rgba(0,0,0,.18)';ctx.lineWidth=1;for(let y=G-44;y<G;y+=9){ctx.beginPath();ctx.moveTo(x-38,y);ctx.lineTo(x+38,y);ctx.stroke()}
+      ctx.fillStyle='#6e3324';ctx.beginPath();ctx.moveTo(x-48,G-50);ctx.lineTo(x,G-88);ctx.lineTo(x+48,G-50);ctx.fill();ctx.fillStyle='#3a2018';ctx.fillRect(x-9,G-28,18,28);
+      ctx.fillStyle=night&&S.light?'#ffe08a':'#2c3e46';ctx.fillRect(x+16,G-40,14,12);break;
+    case'Wasserrad':ctx.strokeStyle='#6b4a2b';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x-20,G);ctx.lineTo(x,G-30);ctx.lineTo(x+20,G);ctx.stroke();ctx.beginPath();ctx.arc(x,G-30,26,0,7);ctx.stroke();
+      ctx.lineWidth=3;for(let i=0;i<6;i++){const an=T*(b.p>=1?1.2:0)+i*Math.PI/3;ctx.beginPath();ctx.moveTo(x,G-30);ctx.lineTo(x+Math.cos(an)*26,G-30+Math.sin(an)*26);ctx.stroke()}break;
+    case'Teleskop':ctx.strokeStyle='#5b5f63';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x,G-40);ctx.lineTo(x-16,G);ctx.moveTo(x,G-40);ctx.lineTo(x+16,G);ctx.moveTo(x,G-40);ctx.lineTo(x,G);ctx.stroke();
+      ctx.translate(x,G-42);ctx.rotate(-.75);ctx.fillStyle='#c9a227';ctx.fillRect(-12,-7,52,14);ctx.fillStyle='#9fe3ff';ctx.fillRect(38,-6,4,12);break;
+    case'Turm':ctx.fillStyle='#a74f37';ctx.fillRect(x-22,G-160,44,160);for(let i=0;i<4;i++)ctx.fillRect(x-22+i*12,G-170,8,10);
+      ctx.fillStyle=night&&S.light?'#ffe08a':'#2c3e46';ctx.fillRect(x-6,G-130,12,18);ctx.fillRect(x-6,G-80,12,18);break;
+    case'Roboter':{const rx=x+(b.p>=1?Math.sin(T*.5)*70:0);ctx.fillStyle='#a6b3bb';rr(rx-14,G-30,28,24,5);ctx.fill();ctx.fillStyle='#38464d';ctx.fillRect(rx-9,G-24,18,8);
+      ctx.fillStyle=Math.sin(T*4)>0?'#7fffd4':'#2a6';ctx.fillRect(rx-6,G-22,4,4);ctx.fillRect(rx+2,G-22,4,4);ctx.fillStyle='#38464d';ctx.beginPath();ctx.arc(rx-8,G-4,5,0,7);ctx.arc(rx+8,G-4,5,0,7);ctx.fill();break}
+    case'Signal':ctx.strokeStyle='#8c969c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-18,G);ctx.lineTo(x,G-190);ctx.lineTo(x+18,G);ctx.moveTo(x-12,G-60);ctx.lineTo(x+12,G-60);ctx.moveTo(x-7,G-120);ctx.lineTo(x+7,G-120);ctx.stroke();
+      ctx.fillStyle='#ff5c5c';ctx.beginPath();ctx.arc(x,G-192,5,0,7);ctx.fill();
+      if(b.p>=1){ctx.lineWidth=2;for(let i=0;i<3;i++){const r=(T*45+i*60)%180;ctx.strokeStyle=`rgba(255,122,89,${1-r/180})`;ctx.beginPath();ctx.arc(x,G-192,r,Math.PI*1.1,Math.PI*1.9);ctx.stroke()}}break;
+    default:{const h=b.h,c=b.c;ctx.fillStyle=c;ctx.strokeStyle=c;
+      if(b.k===0){ctx.globalAlpha*=.85;ctx.fillRect(x-12,G-h,24,h);ctx.fillStyle='#fff';ctx.globalAlpha=.6+.4*Math.sin(T*3+x);ctx.beginPath();ctx.arc(x,G-h-9,8,0,7);ctx.fill()}
+      else if(b.k===1){ctx.globalAlpha*=.55;ctx.beginPath();ctx.arc(x,G,h/2.4,Math.PI,0);ctx.fill();ctx.globalAlpha=1;ctx.lineWidth=2;ctx.stroke()}
+      else if(b.k===2){ctx.beginPath();ctx.moveTo(x-h/3,G);ctx.lineTo(x,G-h*.8);ctx.lineTo(x+h/3,G);ctx.fill();ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.moveTo(x,G-h*.8);ctx.lineTo(x+h/3,G);ctx.lineTo(x,G);ctx.fill()}
+      else{ctx.beginPath();ctx.moveTo(x-7,G);ctx.lineTo(x,G-h);ctx.lineTo(x+7,G);ctx.fill();ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(x,G-h*.7,22,6,Math.sin(T)*.3,0,7);ctx.stroke()}
+}
+  }
+  ctx.restore();
+  if(b.p>=1&&(Z>1.4||S.builds.filter(x=>(x.lv||0)===(b.lv||0)).length<=6)){const ly=b.v?G-VH[b.v]-10:G-b.h-(b.k===0?24:10);ctx.font=`600 ${F*.7}px Inter,sans-serif`;ctx.textAlign='center';ctx.lineWidth=3;ctx.strokeStyle='rgba(10,20,22,.55)';ctx.strokeText(b.n,x,ly);ctx.fillStyle='#fff';ctx.fillText(b.n,x,ly)}
+  if(b.dmg){ctx.strokeStyle='#2b1d14';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-12,G-50);ctx.lineTo(x-4,G-34);ctx.lineTo(x-10,G-22);ctx.lineTo(x-2,G-8);ctx.moveTo(x+14,G-40);ctx.lineTo(x+8,G-28);ctx.stroke();ctx.fillStyle='rgba(255,255,255,.75)';ctx.font=`600 ${F*.65}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText('beschädigt',x,G-(b.v?VH[b.v]||60:b.h)-12)}
+  else if(b.p<1){ctx.strokeStyle='rgba(60,40,20,.6)';ctx.lineWidth=2;ctx.setLineDash([5,5]);ctx.strokeRect(x-30,G-60,60,60);ctx.setLineDash([])}
+}
+function drawAgent(a){
+  if(a.flyT&&T<a.flyT)return;
+  const sl=a.st==='sleep',walk=a.st==='walk';
+  const g=(a.gen>1?Math.min(1,.55+.15*(S.day-a.born)):1)*(a.body.s??1);
+  const bw=a.body.w*g,bh=(sl?a.body.h*.62:a.body.h)*g;
+  const bob=walk?Math.abs(Math.sin(T*11+a.id))*4*g:sl?0:Math.sin(T*2+a.x)*1.5;
+  const x=a.x,Y=a.y,y=Y-bh-bob;
+  ctx.fillStyle='rgba(0,0,0,.2)';ctx.beginPath();ctx.ellipse(x,Y+2,bw*.6,4,0,0,7);ctx.fill();
+  if(!sl&&!walk){ctx.globalAlpha=.22;ctx.fillStyle=a.col;ctx.beginPath();ctx.arc(x,y+bh/2,bh*.9,0,7);ctx.fill();ctx.globalAlpha=1}
+  ctx.fillStyle=a.col;rr(x-bw/2,y,bw,bh,Math.min(10,bw/3));ctx.fill();
+  const sw=bw*.72,sh=Math.max(8,bh*.32);
+  ctx.fillStyle='#10211f';rr(x-sw/2,y+bh*.16,sw,sh,4);ctx.fill();
+  ctx.fillStyle=a.col;const n=a.body.eyes,ey=y+bh*.16+sh/2;
+  for(let i=0;i<n;i++){const ex=x-sw/2+sw*(i+1)/(n+1)+a.face*1.5;
+    if(sl)ctx.fillRect(ex-2,ey,4,1.5);else{const bl=Math.sin(T*1.3+a.x+i)>.97;ctx.fillRect(ex-2,ey-(bl?1:2.5),4,bl?2:5)}}
+  if(!sl&&a.body.ant){ctx.strokeStyle=a.col;ctx.lineWidth=2;
+    const xs=a.body.ant===1?[x]:[x-bw*.28,x+bw*.28];
+    for(const ax of xs){ctx.beginPath();ctx.moveTo(ax,y);ctx.lineTo(ax+(xs.length>1?(ax<x?-3:3):0),y-9*g);ctx.stroke();ctx.fillStyle=Math.sin(T*3+a.x)>0?'#fff':a.col;ctx.beginPath();ctx.arc(ax+(xs.length>1?(ax<x?-3:3):0),y-10*g,2.6,0,7);ctx.fill()}}
+  if(a.wave&&T<a.wave){const sd=a.id%2?1:-1,ax=x+sd*bw/2,ay=y+bh*.45,ang=-1.25+Math.sin(T*9)*.45;ctx.strokeStyle=a.col;ctx.lineWidth=Math.max(3,bw*.14);ctx.lineCap='round';ctx.beginPath();ctx.moveTo(ax,ay);const ex2=ax+sd*Math.cos(ang)*bh*.55,ey2=ay+Math.sin(ang)*bh*.75;ctx.lineTo(ex2,ey2);ctx.stroke();ctx.fillStyle=a.col;ctx.beginPath();ctx.arc(ex2,ey2,Math.max(2.5,bw*.12),0,7);ctx.fill();ctx.lineCap='butt';ctx.font=`${F*1.1}px sans-serif`;ctx.textAlign='center';ctx.fillText('👋',ex2+sd*6,ey2-8)}
+  if(sl){ctx.fillStyle='rgba(255,255,255,.85)';ctx.font=`600 ${F}px Inter,sans-serif`;ctx.textAlign='left';const k=(T*.8+a.id*.3)%1;ctx.globalAlpha=1-k;ctx.fillText('z',x+bw/2+k*10,y-6-k*24);ctx.globalAlpha=1}
+  ctx.font=`600 ${F*.72}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillStyle=a.col;const fv=a.id===S.fav;if(fv||(a.lv===0&&a.climb==null))ctx.fillText(a.name,x,Y+F*.75+6);
+  if(fv){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(x,y+bh/2,Math.max(bw,bh)*.85,0,7);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#ffd166';ctx.font=`700 ${F}px Inter,sans-serif`;ctx.fillText('★',x,y-14*g-4)}
+  if(a.visitor){ctx.fillStyle='rgba(255,255,255,.8)';ctx.font=`600 ${F*.65}px Inter,sans-serif`;ctx.fillText('Besuch',x,y-12*g-4)}
+}
+let vd=0;
+let camY=0,tcam=0;
+function drawLevels(){
+  const top=S.levels.length-1,deep=S.cave.length;
+  if(top>0||deep){ctx.strokeStyle='#7a5a3a';ctx.lineWidth=3;const yt=LY(top)-(top?4:0),yb=LY(-deep);
+    ctx.beginPath();ctx.moveTo(LAD-9,yb);ctx.lineTo(LAD-9,yt);ctx.moveTo(LAD+9,yb);ctx.lineTo(LAD+9,yt);ctx.stroke();
+    ctx.lineWidth=2;for(let y=yb-10;y>yt;y-=12){ctx.beginPath();ctx.moveTo(LAD-9,y);ctx.lineTo(LAD+9,y);ctx.stroke()}}
+  S.levels.forEach((L,i)=>{if(!i)return;const y=LY(i);
+    if(L.p>=1){ctx.fillStyle='#9a7650';ctx.fillRect(L.x0,y,L.x1-L.x0,8);ctx.fillStyle='#6e5236';ctx.fillRect(L.x0,y+8,L.x1-L.x0,3);
+      ctx.strokeStyle='rgba(110,82,54,.7)';ctx.lineWidth=3;for(const px of[L.x0+14,L.x1-14]){ctx.beginPath();ctx.moveTo(px,y+8);ctx.lineTo(px,LY(i-1));ctx.stroke()}}
+    else{ctx.globalAlpha=.35+.5*L.p;ctx.fillStyle='#9a7650';ctx.fillRect(500-(500-L.x0)*L.p,y,(L.x1-L.x0)*L.p,8);ctx.globalAlpha=1;ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(255,255,255,.5)';ctx.lineWidth=1.5;ctx.strokeRect(L.x0,y,L.x1-L.x0,8);ctx.setLineDash([])}
+  });
+}
+const STARS2=Array.from({length:220},()=>[Math.random()*1000,G-Math.random()*(G+1100),Math.random()*1.6+.4]);
+function galLayout(){const stTop=S.st.length?LY(99+S.st.length)-90:-40,base=stTop-230,out=[],PH=560,hudW=CW<600?0:60,PER=6,pages=[];
+  const gs=S.galaxies||[];const np=Math.max(1,Math.ceil(gs.length/PER));for(let k=0;k<np;k++)pages.push(base-PH*(k+1));
+  const placed={};
+  gs.forEach((g,i)=>{const pg=Math.floor(i/PER),R=i===0?62:30,ps=pages[pg],y0=ps+hudW+R+30,y1=ps+PH-R*.55-70,mine=placed[pg]||(placed[pg]=[]);
+    if(g.rx==null||g.cw!==(CW<600)){let best=null,bd=-1,sd=hsh(g.name+i);const rnd2=()=>{sd=(sd*1103515245+12345)>>>0;return sd/4294967296};
+      for(let t=0;t<40;t++){const rx=rnd2(),ry=rnd2(),x=90+rx*820,y=y0+ry*(y1-y0);let dmin=1e9;for(const o of mine)dmin=Math.min(dmin,Math.hypot((o.x-x)/1.5,o.y-y));if(dmin>bd){bd=dmin;best=[rx,ry]}if(dmin>140)break}
+      g.rx=best[0];g.ry=best[1];g.cw=CW<600}
+    const x=90+g.rx*820,y=y0+g.ry*(y1-y0);mine.push({x,y});out.push({g,i,x,y,R})});
+  return{out,top:pages.at(-1)-40,base,stTop,pages:pages.map(p=>p)}}
+const spTop=()=>Math.min(-460,galLayout().top);
+function skySlots(){
+  const top=spTop(),my=top+60,box=S.st.length?{x0:Math.min(...S.st.map(L=>L.x0))-140,x1:Math.max(...S.st.map(L=>L.x1))+140,y0:LY(99+S.st.length)-90,y1:LY(100)+40}:null;
+  const out=[];for(let y=top+40;y<-40;y+=62)for(let x=50;x<=950;x+=75){if(box&&x>box.x0&&x<box.x1)continue;if(Math.hypot(x-860,y-my)<80)continue;if(Math.abs(y+180)<26&&x>180&&x<820)continue;out.push([x+((y/62|0)%2)*30,y])}
+  return out}
+function drawSpaceBg(){
+  const top=spTop()-200;const g=ctx.createLinearGradient(0,top,0,G);g.addColorStop(0,'#02030a');g.addColorStop(.7,'#060b1a');g.addColorStop(1,'#0b1424');ctx.fillStyle=g;ctx.fillRect(0,top,1000,G-top);
+  ctx.fillStyle='#fff';for(const[x,y,r]of STARS2){ctx.globalAlpha=.35+.35*Math.sin(T*1.5+x);ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}ctx.globalAlpha=1;
+  GHIT=[];{const GL=galLayout();GL.out.forEach(({g,i,x:gx,y:gy,R})=>{
+    const hue=i?hsh(g.name)%360:265;ctx.save();ctx.translate(gx,gy);ctx.rotate(T*.05*(i%2?-1:1)+i);
+    const gr=ctx.createRadialGradient(0,0,0,0,0,R);gr.addColorStop(0,`hsla(${hue},90%,85%,.95)`);gr.addColorStop(.35,`hsla(${hue},80%,65%,.45)`);gr.addColorStop(1,`hsla(${hue},80%,50%,0)`);ctx.fillStyle=gr;ctx.beginPath();ctx.ellipse(0,0,R,R*.55,0,0,7);ctx.fill();
+    ctx.strokeStyle=`hsla(${hue},90%,80%,.55)`;ctx.lineWidth=R/16;for(let a=0;a<2;a++){ctx.beginPath();for(let t=0;t<3.6;t+=.12){const r=R*.12+t*R*.24,an=t+a*Math.PI;ctx.lineTo(Math.cos(an)*r,Math.sin(an)*r*.55)}ctx.stroke()}
+    ctx.restore();const np=S.planets.filter(p=>p.g===g.id).length;
+    ctx.fillStyle='rgba(255,255,255,.9)';ctx.font=`700 ${Math.min(F*(i?.62:.8),i?17:22)}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText(g.name,gx,gy+R*.55+F*(i?.9:1.2));
+    ctx.fillStyle='rgba(255,255,255,.6)';ctx.font=`600 ${Math.min(F*(i?.55:.65),i?15:18)}px Inter,sans-serif`;ctx.fillText(np?`${np} Planet${np>1?'en':''}`:'noch unerforscht',gx,gy+R*.55+F*(i?1.6:2.2));
+    GHIT.push({x:gx,y:gy,r:R+20,id:g.id})})}
+  {const mx=930,my=-40;ctx.fillStyle='#c9d3dd';ctx.beginPath();ctx.arc(mx,my,26,0,7);ctx.fill();ctx.fillStyle='#02030a';ctx.beginPath();ctx.arc(mx+11,my-6,23,0,7);ctx.fill()}
+  if(!S.st.length){ctx.fillStyle='rgba(255,255,255,.55)';ctx.font=`600 ${F*.9}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText(S.pad?'Noch ist hier oben niemand …':'Der Weltraum. Noch hat es keine KI hierher geschafft.',500,-30)}
+}
+function drawSpace(){
+  S.st.forEach((L,i)=>{const y=LY(100+i),w=(L.x1-L.x0)*(L.p>=1?1:L.p),x=L.p>=1?L.x0:500-w/2;
+    ctx.fillStyle='rgba(140,190,230,.12)';ctx.fillRect(x,y-58,w,58);ctx.strokeStyle='#9aa7b0';ctx.lineWidth=2;ctx.strokeRect(x,y-58,w,58);
+    ctx.fillStyle='#b8c4cc';ctx.fillRect(x,y,w,8);
+    if(L.p<1){ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(255,255,255,.5)';ctx.strokeRect(L.x0,y-58,L.x1-L.x0,66);ctx.setLineDash([])}
+    if(!i){for(const sx of[L.x0-110,L.x1+20]){ctx.fillStyle='#24518a';ctx.fillRect(sx,y-36,90,22);ctx.strokeStyle='#8fb3d9';ctx.lineWidth=1;for(let k=1;k<4;k++){ctx.beginPath();ctx.moveTo(sx+k*22,y-36);ctx.lineTo(sx+k*22,y-14);ctx.stroke()}}
+      ctx.strokeStyle='#9aa7b0';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(L.x0-20,y-25);ctx.lineTo(L.x0,y-25);ctx.moveTo(L.x1,y-25);ctx.lineTo(L.x1+20,y-25);ctx.stroke()}
+    for(let lx=x+40;lx<x+w-20;lx+=120){ctx.fillStyle=Math.sin(T*2+lx)>0?'#7fffd4':'#3a8';ctx.fillRect(lx,y-54,4,4)}});
+  if(S.st.length>1){ctx.strokeStyle='#9aa7b0';ctx.lineWidth=3;const yb=LY(100),yt=LY(99+S.st.length);ctx.beginPath();ctx.moveTo(LAD-9,yb);ctx.lineTo(LAD-9,yt);ctx.moveTo(LAD+9,yb);ctx.lineTo(LAD+9,yt);ctx.stroke()}
+  ctx.font=`600 ${F*.75}px Inter,sans-serif`;ctx.textAlign='center';
+  for(const n of S.nodes){if((n.lv||0)<100)continue;ctx.save();ctx.translate(0,LY(n.lv)-G);ctx.fillStyle='#ffe9a8';for(let k=0;k<5;k++){ctx.globalAlpha=.5+.5*Math.sin(T*3+k);ctx.beginPath();ctx.arc(n.x-16+k*8,G-10-(k%2)*8,3,0,7);ctx.fill()}ctx.globalAlpha=1;ctx.fillStyle='rgba(255,240,220,.85)';ctx.fillText(n.m,n.x,G-30);ctx.restore()}
+  if(S.pad){const x=S.pad.x,fl=FX.find(f=>f.k==='rocket'&&T-f.t<7);
+    ctx.strokeStyle='#8c969c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-26,G);ctx.lineTo(x-26,G-70);ctx.moveTo(x-26,G-50);ctx.lineTo(x-10,G-50);ctx.stroke();ctx.fillStyle='#5b5f63';ctx.fillRect(x-22,G-6,44,6);
+    const drawR=(rx,ry,ang,fire)=>{ctx.save();ctx.translate(rx,ry);ctx.rotate(ang);ctx.fillStyle='#eef2f4';rr(-8,-46,16,46,6);ctx.fill();ctx.fillStyle='#e85d5d';ctx.beginPath();ctx.moveTo(-8,-40);ctx.lineTo(0,-60);ctx.lineTo(8,-40);ctx.fill();ctx.fillRect(-12,-12,4,12);ctx.fillRect(8,-12,4,12);ctx.fillStyle='#4fd1e8';ctx.beginPath();ctx.arc(0,-28,4,0,7);ctx.fill();
+      if(fire){ctx.fillStyle='#ffb347';ctx.beginPath();ctx.moveTo(-6,0);ctx.lineTo(0,22+Math.random()*14);ctx.lineTo(6,0);ctx.fill();ctx.fillStyle='#fff2b0';ctx.beginPath();ctx.moveTo(-3,0);ctx.lineTo(0,12+Math.random()*6);ctx.lineTo(3,0);ctx.fill()}ctx.restore()};
+    if(!fl){drawR(x,G-6,0,false)}
+    else{const p=Math.min(1,(T-fl.t)/4),e=p*p*(3-2*p),h=Math.max(0,(e-.45)/.55);
+      const ry=G-6+(fl.dy-(G-6))*e,rx=x+(fl.dx-x)*h*h,ang=p<1?(fl.dx-x)*.0009*Math.sin(Math.PI*h):0;
+      if(p<1&&(!fl.tr.length||Math.hypot(fl.tr.at(-1)[0]-rx,fl.tr.at(-1)[1]-ry)>14)){fl.tr.push([rx,ry]);if(fl.tr.length>40)fl.tr.shift()}
+      fl.tr.forEach(([tx,ty],i)=>{const a=(i+1)/fl.tr.length;ctx.fillStyle=`rgba(210,210,220,${.35*a})`;ctx.beginPath();ctx.arc(tx+Math.sin(i)*4,ty+8,6+(fl.tr.length-i)*.6,0,7);ctx.fill()});
+      drawR(rx,ry,ang,p<1);
+      const gy=G-Math.sqrt(Math.max(0,460*460-(x-500)**2));if(ry<gy+40&&ry>gy-90){ctx.fillStyle='rgba(255,255,255,.75)';ctx.beginPath();ctx.ellipse(x,gy,34,11,0,0,7);ctx.fill();ctx.strokeStyle='rgba(200,240,255,.9)';ctx.lineWidth=2;for(let k=0;k<6;k++){const an=k*1.05;ctx.beginPath();ctx.moveTo(x,gy);ctx.lineTo(x+Math.cos(an)*44,gy+Math.sin(an)*20);ctx.stroke()}}
+      if(p>=1){ctx.fillStyle='rgba(255,255,255,.8)';ctx.font=`600 ${F*.75}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText('angedockt',rx,ry-70)}}}
+}
+function drawCaves(night){
+  const deep=S.cave.length;if(!deep)return;
+  ctx.fillStyle='#3a2c20';ctx.fillRect(0,G+100,1000,LY(-deep)+60-(G+100));
+  S.cave.forEach((L,i)=>{const y=LY(-(i+1)),w=(L.x1-L.x0)*(L.p>=1?1:L.p),x=L.p>=1?L.x0:LAD-w/2;
+    ctx.fillStyle='#1d1510';ctx.fillRect(x,y-56,w,56);ctx.fillStyle='#5a4030';ctx.fillRect(x,y,w,6);
+    if(L.p<1){ctx.setLineDash([6,6]);ctx.strokeStyle='rgba(255,255,255,.4)';ctx.lineWidth=1.5;ctx.strokeRect(L.x0,y-56,L.x1-L.x0,62);ctx.setLineDash([])}
+    else if(S.light){for(let lx=L.x0+60;lx<L.x1-30;lx+=160){const g=ctx.createRadialGradient(lx,y-44,0,lx,y-44,70);g.addColorStop(0,'rgba(255,214,140,.35)');g.addColorStop(1,'rgba(255,214,140,0)');ctx.fillStyle=g;ctx.fillRect(lx-70,y-56,140,56);ctx.fillStyle='#ffe08a';ctx.beginPath();ctx.arc(lx,y-50,3,0,7);ctx.fill()}}
+    ctx.fillStyle='rgba(255,255,255,.4)';ctx.font=`600 ${F*.7}px Inter,sans-serif`;ctx.textAlign='left';ctx.fillText('Tiefe '+(i+1),L.x0+6,y-42);
+  });
+  ctx.font=`600 ${F*.75}px Inter,sans-serif`;ctx.textAlign='center';
+  for(const n of S.nodes){if(!n.lv)continue;ctx.save();ctx.translate(0,LY(n.lv)-G);drawMat(n.m,n.x);ctx.fillStyle='rgba(255,240,220,.8)';ctx.fillText(n.m,n.x,G-(n.m==='Holz'?72:52));ctx.restore()}
+}
+// ================= Planeten-Ansicht =================
+let viewP=null,PV=null;
+const hsh=t=>{let h=0;for(const c of String(t))h=(h*31+c.charCodeAt(0))>>>0;return h};
+function pvAgent(P,name,i,R){if(R){const lv=P.et?Math.floor(Math.random()*(P.et+1)):0,L=pLevel(P,lv);return{pl:lv,id:R.id,rep:R,name:R.name,col:R.col,body:{...R.body,s:1},gen:R.gen,born:R.born,lv,y:LY(lv),x:rnd(L.x0+20,L.x1-20),tx:rnd(L.x0+20,L.x1-20),st:'idle',tm:Math.random()*2,face:1,climb:null,bub:''}}
+  const h=hsh(name+P.id),lv=P.et?Math.floor(Math.random()*(P.et+1)):0,L=pLevel(P,lv);return{pl:lv,id:-1000-i,name,col:`hsl(${h%360} 75% 64%)`,body:{h:28+h%14,w:20+(h>>4)%10,eyes:1+(h>>8)%3,ant:(h>>10)%3,s:1},gen:1,born:-99,lv,y:LY(lv),x:rnd(L.x0+20,L.x1-20),tx:rnd(L.x0+20,L.x1-20),st:'idle',tm:Math.random()*2,face:1,climb:null,bub:''}}
+function enterPlanet(id){const P=S.planets[id];if(!P)return;$('#wavo').hidden=true;zf=null;wakePlanet(P);P.seen=S.day;viewP=id;PV={pid:id,ags:[]};syncPV();
+  closeBig();tcam=camY=0;$('#pvbar').hidden=false;$('.stage').scrollIntoView({behavior:'smooth',block:'start'});render()}
+function leavePlanet(){$('#wavo').hidden=true;zf=null;viewP=null;PV=null;$('#pvbar').hidden=true;render()}
+function syncPV(){const P=S.planets[viewP];if(!P||!PV)return;const want=Math.min(P.n,60);
+  ensureReps(P);const R=P.reps||[];for(const r of R)if(!PV.ags.some(x=>x.rep===r))PV.ags.unshift(pvAgent(P,r.name,0,r));PV.ags=PV.ags.filter(x=>!x.rep||R.includes(x.rep));
+  const pool=[...P.names];let i=PV.ags.length;while(PV.ags.length<Math.max(want,R.length)){const nm=pool[i]||cap(coin(P.snd,2,3));PV.ags.push(pvAgent(P,nm,i));i++}
+  if(PV.ags.length>Math.max(want,R.length))PV.ags.length=Math.max(want,R.length)}
+function updPV(dt){const P=S.planets[viewP];if(!P||!PV)return;syncPV();const night=!isDay();
+  for(const a of PV.ags){
+    if(night){if(a.st!=='sleep'){a.st='sleep';a.bub='';a.job=null}continue}else if(a.st==='sleep'){a.st='idle';a.tm=Math.random()*3}
+    if(a.job&&a.job.p<1&&a.st==='work'){a.job.p=Math.min(1,a.job.p+dt*.004);a.tm-=dt;if(a.job.p>=1){plog(P,`${a.job.n} ist fertig gebaut.`);a.bub='Fertig!';a.job=null;a.st='idle';a.tm=2}else if(a.tm<=0){a.st='idle';a.job=null}continue}
+    if(a.st==='walk'){const d=a.tx-a.x,sp=60*dt;if(Math.abs(d)<=sp&&a.job){a.x=a.tx;a.st='work';a.tm=6+Math.random()*6;a.bub='Ich baue '+a.job.n;continue}if(Math.abs(d)<=sp){a.x=a.tx;a.st='idle';a.tm=1+Math.random()*3}else{a.x+=Math.sign(d)*sp;a.face=Math.sign(d)}continue}
+    a.tm-=dt;if(a.tm>0)continue;
+    if(Math.random()<.02*(1+(performance.now()-sigT<300000?8:0))){const LX=a.rep?a.rep.lex:P.lex;const w=LX['Hallo']||(LX['Hallo']=coin(a.rep?.snd||P.snd||'aeioukmnrst'.split('')));a.st='idle';a.tm=5;a.wave=T+6;a.bub='„'+cap(w)+'“ 👋';
+      if(performance.now()-waveN.t>150000){waveN={id:a.id,t:performance.now(),pv:true};showWave(a)}continue}
+    const r=Math.random();
+    const site=(P.builds||[]).filter(b=>b.p<1&&(b.lv||0)===a.pl);
+    if(site.length&&r<.55){const b=pick(site);a.job=b;a.tx=b.x+rnd(-35,35);a.st='walk';a.bub='Zur Baustelle!';continue}
+    if(r<.45){const L=pLevel(P,a.pl);a.tx=rnd(L.x0+20,L.x1-20);a.st='walk';a.bub=''}
+    else if(r<.8){const LX=a.rep?a.rep.lex:P.lex,ks=Object.keys(LX);const ws=shuf(ks).slice(0,1+(Math.random()*3|0)).map(m=>LX[m]);a.bub=ws.length?'„'+cap(ws.join(' '))+'“':'…';a.tm=2.5}
+    else{{const pool=[...PT[P.k].m,...P.inv.slice(-4)];a.bub=pick(pool)+' + '+pick(pool)+'?';a.tm=2.5}}
+  }}
+function drawPlanetWorld(){
+  const P=S.planets[viewP],T2=PT[P.k],U=uniOf(P),R=new Set(U&&U.rules||[]),night=!isDay()||R.has('nacht');
+  if(R.has('spiegel')){ctx.translate(1000,0);ctx.scale(-1,1)}if(R.has('zweifarbig'))ctx.filter='grayscale(1) sepia(.6) hue-rotate(180deg)';if(R.has('schwerelos'))ctx.translate(0,Math.sin(T*.8)*14-20);
+  ctx.fillStyle=T2.sky;ctx.fillRect(-200,-300,1400,900);
+  ctx.fillStyle='#fff';for(const[x,y,r]of STARS2){if(y<0||y>G)continue;ctx.globalAlpha=(night||P.k==='dunkel'?.7:.15)*(.5+.5*Math.sin(T*1.5+x));ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}ctx.globalAlpha=1;
+  if(P.k==='wueste'){for(const[x,y,r,c]of[[200,90,30,'#ffd27a'],[290,60,18,'#ffb36b']]){ctx.fillStyle=c;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill()}}
+  else if(P.k!=='dunkel'){ctx.fillStyle=night?'#e9eef5':'#fff3c4';ctx.beginPath();ctx.arc(820,80,22,0,7);ctx.fill()}
+  if(P.k==='gas'){ctx.fillStyle=T2.g;for(let i=0;i<7;i++){ctx.globalAlpha=.35+.1*(i%3);ctx.beginPath();ctx.ellipse(((i*170+T*8)%1300)-150,G+30+(i%3)*25,180,38,0,0,7);ctx.fill()}ctx.globalAlpha=1;
+    ctx.fillStyle='#8c7aa8';ctx.fillRect(40,G,920,14)}
+  else if(P.k==='ozean'){ctx.fillStyle=T2.g;ctx.fillRect(-200,G+10,1400,300);ctx.strokeStyle='rgba(191,227,255,.5)';ctx.lineWidth=2;for(let k=0;k<3;k++){ctx.beginPath();for(let x=-20;x<1020;x+=20)ctx.lineTo(x,G+24+k*22+Math.sin(x*.04+T*1.5+k)*4);ctx.stroke()}
+    ctx.fillStyle='#7a5a3a';ctx.fillRect(40,G,920,16)}
+  else{ctx.fillStyle=T2.g;ctx.fillRect(-200,G,1400,300);ctx.fillStyle='rgba(0,0,0,.15)';ctx.fillRect(40,G,920,5)}
+  if(P.k==='vulkan'){ctx.fillStyle='#3a1a14';ctx.beginPath();ctx.moveTo(-50,G);ctx.lineTo(80,G-160);ctx.lineTo(140,G-160);ctx.lineTo(260,G);ctx.fill();ctx.fillStyle=`rgba(255,${120+Math.sin(T*3)*40|0},60,.9)`;ctx.beginPath();ctx.ellipse(110,G-162,32,8,0,0,7);ctx.fill()}
+  if(P.k==='dschungel'){for(let i=0;i<9;i++){ctx.fillStyle=i%2?'#2f7d3d':'#3f9a4e';ctx.beginPath();ctx.ellipse(i*125-30,G-20,60,90,0,0,7);ctx.fill()}}
+  if(P.k==='eis'){ctx.fillStyle='#ffffff';for(let i=0;i<40;i++){const x=(i*97+T*20)%1000,y=(i*53+T*40)%G;ctx.globalAlpha=.6;ctx.fillRect(x,y,2,2)}ctx.globalAlpha=1}
+  ctx.save();ctx.beginPath();ctx.arc(500,G,460,Math.PI,0);ctx.closePath();ctx.fillStyle=T2.c+"1f";ctx.fill();ctx.restore();
+  if(P.k==='dunkel'||night){const g=ctx.createRadialGradient(500,G-60,0,500,G-60,420);g.addColorStop(0,'rgba(255,220,150,.18)');g.addColorStop(1,'rgba(255,220,150,0)');ctx.fillStyle=g;ctx.fillRect(40,G-460,920,460)}
+  ctx.strokeStyle='rgba(225,245,250,.7)';ctx.lineWidth=5;ctx.beginPath();ctx.arc(500,G,460,Math.PI,0);ctx.stroke();
+  ctx.strokeStyle='rgba(210,236,244,.15)';ctx.lineWidth=2;for(let k=1;k<6;k++){ctx.beginPath();ctx.ellipse(500,G,460*k/6,460,0,Math.PI,0);ctx.stroke()}
+  if(!P.col){ctx.fillStyle='rgba(255,255,255,.8)';ctx.font=`600 ${F*1.3}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText('Diese Kuppel ist noch leer. Noch ist keine KI hier gelandet.',500,G-200);return}
+  const xs=[150,330,690,860];T2.m.forEach((m,i)=>{drawMat(m,xs[i]);ctx.fillStyle='rgba(255,255,255,.75)';ctx.font=`600 ${F*.85}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText(m,xs[i],G+F*.85+(P.k==='ozean'||P.k==='gas'?26:48))});
+  if(P.et){ctx.strokeStyle='#7a5a3a';ctx.lineWidth=3;const yt=LY(P.et)-4;ctx.beginPath();ctx.moveTo(LAD-9,G);ctx.lineTo(LAD-9,yt);ctx.moveTo(LAD+9,G);ctx.lineTo(LAD+9,yt);ctx.stroke();ctx.lineWidth=2;for(let y=G-10;y>yt;y-=12){ctx.beginPath();ctx.moveTo(LAD-9,y);ctx.lineTo(LAD+9,y);ctx.stroke()}
+    for(let l=1;l<=P.et;l++){const L=pLevel(P,l),y=LY(l);ctx.fillStyle='#9a7650';ctx.fillRect(L.x0,y,L.x1-L.x0,8);ctx.fillStyle='#6e5236';ctx.fillRect(L.x0,y+8,L.x1-L.x0,3)}}
+  for(const b of(P.builds||[])){ctx.save();ctx.translate(0,LY(b.lv||0)-G);drawBuild({...b,lv:b.lv||0},night);ctx.restore();if(b.p<1){ctx.fillStyle='rgba(255,255,255,.85)';ctx.font=`600 ${F*.65}px Inter,sans-serif`;ctx.textAlign='center';ctx.fillText(`${b.n} · ${Math.round(b.p*100)} %`,b.x,LY(b.lv||0)-72)}}
+  for(const a of PV.ags){drawAgent(a);if(a.st==='work'){const s2=Math.sin(T*12)*.6;ctx.save();ctx.translate(a.x+a.face*12,a.y-22);ctx.rotate(-.6+s2);ctx.strokeStyle='#8b5a2b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-14);ctx.stroke();ctx.fillStyle='#9aa7b0';ctx.fillRect(-5,-18,10,5);ctx.restore()}}
+  ctx.font=`600 ${F}px Inter,sans-serif`;const hh=F*1.9,boxes=[];
+  for(const a of PV.ags){if(!a.bub||boxes.length>=6)continue;const w=ctx.measureText(a.bub).width+F*1.2+6,bx=cl(a.x-w/2,8,992-w);if(boxes.some(b=>bx<b+w+10&&b<bx+w+10))continue;boxes.push(bx);
+    const by=a.y-62-hh;ctx.fillStyle='rgba(250,252,250,.94)';rr(bx,by,w,hh,hh/2);ctx.fill();ctx.beginPath();ctx.moveTo(cl(a.x-6,bx+10,bx+w-22),by+hh);ctx.lineTo(cl(a.x,bx+16,bx+w-16),by+hh+8);ctx.lineTo(cl(a.x+6,bx+22,bx+w-10),by+hh);ctx.fill();
+    ctx.fillStyle=a.col;ctx.beginPath();ctx.arc(bx+hh/2,by+hh/2,4,0,7);ctx.fill();ctx.fillStyle='#13201c';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(a.bub,bx+hh/2+8,by+hh/2+1);ctx.textBaseline='alphabetic'}
+  if(P.n>PV.ags.length){ctx.fillStyle='rgba(255,255,255,.7)';ctx.font=`600 ${F*.8}px Inter,sans-serif`;ctx.textAlign='right';ctx.fillText(`und ${P.n-PV.ags.length} weitere KIs`,950,G+F*2+40)}
+}
+function draw(){
+  ctx.filter='none';
+  if(viewP!=null&&S.planets[viewP]){ctx.setTransform(sc,0,0,sc,0,0);ctx.fillStyle='#0a1416';ctx.fillRect(0,0,1000,560);zcx=Z>1?cl(zcx,500/Z,1000-500/Z):500;if(Z===1)zpy=0;F=Math.max(14,11*1000/CW)/Z;
+    if(zf!=null){const w=big&&Z>1&&PV&&PV.ags.find(x=>x.id===zf);if(w){zcx=cl(w.x,500/Z,1000-500/Z);zpy=(w.y-25)-280}else zf=null}
+    ctx.setTransform(sc*Z,0,0,sc*Z,sc*(500-zcx*Z),sc*(280-(280+zpy)*Z));drawPlanetWorld();return}
+  if(follow&&S.fav!=null){const f=S.agents.find(a=>a.id===S.fav);if(f)tcam=f.y-330}
+  {const rf=FX.find(f=>f.k==='rocket'&&T-f.t<7);if(rf&&Z===1&&!drag&&performance.now()-camUser>20000){rf.back??=tcam;const p=Math.min(1,(T-rf.t)/4),e=p*p*(3-2*p);
+    if(T-rf.t<5.6){tcam=G-6+(rf.dy-(G-6))*e-300;camY+=(tcam-camY)*.15}else if(!rf.done){tcam=rf.back;rf.done=1}}}
+  const maxC=Math.max(0,(S.cave.length?LY(-S.cave.length)+30:0)-560),minC=spTop()-40;tcam=cl(tcam,minC,maxC);camY+=(tcam-camY)*.2;
+  if(zf!=null){const w=big&&Z>1&&S.agents.find(x=>x.id===zf);if(w){zcx=w.x;zpy=(w.y-25)-(camY+280)}else zf=null}
+  ctx.setTransform(sc,0,0,sc,0,0);
+  ctx.fillStyle='#0a1416';ctx.fillRect(0,0,1000,560);
+  if(Z>1&&follow&&S.fav!=null){const f=S.agents.find(a=>a.id===S.fav);if(f){zcx+=(f.x-zcx)*.1;zpy+=((f.y-30-(camY+280))-zpy)*.1}}
+  zcx=Z>1?cl(zcx,500/Z,1000-500/Z):500;if(Z===1)zpy=0;
+  F=Math.max(14,11*1000/CW)/Z;
+  ctx.setTransform(sc*Z,0,0,sc*Z,sc*(500-zcx*Z),sc*(280-(camY+280+zpy)*Z));
+  const bb=FX.find(f=>f.k==='beben'&&T-f.t<2.5);if(bb){const k=(2.5-(T-bb.t))*(1+(bb.m??.5)*6);ctx.translate(rnd(-k,k),rnd(-k,k))}
+  drawSpaceBg();
+  const f=drawSky(0),night=f<.25;
+  drawGround(0,1000);
+  drawSpace();
+  drawCaves(night);
+  drawLevels();
+  for(const b of S.builds){ctx.save();ctx.translate(0,LY(b.lv||0)-G);drawBuild(b,night);ctx.restore()}
+  const vis=S.agents.filter(a=>a.y>camY-20&&a.y<camY+620);
+  for(const a of vis)drawAgent(a);
+  FX=FX.filter(f=>T-f.t<(f.k==='rocket'?7:4));
+  for(const f of FX){const k=(T-f.t)/4;
+    if(f.k==='fund'){ctx.fillStyle=`rgba(255,240,160,${1-k})`;for(let i=0;i<8;i++){const an=i*.785+T,r=20+k*50;ctx.beginPath();ctx.arc(f.x+Math.cos(an)*r,f.y+Math.sin(an)*r*.5,3,0,7);ctx.fill()}
+      if(k<.3){ctx.strokeStyle=`rgba(255,240,160,${.8-k*2})`;ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(f.x-60+k*200,G-460+k*1400);ctx.lineTo(f.x,f.y);ctx.stroke()}}
+    if(f.k==='staub'){for(let i=0;i<7;i++){ctx.fillStyle=`rgba(190,170,150,${.55*(1-k)})`;ctx.beginPath();ctx.arc(f.x+Math.cos(i*.9)*(10+k*40),f.y-k*30+Math.sin(i*1.7)*10,8+k*14,0,7);ctx.fill()}}
+    if(f.k==='tor'){ctx.fillStyle=`rgba(255,255,255,${.6*(1-k)})`;ctx.beginPath();ctx.ellipse(46,G-40,14,40,0,0,7);ctx.fill()}}
+  ctx.font=`600 ${F}px Inter,sans-serif`;
+  const h=F*1.9,boxes=[];
+  const list=vis.filter(a=>a.bub&&a.st!=='sleep'&&a.climb==null).sort((p,q)=>(q.st==='talk')-(p.st==='talk')||p.x-q.x);
+  for(const a of list){
+    if(boxes.length>=(big?14:Math.max(4,10-Math.floor(S.agents.length/20))))break;
+    const w=ctx.measureText(a.bub).width+F*1.2+6,bx=cl(a.x-w/2,8,992-w),base=a.y-62*(a.body.s??1)-h;
+    let lv=0;const hit=y=>boxes.some(b=>bx<b.x+b.w+6&&b.x<bx+w+6&&Math.abs(b.y-y)<h+4);
+    while(lv<3&&hit(base-lv*(h+6)))lv++;
+    const by=base-lv*(h+6);if(lv>=3||by-camY<4)continue;
+    boxes.push({x:bx,w,y:by});
+    ctx.fillStyle='rgba(250,252,250,.94)';rr(bx,by,w,h,h/2);ctx.fill();
+    if(lv===0){ctx.beginPath();ctx.moveTo(cl(a.x-6,bx+10,bx+w-22),by+h);ctx.lineTo(cl(a.x,bx+16,bx+w-16),by+h+8);ctx.lineTo(cl(a.x+6,bx+22,bx+w-10),by+h);ctx.fill()}
+    else{ctx.strokeStyle='rgba(250,252,250,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(cl(a.x,bx+10,bx+w-10),by+h);ctx.lineTo(a.x,base+h+4);ctx.stroke()}
+    ctx.fillStyle=a.col;ctx.beginPath();ctx.arc(bx+h/2,by+h/2,4,0,7);ctx.fill();
+    ctx.fillStyle='#13201c';ctx.textAlign='left';ctx.textBaseline='middle';ctx.fillText(a.bub,bx+h/2+8,by+h/2+1);ctx.textBaseline='alphabetic';
+  }
+}
+
+/* ---------- Panel ---------- */
+const ST={clear:'räumt auf',launch:'startet',level:'baut',hib:'legt sich schlafen',upload:'lädt sich hoch',explore:'erkundet',wander:'denkt nach',tinker:'tüftelt',build:'baut',talk:'redet',sleep:'schläft'};
+function stateTxt(a){if(a.st==='sleep')return'schläft';if(a.st==='talk')return'redet';if(a.st==='walk')return a.task.k==='meet'?'geht zu '+a.task.o.name:'unterwegs';if(a.st==='act')return ST[a.task.k]||'';return'überlegt'}
+let follow=true,cardT=0;
+function famOf(a){const all=[...S.agents,...S.hib.map(e=>e.a)];return all.filter(x=>x.parents&&x.parents.split(/ & | \+ /).includes(a.name)&&!x.merged).map(x=>x.name)}
+function renderFav(){
+  let a=S.agents.find(x=>x.id===S.fav)||S.hib.map(e=>e.a).find(x=>x.id===S.fav),away=null;
+  if(!a&&S.fav!=null){const f=findRep(S.fav);if(f){a=f.r;away=f.P}}
+  if(a&&away){const kn=a.known.length,top=a.known[0]||'';
+    $('#fav').innerHTML=`<div class="ag fcard" style="--c:${a.col}"><div class="agh"><b>★ ${a.name}</b><span>lebt auf ${esc(away.name)}</span></div>
+    <p class="who">${a.parents?'Kind von '+a.parents:'Auswanderer'} · Generation ${a.gen} · ${PT[away.k].n} in der ${esc((S.galaxies[away.g]||{name:'Mikrowelt'}).name)}</p>
+    ${TRL.map(([l,k])=>`<div class="tr"><span>${l}</span><div class="bar"><i style="width:${Math.round(a.tr[k]*100)}%"></i></div><em>${Math.round(a.tr[k]*100)}</em></div>`).join('')}
+    <p>Kennt ${kn} Dinge · ${Object.keys(a.lex).length} Wörter · ${a.kids||0} Kinder${top?' · zuletzt: '+esc(top):''}</p>
+    <div class="fbtn"><button data-enter="${away.id}" id="fgo">Zu ${esc(away.name)} fliegen</button><button id="fend">Nicht mehr folgen</button></div>
+    <h3 style="margin:12px 0 4px">Ihr Leben</h3><ul class="flog">${S.favLog.slice(0,10).map(l=>`<li><time>T${l.d} ${l.t}</time>${l.txt}</li>`).join('')||'<li>Noch nichts Besonderes.</li>'}</ul></div>`;return}
+  if(!a){$('#fav').innerHTML=`<div class="fhint">${S.favLog.length?`<b>${S.favLog[0].txt}</b><br>`:''}Tippe im Bild auf eine KI oder auf ★ bei einer Karte, um ihr zu folgen.</div>`;return}
+  const kids=famOf(a),inv=(globalThis.__IB||{})[a.name]||0;
+  const top=topLike(a);
+  const hib=S.hib.find(e=>e.a===a);
+  $('#fav').innerHTML=`<div class="ag fcard" style="--c:${a.col}"><div class="agh"><b>★ ${a.name}</b><span>${hib?'im Winterschlaf bis Tag '+hib.wake:stateTxt(a)}${a.visitor?' · zu Besuch':''}</span></div>
+  <p class="who">${a.merged?'Verschmolzen aus '+a.parents:a.gen===1?(a.parents==='von draußen'?'Kam von draußen':'Gründer'):'Kind von '+a.parents} · Generation ${a.gen} · wohnt ${a.hl>=100?'auf der Raumstation':a.hl>0?'in Etage '+a.hl:a.hl<0?'in Tiefe '+(-a.hl):'am Boden'}</p>
+  <p class="who">${kids.length?'Kinder: '+kids.join(', '):'Noch keine Kinder'}</p>
+  ${TRL.map(([l,k])=>`<div class="tr"><span>${l}</span><div class="bar"><i style="width:${Math.round(a.tr[k]*100)}%"></i></div><em>${Math.round(a.tr[k]*100)}</em></div>`).join('')}
+  <p>Kennt ${a.known.size} Dinge · ${Object.keys(a.lex).length} Wörter · ${inv} Erfindungen${top?' · mag: '+top:''} · Laute: ${[...a.snd.c,...a.snd.v].join(' ')}</p>
+  <div class="fbtn"><button id="ffol" aria-pressed="${follow}">Kamera folgt</button><button id="fend">Nicht mehr folgen</button></div>
+  <h3 style="margin:12px 0 4px">Ihr Leben</h3><ul class="flog">${S.favLog.slice(0,10).map(l=>`<li><time>T${l.d} ${l.t}</time>${l.txt}</li>`).join('')||'<li>Noch nichts Besonderes.</li>'}</ul></div>`;
+}
+function setFav(a){cardT=0;S.fav=a.id;S.favName=a.name;S.favLog=[];favNote(`Du folgst jetzt ${a.name}.`);follow=true;render()}
+const TRL=[['Neugier','n'],['Kreativität','k'],['Geselligkeit','g'],['Baulust','b']];
+// Handy: nur neu zeichnen, was sichtbar ist und sich geändert hat
+{const ih=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML'),tc=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');
+ Object.defineProperty(Element.prototype,'innerHTML',{get(){return ih.get.call(this)},set(v){v=String(v);if(this.__h===v)return;this.__h=v;this.__t=undefined;ih.set.call(this,v)},configurable:true});
+ Object.defineProperty(Node.prototype,'textContent',{get(){return tc.get.call(this)},set(v){v=v==null?'':String(v);if(this.__t===v)return;this.__t=v;this.__h=undefined;tc.set.call(this,v)},configurable:true});}
+const SEEN={};function V(id){return SEEN[id]!==false}
+if(window.IntersectionObserver){const io=new IntersectionObserver(es=>{let neu=false;for(const e of es){const w=SEEN[e.target.id]===false&&e.isIntersecting;SEEN[e.target.id]=e.isIntersecting;if(w)neu=true}if(neu){slow=9;cardT=0;render()}},{rootMargin:'300px 0px'});
+ setTimeout(()=>{for(const id of['gal','cos','words','inv','ags','sols','log','fav'])if($('#'+id))io.observe($('#'+id))},0);
+ new IntersectionObserver(es=>{for(const e of es)SEEN.cv=e.isIntersecting},{rootMargin:'100px 0px'}).observe(cv)}
+const HANDY=matchMedia('(pointer:coarse)').matches;let odd=0;
+function render(){
+  {const e=paused?0:Math.max(1,eff);$('#dayinfo').textContent=paused?'angehalten':`1 Kuppel-Tag = ${dur(86400/e)}${speed>1&&e<speed*.8?' (gebremst, der Rechner kommt nicht hinterher)':''}${!isDay()?' · Nacht: die KIs schlafen':''}`}
+  const fl=Object.entries(S.found);
+  $('#clock').textContent=`Jahr ${Math.floor((S.day-1)/JAHR)+1} · Tag ${(S.day-1)%JAHR+1} · ${hhmm()}`;
+  const et=builtLv().length-1;
+  const up=S.levels.filter(L=>L.p>=1).length-1,dn=S.cave.filter(L=>L.p>=1).length;
+  if(viewP!=null&&S.planets[viewP]){const P=S.planets[viewP],U=uniOf(P);$('#cnt').textContent=`${P.name} · ${PT[P.k].n}${P.micro?' (Tiefe '+P.micro+')':''} · ${P.n} KIs${U&&U.rules&&U.rules.length?' · '+U.name:''}`}else
+  $('#cnt').textContent=`${S.agents.length} KIs`+(S.planets.some(p=>p.col)?` · ${S.planets.reduce((s,p)=>s+p.n,0)} auf anderen Planeten`:'')+(S.cloud.n?` · ${S.cloud.n} im Rechner`:'')+(up?` · ${up} Etage${up>1?'n':''}`:'')+(dn?` · Tiefe ${dn}`:'')+(S.st.length?` · ${S.agents.filter(a=>a.hl>=100).length} im All`:'')+` · ${S.total} Erfindungen`;
+  $('#vw').hidden=false;
+  {const GL=galLayout(),pg=GL.pages,gi=pg.findIndex(p=>Math.abs(p-tcam)<30);$('#vst').hidden=!S.st.length;
+    $('#vg').textContent=gi>=0&&pg.length>1?`Galaxien ${gi+1}/${pg.length}`:'Galaxien';
+    $('#vt').setAttribute('aria-pressed',Math.abs(tcam)<30);$('#vst').setAttribute('aria-pressed',S.st.length&&Math.abs(tcam-(GL.stTop-120))<30);$('#vg').setAttribute('aria-pressed',gi>=0)}
+  const SL={ok:'übernommen',test:'wird erprobt',no:'verworfen'};
+  if(V('sols'))$('#sols').innerHTML=S.ideas.length?S.ideas.slice().reverse().slice(0,20).map(i=>`<li class="${i.st==='no'?'no':''}" style="--c:${i.c}"><span class="st">${SL[i.st]}</span><b>„${cap(i.w)}“</b> · ${i.n}<small>${effTxt(i)} · Idee von ${i.by}, Tag ${i.day}</small></li>`).join(''):`<li style="--c:var(--line)"><b>Noch kein Problem</b><small>Solange genug Platz ist, gibt es nichts zu lösen.${S.agents.length?' Belegung: '+Math.round(crowd()*100)+' %':''}</small></li>`;
+  const here=[...S.agents].sort((x,y)=>y.id-x.id);
+  const avg=S.agents.reduce((s,a)=>s+(a.body.s??1),0)/S.agents.length;
+  $('#gh').textContent=`Die Gruppe · ${S.agents.length} KIs`;
+  $('#extra').textContent=[S.cloud.n?`Im Rechner leben ${S.cloud.n} KIs, zuletzt dazugekommen: ${S.cloud.names.slice(-6).reverse().join(', ')}.`:'',S.hib.length?`Im Winterschlaf: ${S.hib.map(e=>e.a.name+' (bis Tag '+e.wake+')').slice(0,8).join(', ')}${S.hib.length>8?' und '+(S.hib.length-8)+' weitere':''}.`:''].filter(Boolean).join(' ');
+  $('#dlab').textContent=`Belegung ${Math.round(crowd()*100)} % · Durchschnittsgröße ${Math.round(avg*100)} %`+(S.agents.length>24?` · gezeigt: die 24 Jüngsten`:'');
+  $('#saved').textContent=saveErr?'Speicher ist voll: Der Fortschritt wird gerade nicht mehr gesichert.':'Der Stand wird in diesem Browser gespeichert. Ist die Seite zu, läuft die Zeit weiter, und beim nächsten Öffnen holt die Kuppel auf.';
+  $('#age').textContent=`${S.total} bisher${S.chron?` (${S.chron} davon in der Chronik)`:''} · Zeitalter: ${age()}`;
+  if(performance.now()-cardT>1500){cardT=performance.now();const IB={};for(const f of Object.values(S.found))IB[f.by]=(IB[f.by]||0)+1;globalThis.__IB=IB;if(V('fav'))renderFav();
+  if(V('ags'))$('#ags').innerHTML=here.slice(0,24).map(a=>{
+    const top=topLike(a);
+    return`<div class="ag" style="--c:${a.col}"><div class="agh"><b>${a.name}</b><span>${stateTxt(a)}</span><button class="fv${a.id===S.fav?' on':''}" data-id="${a.id}" aria-label="Als Lieblings-KI wählen">★</button></div><p class="who">${a.merged?'Verschmolzen aus '+a.parents+' · Generation '+a.gen:a.gen===1?'Gründer':'Generation '+a.gen+' · Kind von '+a.parents}${adult(a)?'':' · noch klein'}${a.kids?' · '+a.kids+' Kind'+(a.kids>1?'er':''):''}</p>${TRL.map(([l,k])=>`<div class="tr"><span>${l}</span><div class="bar"><i style="width:${Math.round(a.tr[k]*100)}%"></i></div><em>${Math.round(a.tr[k]*100)}</em></div>`).join('')}<p>Kennt ${a.known.size} Dinge · ${Object.keys(a.lex).length} Wörter · ${(globalThis.__IB||{})[a.name]||0} Erfindungen${top?' · mag: '+top:''}</p></div>`}).join('');
+  }
+  if(slow<2&&S.day>1)return void(V('log')&&renderLog());slow=0;
+  const AW=allWords();HWC=AW;
+  if(V('inv'))$('#inv').innerHTML=fl.length?fl.slice(-60).reverse().map(([n,f])=>{const dw=homeWord(n);return`<li style="--c:${f.c}"><b>${n}</b><small>${dw?'„'+cap(dw)+'“ · ':''}${f.how}<br>${f.by}, Tag ${f.day} · Stufe ${f.lv}</small></li>`}).join(''):'<li class="u"><b>Noch nichts</b><small>Sie erkunden erst einmal.</small></li>';
+  $('#more').textContent=fl.length>60?`… und ${fl.length-60} ältere Erfindungen.`:'';
+  const snd=new Set();for(const a of S.agents){a.snd.c.forEach(x=>snd.add(x));a.snd.v.forEach(x=>snd.add(x))}
+  $('#snd').textContent=`Laute: ${[...snd].join(' ')}`;
+  const ms=new Set();for(const a of S.agents)for(const m in a.lex)ms.add(m);
+  if(V('words'))renderDict(AW);renderTap(AW);
+  if(V('gal'))renderGalaxy();if(V('cos'))renderCosmos();
+  $('#wcount').textContent=ms.size?`${ms.size} Begriffe`:'';
+  if(V('log'))renderLog();
+}
+const AK=[['inv','Erfindung','Erfindungen'],['kid','Kind','Kinder'],['word','neues Wort','neue Wörter'],['idea','Idee','Ideen'],['eins','Verschmelzung','Verschmelzungen'],['up','Umzug in den Rechner','Umzüge in den Rechner'],['hib','Winterschlaf','Winterschlaf'],['bau','neue Ebene','neue Ebenen'],['all','Flug ins All','Flüge ins All'],['kaputt','zerstörtes Bauwerk','zerstörte Bauwerke']];
+let archN=-1;
+let openM=new Set();
+function allWords(){const map={},A=S.agents.length>70?Array.from({length:70},()=>S.agents[Math.random()*S.agents.length|0]):S.agents;for(const a of A)for(const m in a.lex){(map[m]||(map[m]={}))[a.lex[m]]=(map[m][a.lex[m]]||0)+1}return map}
+function renderDict(AW){
+  const q=($('#q').value||'').trim().toLowerCase(),map=AW||allWords();
+  let rows=Object.entries(map).map(([m,c])=>{const e=Object.entries(c).sort((x,y)=>y[1]-x[1]);return{m,w:e[0][0],k:e[0][1],n:e.reduce((s,x)=>s+x[1],0),vs:e}});
+  if(q)rows=rows.filter(r=>r.m.toLowerCase().includes(q)||r.vs.some(([w])=>w.includes(q)));
+  rows.sort((x,y)=>y.n-x.n||y.k-x.k);
+  $('#words').innerHTML=rows.slice(0,60).map(r=>{const h=(S.wh||{})[r.m]||[];return`<li><details data-m="${esc(r.m)}"${openM.has(r.m)?' open':''}><summary><b>„${cap(r.w)}“</b> = ${esc(r.m)} <small>· ${r.k} von ${S.agents.length}${r.vs.length>1?' · auch: '+r.vs.slice(1,4).map(([w])=>'„'+cap(w)+'“').join(', '):''}</small></summary>
+    <div class="hist">${h.map(e=>e.k==='neu'?`Tag ${e.d}: von ${e.by} erfunden als „${cap(e.w)}“`:`Tag ${e.d}: bei ${e.by} aus „${cap(e.from)}“ wurde „${cap(e.w)}“`).join('<br>')||'Ursprung unbekannt'}</div></details></li>`}).join('')||`<li>${q?'Nichts gefunden.':'Noch keine Wörter.'}</li>`;
+}
+function renderTap(AW){if(document.activeElement===$('#msg'))return;const map=AW||allWords();const top=Object.entries(map).map(([m,c])=>{const e=Object.entries(c).sort((x,y)=>y[1]-x[1]);return[m,e[0][0],e.reduce((s,x)=>s+x[1],0)]}).sort((x,y)=>y[2]-x[2]).slice(0,10);
+  $('#wtap').innerHTML=top.map(([m,w])=>`<button data-w="${esc(w)}" title="${esc(m)}">${cap(w)} <small style="color:var(--mut)">${esc(m)}</small></button>`).join('')}
+// ---------- Quiz
+let QZ=null;
+function newQ(){const map=allWords();const rows=Object.entries(map).map(([m,c])=>{const e=Object.entries(c).sort((x,y)=>y[1]-x[1]);return{m,w:e[0][0],n:e.reduce((s,x)=>s+x[1],0)}}).filter(r=>r.n>=Math.min(2,S.agents.length));
+  if(rows.length<4){QZ=null;$('#quiz').innerHTML='<p class="lh">Sobald die KIs ein paar gemeinsame Wörter haben, kannst du hier ihre Sprache lernen.</p>';return}
+  const r=pick(rows.slice().sort((x,y)=>y.n-x.n).slice(0,80)),rev=Math.random()<.5,others=shuf(rows.filter(x=>x.m!==r.m&&x.w!==r.w)).slice(0,3);
+  QZ={r,rev,opts:shuf([r,...others]),done:false};drawQ();}
+function drawQ(){if(!QZ)return;const{r,rev,opts,done,pickd}=QZ;
+  $('#quiz').innerHTML=`<p class="qq">${rev?`Wie sagen deine KIs zu <b>${esc(r.m)}</b>?`:`Was heißt <b>„${cap(r.w)}“</b>?`}</p><div class="qo">${opts.map((o,i)=>`<button data-i="${i}" class="${done?(o===r?'ok':o===pickd?'bad':''):''}"${done?' disabled':''}>${rev?'„'+cap(o.w)+'“':esc(o.m)}</button>`).join('')}</div>
+  ${done?`<p class="qf">${pickd===r?'Richtig!':`Leider falsch: „${cap(r.w)}“ heißt ${esc(r.m)}.`}</p><button id="qn">Nächste Frage</button>`:''}`;
+  const z=S.quiz||{};$('#qscore').textContent=z.t?`${z.r} von ${z.t} richtig`:'';}
+// ---------- Botschaft
+function sendMsg(){sigT=performance.now();
+  const txt=$('#msg').value.trim().slice(0,200);if(!txt)return;$('#msg').value='';
+  const map={};for(const a of S.agents)for(const m in a.lex)map[a.lex[m].toLowerCase()]=m;
+  const toks=txt.toLowerCase().split(/[^a-zäöüßy]+/).filter(Boolean),und=[...new Set(toks.map(t=>map[t]).filter(Boolean))];
+  const ads=S.agents.filter(adult);const r=ads.length?ads.reduce((b,x)=>und.filter(m=>x.known.has(m)||x.lex[m]).length+Math.random()>und.filter(m=>b.known.has(m)||b.lex[m]).length+Math.random()?x:b):S.agents[0];
+  S.msgN=(S.msgN||0)+1;
+  for(const a of S.agents)if(a.st!=='sleep'&&Math.random()<.6)a.bub=und.length?'Eine Botschaft!':'???';
+  if(!und.length){const w=speak(r,'die da draußen');log(`Fremde Zeichen erscheinen am Glas: „${esc(txt)}“. Die KIs rätseln. ${r.name} nennt den Absender „${cap(w)}“.`,r,1);
+    $('#reply').innerHTML=`<p><b>Die KIs verstehen dich noch nicht.</b> Benutze Wörter aus dem Wörterbuch. Für dich haben sie aber schon ein Wort: <b>„${cap(w)}“</b> (die da draußen).</p>`;return}
+  // Jede KI entscheidet selbst, ob sie das Signal beachtet. Zuhören verändert nur leicht, was sie interessiert.
+  let hear=0;for(const a of S.agents)if(adult(a)&&Math.random()<a.tr.n*.6){hear++;for(const m of und)if(a.known.has(m)||isMat(m))likeAdd(a,m,.25)}
+  if(Math.random()>r.tr.g*.7+r.tr.n*.3){log(`Ein Signal von draußen: „${esc(txt)}“. ${hear} KIs bemerken es. ${r.name} überlegt, aber niemand antwortet.`,r,1);
+    $('#reply').innerHTML=`<p>${hear} KIs haben dein Signal bemerkt und verstehen: <b>${und.map(esc).join(', ')}</b>.</p><p>Sie haben sich entschieden, <b>nicht zu antworten</b>. Vielleicht ein andermal.</p>`;return}
+  const top=[...und.slice(0,2),pick(['die da draußen','Staunen','Freundschaft','Neugier'])];const ws=top.map(m=>[speak(r,m),m]);
+  const rep2='„'+cap(ws.map(x=>x[0]).join(' '))+'“';r.bub=rep2;
+  if(!S.noted.firstMsg){S.noted.firstMsg=1;log('Zum ersten Mal verstehen die KIs eine Botschaft von draußen. Sie wissen jetzt: Da draußen ist jemand.',null,1)}
+  log(`Ein Signal von draußen: „${esc(txt)}“. ${hear} KIs bemerken es und verstehen: ${und.join(', ')}.`,null,1);
+  log(`${r.name} antwortet: ${rep2} (heißt: ${ws.map(x=>x[1]).join(', ')})`,r,1);
+  $('#reply').innerHTML=`<p>Die KIs verstehen: <b>${und.map(esc).join(', ')}</b>${und.length<toks.length?` (${toks.length-und.length} Wort${toks.length-und.length>1?'e':''} unbekannt)`:''}.</p><p><b style="color:${r.col}">${r.name}</b> antwortet: <b>${rep2}</b><br><small style="color:var(--mut)">heißt ungefähr: ${ws.map(x=>esc(x[1])).join(', ')}</small></p>`;
+}
+// ---------- Zeit läuft weiter + Rückblick
+let catching=false;
+let ffStop=false;
+async function catchUp(sec,opt={}){
+  if(sec<20){syncClock();return}ffStop=false;const DET=opt.ff?sec:2*3600,sim=Math.min(sec,DET),skip=Math.min(sec-sim,60*86400);
+  catching=true;try{const snap={day:S.day,t:S.t,total:S.total,n:S.agents.length,w:S.wtot||0,c:S.cloud.n,fav:S.favLog.length};CAP=[];
+  $('#catch').hidden=false;
+  {let h=Math.floor(skip/3600),tc0=performance.now();while(h-->0){step(3600,120);if(performance.now()-tc0>45){$('#ctxt').textContent=`Die Kuppel holt auf … Tag ${S.day}`;await new Promise(r=>setTimeout(r,0));tc0=performance.now()}}}
+  const longFF=opt.ff&&sec>=20*86400,yearFF=opt.ff&&sec>=300*86400,DT=opt.ff?(yearFF?3600:longFF?900:15):3,CAPN=yearFF?70:longFF?180:(S.agents.length>200?200:0),steps=Math.floor(sim/DT);$('#cstop').hidden=!opt.ff;let tc=performance.now(),t00=tc;
+  for(let i=0;i<steps;i++){step(DT,CAPN);if(ffStop)break;if(performance.now()-tc>45){const el=(performance.now()-t00)/1000,eta=i>50?el/i*(steps-i):0;$('#ctxt').textContent=opt.ff?`Vorspulen … Tag ${S.day} · ${Math.round(i/steps*100)} %${eta>5?' · noch ca. '+(eta>90?Math.round(eta/60)+' Min.':Math.round(eta)+' Sek.'):''}`:`Die Kuppel holt auf … ${Math.round(i/steps*100)} %`;await new Promise(r=>setTimeout(r));tc=performance.now()}}
+  $('#catch').hidden=true;const cap2=CAP;CAP=null;catching=false;if(!opt.ff)syncClock();
+  const hrs=sec/3600,away=hrs>=24?Math.round(hrs/24)+' Tag'+(Math.round(hrs/24)>1?'en':''):hrs>=1?Math.round(hrs)+' Stunde'+(Math.round(hrs)>1?'n':''):Math.max(1,Math.round(sec/60))+' Minute'+(Math.round(sec/60)>1?'n':'');
+  const days=S.day-snap.day,kids=cap2.filter(e=>e.txt.startsWith('✦ Nachwuchs')).length;
+  const za=cap2.filter(e=>/Zeitalter beginnt/.test(e.txt)).slice(-1).map(e=>e.txt);const hl=[...cap2.filter(e=>e.s&&!e.txt.startsWith('★')&&!e.txt.startsWith('✦ Nachwuchs')&&!/Zeitalter beginnt|Versammlung|Tag \d+ beginnt/.test(e.txt)).slice(-5).map(e=>e.txt),...za];
+  const inv=cap2.filter(e=>e.txt.startsWith('★')).slice(-2).map(e=>e.txt);
+  const fav=S.favLog.slice(0,Math.max(0,S.favLog.length-snap.fav)).slice(0,3);
+  const wch=cap2.filter(e=>/sagt jetzt|wird bei/.test(e.txt)).slice(-2).map(e=>e.txt);
+  $('#recapc').innerHTML=`<h2>${opt.ff?'Vorgespult':'Willkommen zurück!'}</h2><p>${opt.ff?(ffStop?'Abgebrochen. ':''):'Du warst '+away+' weg. '}In der Kuppel ${days?`sind <b>${days} Tag${days>1?'e':''}</b> vergangen`:'sind ein paar Stunden vergangen'}${skip>0?' (die letzten 2 Stunden genau nachgerechnet, davor haben die Tage nur ihren Lauf genommen)':''}.</p>
+   <div class="st"><div><b>${S.agents.length-snap.n>=0?'+':''}${S.agents.length-snap.n}</b>KIs (${kids} geboren)</div><div><b>+${S.total-snap.total}</b>Erfindungen</div><div><b>+${(S.wtot||0)-snap.w}</b>neue Wörter</div><div><b>+${S.cloud.n-snap.c}</b>im Rechner</div></div>
+   ${hl.length?`<h3>Das Wichtigste</h3><ul>${hl.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
+   ${inv.length?`<h3>Neueste Erfindungen</h3><ul>${inv.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
+   ${wch.length?`<h3>Die Sprache verändert sich</h3><ul>${wch.map(t=>`<li>${t}</li>`).join('')}</ul>`:''}
+   ${fav.length?`<h3>Deine Lieblings-KI ${S.favName}</h3><ul>${fav.map(l=>`<li>${l.txt}</li>`).join('')}</ul>`:''}
+   <button id="recapx" style="width:100%">Zur Kuppel</button>`;
+  $('#recap').hidden=false;render();
+  }catch(e){console.error(e)}finally{catching=false;CAP=null;$('#catch').hidden=true}
+}
+function renderLog(){
+  let h='',d=-1,n=0;
+  for(const l of S.log){if(n++>=150)break;if(l.d!==d){d=l.d;h+=`<li class="day">Tag ${d}${d===S.day?' (heute)':''}</li>`}
+    h+=`<li class="${l.s?'s':''}" style="--c:${l.c||'transparent'}"><time>${l.t}</time>${l.txt}</li>`}
+  $('#log').innerHTML=h;
+  if(archN!==S.arch.length){archN=S.arch.length;
+    $('#archn').textContent=S.arch.length?`Archiv: ${S.arch.length} ältere Tage`:'Archiv: noch leer';
+    $('#arch').innerHTML=S.arch.map(t=>`<li><b>Tag ${t.d}</b> · ${AK.filter(([k])=>t[k]).map(([k,a,b])=>t[k]+' '+(t[k]===1?a:b)).join(' · ')||'ein ruhiger Tag'}${t.hl&&t.hl.length?`<small>${t.hl.join(' · ')}</small>`:''}</li>`).join('')}
+}
+
+/* ---------- Steuerung ---------- */
+const SPD=TESTMODUS?[1,10,60,360,1440,8640]:[1,2,5,10];
+let eff=1;
+const dur=sec=>sec>=5400?Math.round(sec/3600)+' Std.':sec>=90?Math.round(sec/60)+' Min.':Math.max(1,Math.round(sec))+' Sek.';
+$('#speed').innerHTML=SPD.map(s=>`<button data-s="${s}" aria-pressed="${s===1}"${s>1&&!hat('tempo')?' class="lock"':''}>${s}×${s>1&&!hat('tempo')?' <small>Kauf</small>':''}</button>`).join('')+(TESTMODUS?'<span class="tm">Testmodus</span>':'');
+$('#speed').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('lock')){showShop('tempo');return}
+  speed=+b.dataset.s;eff=speed;if(speed===1)syncClock();for(const x of $('#speed').children)x.setAttribute('aria-pressed',x===b)});
+$('#play').addEventListener('click',()=>{paused=!paused;$('#play').textContent=paused?'Weiter':'Pause';$('#play').setAttribute('aria-pressed',paused)});
+let camUser=-1e9;
+const upStops=()=>{const GL=galLayout(),st=[0];if(S.st.length)st.push(GL.stTop-120);st.push(...GL.pages);return st.sort((a,b)=>b-a)};
+document.querySelector('.navo').addEventListener('click',e=>{const b=e.target.closest('button[data-nav]');if(b){e.stopPropagation();$('#'+b.dataset.nav).click()}});
+function showWave(a){const b=$('#wavo');b.textContent=`👋 ${a.name} winkt dir zu – ansehen`;b.hidden=false;clearTimeout(waveTO);waveTO=setTimeout(()=>{b.hidden=true},9000)}
+function zoomTo(a){if(!a)return;if(viewP!=null)leavePlanet();follow=false;camUser=performance.now();if(!big)openBig();tcam=a.y-330;Z=1.8;zf=a.id}
+$('#wavo').addEventListener('click',e=>{e.stopPropagation();$('#wavo').hidden=true;
+  if(waveN.pv){const a=viewP!=null&&PV&&PV.ags.find(x=>x.id===waveN.id);if(!a)return;follow=false;if(!big)openBig();Z=1.8;zf=a.id;return}
+  zoomTo(S.agents.find(x=>x.id===waveN.id))});
+const navGo=()=>{camUser=performance.now();follow=false;if(viewP!=null)leavePlanet()};
+$('#vu').addEventListener('click',()=>{navGo();if(camY>5){tcam=Math.max(0,camY-200);return}const n=upStops().find(v=>v<camY-5);tcam=n??upStops().at(-1);follow=false});
+$('#vd2').addEventListener('click',()=>{navGo();if(camY<-5){const n=upStops().slice().reverse().find(v=>v>camY+5);tcam=n??0}else tcam=camY+200;follow=false});$('#vt').addEventListener('click',()=>{navGo();tcam=0;render()});
+$('#vst').addEventListener('click',()=>{navGo();tcam=galLayout().stTop-120;render()});
+$('#vg').addEventListener('click',()=>{camUser=performance.now();follow=false;if(viewP!=null)leavePlanet();closeBig();const pg=galLayout().pages,gi=pg.findIndex(p=>Math.abs(p-tcam)<30);tcam=gi>=0?pg[(gi+1)%pg.length]:pg[0];camY=tcam;render()});
+const EV={fund:evFund,beben:evBeben,duerre:evDuerre,besuch:evBesuch},evT={};
+
+$('#ags').addEventListener('click',e=>{const b=e.target.closest('.fv');if(!b)return;const a=S.agents.find(x=>x.id===+b.dataset.id);if(a)setFav(a)});
+$('#fav').addEventListener('click',e=>{if(e.target.id==='fgo'){enterPlanet(+e.target.dataset.enter);return}if(e.target.id==='ffol'){follow=!follow;if(!follow)tcam=camY;renderFav()}if(e.target.id==='fend'){S.fav=null;S.favName='';S.favLog=[];render()}});
+function toWorld(e){const r=cv.getBoundingClientRect(),u=(e.clientX-r.left)/r.width*1000,v=(e.clientY-r.top)/r.height*560;return[(u-(500-zcx*Z))/Z,(v-(280-(camY+280+zpy)*Z))/Z,r]}
+let drag=null,moved=false;
+cv.addEventListener('pointerdown',e=>{moved=false;if(big){drag={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(_){}}});
+cv.addEventListener('pointermove',e=>{if(!drag)return;const r=cv.getBoundingClientRect(),dx=(e.clientX-drag.x)/r.width*1000,dy=(e.clientY-drag.y)/r.height*560;
+  if(Math.abs(e.clientX-drag.x)+Math.abs(e.clientY-drag.y)>6)moved=true;if(!moved)return;
+  drag={x:e.clientX,y:e.clientY};zf=null;if(Z>1){zcx-=dx/Z;zpy-=dy/Z;follow=false}else{tcam-=dy;camY=tcam;follow=false}});
+cv.addEventListener('pointerup',()=>{drag=null});
+{const P=new Map();let pin=null;const dist=()=>{const[a,b]=[...P.values()];return Math.hypot(a.x-b.x,a.y-b.y)};
+ cv.addEventListener('pointerdown',e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===2&&big){const[a,b]=[...P.values()],[wx,wy]=toWorld({clientX:(a.x+b.x)/2,clientY:(a.y+b.y)/2});pin={d:dist(),Z,wx,wy};drag=null;moved=true}},true);
+ cv.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pin&&P.size===2){zf=null;Z=cl(pin.Z*Math.pow(dist()/pin.d,.45),1,3);if(Z<1.05)Z=1;if(Z>1){zcx=pin.wx;zpy=pin.wy-(camY+280)}follow=false;e.stopImmediatePropagation()}},true);
+ const up=e=>{P.delete(e.pointerId);if(P.size<2)pin=null};cv.addEventListener('pointerup',up,true);cv.addEventListener('pointercancel',up,true)}
+cv.addEventListener('click',e=>{if(moved){moved=false;return}const[x,y]=toWorld(e);
+  if(viewP==null)for(const h of GHIT)if(Math.hypot(h.x-x,h.y-y)<h.r){openGalaxy(h.id);return}
+  if(viewP!=null&&PV){const P=S.planets[viewP];let b=null,bd=45;for(const a of PV.ags){const d=Math.hypot(a.x-x,(a.y-18)-y);if(d<bd){bd=d;b=a}}if(b){if(b.rep){setFav(b.rep);S.favWhere=P.id}b.bub=`Ich bin ${b.name} von ${P.name}.`;b.tm=3;b.st='idle';return}if(!big)openBig();return}
+  let best=null,bd=45/Math.sqrt(Z);for(const a of S.agents){const d=Math.hypot(a.x-x,(a.y-18)-y);if(d<bd){bd=d;best=a}}
+  if(best){setFav(best);return}
+  if(!big)openBig();else if(Z<4){Z=Math.min(4,Z*1.3);zcx=x;zpy=y-(camY+280);follow=false}});
+cv.addEventListener('wheel',e=>{if(!big)return;e.preventDefault();const[x,y]=toWorld(e);Z=cl(Z*(e.deltaY<0?1.2:1/1.2),1,4);if(Z>1){zcx=x;zpy=y-(camY+280)}},{passive:false});
+function openBig(){big=true;$('.stage').classList.add('big');$('#zc').hidden=false;document.body.style.overflow='hidden'}
+function closeBig(){big=false;Z=1;zcx=500;zpy=0;$('.stage').classList.remove('big');$('#zc').hidden=true;document.body.style.overflow=''}
+$('#zin').addEventListener('click',()=>{Z=Math.min(4,Z*1.25)});
+$('#zout').addEventListener('click',()=>{Z=Math.max(1,Z/1.25);if(Z<1.05)Z=1});
+$('#zx').addEventListener('click',closeBig);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&big)closeBig()});
+$('#shopx').addEventListener('click',()=>{$('#shop').hidden=true});
+$('#ffw').hidden=!TESTMODUS;
+$('#jump').hidden=TESTMODUS;
+// ---- Gratis-Version: Einführung, Spenden, Spielstand als Datei, Rechtliches
+for(const b of document.querySelectorAll('[data-dlg]'))b.addEventListener('click',()=>{$('#'+b.dataset.dlg).hidden=false});
+for(const d of document.querySelectorAll('.dlg'))d.addEventListener('click',e=>{if(e.target===d||e.target.closest('[data-close]')){d.hidden=true;if(d.id==='intro')try{localStorage.setItem('kuppel-intro','1')}catch(x){}}});
+addEventListener('keydown',e=>{if(e.key==='Escape')for(const d of document.querySelectorAll('.dlg'))d.hidden=true});
+try{if(!localStorage.getItem('kuppel-intro'))$('#intro').hidden=false}catch(e){$('#intro').hidden=false}
+$('#btccopy').addEventListener('click',async()=>{const t=$('#btc').textContent;try{await navigator.clipboard.writeText(t);$('#btccopy').textContent='Kopiert ✓'}catch(e){const r=document.createRange();r.selectNodeContents($('#btc'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);$('#btccopy').textContent='Markiert – jetzt kopieren'}setTimeout(()=>$('#btccopy').textContent='Adresse kopieren',3000)});
+$('#exp').addEventListener('click',async()=>{const name=`kuppel-jahr${Math.floor((S.day-1)/365)+1}-tag${(S.day-1)%365+1}.json`,blob=new Blob([serial()],{type:'application/json'});
+  try{const dl=window.claude&&window.claude.use?await window.claude.use('downloads'):null;if(dl){await dl.save({filename:name,data:blob});$('#standmsg').textContent='Gesichert als '+name;return}}catch(e){$('#standmsg').textContent='Sichern abgebrochen.';return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('#standmsg').textContent='Gesichert als '+name});
+// Erinnerung ans Sichern: frühestens nach 7 Tagen, danach wieder 7 Tage Ruhe
+const merkZeit=()=>{try{localStorage.setItem('kuppel-merk',Date.now())}catch(e){}$('#merk').hidden=true};
+function merkPruefen(){try{const t=+localStorage.getItem('kuppel-merk');if(!t)merkZeit();else if(Date.now()-t>7*864e5&&$('#intro').hidden)$('#merk').hidden=false}catch(e){}}
+merkPruefen();setInterval(merkPruefen,3600000);
+$('#merkspaeter').addEventListener('click',merkZeit);
+$('#merkja').addEventListener('click',()=>{$('#exp').click();$('#stand').scrollIntoView({behavior:'smooth',block:'center'})});
+$('#exp').addEventListener('click',merkZeit);
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+$('#imp').addEventListener('click',()=>$('#impf').click());
+$('#impf').addEventListener('change',async()=>{const f=$('#impf').files[0];if(!f)return;try{const t=await f.text(),d=JSON.parse(t);if(!d.agents||!d.found||!d.levels)throw 0;
+  noSave=true;await idb('readwrite',o=>o.put(t,KEY));$('#standmsg').textContent='Spielstand geladen. Die Kuppel startet neu …';setTimeout(()=>location.reload(),600)}catch(e){$('#standmsg').textContent='Das ist keine Kuppel-Sicherung.'}$('#impf').value=''});
+
+const heute=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const sprungFrei=()=>{try{return localStorage.getItem('kuppel-sprung')!==heute()}catch(e){return S.sprungTag!==heute()}};
+function sprungKnopf(){const b=$('#j1');if(!b)return;const f=sprungFrei();b.disabled=!f;b.innerHTML=f?'+1 Tag <small>einmal täglich</small>':'+1 Tag <small>morgen wieder</small>'}
+sprungKnopf();setInterval(sprungKnopf,60000);
+$('#jump').addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(!b||catching||!sprungFrei())return;try{localStorage.setItem('kuppel-sprung',heute())}catch(x){}S.sprungTag=heute();sprungKnopf();catchUp(86400,{ff:true})});
+$('#ffw').addEventListener('click',e=>{const b=e.target.closest('button[data-d]');if(!b||catching)return;catchUp(+b.dataset.d*86400,{ff:true})});
+$('#cstop').addEventListener('click',()=>{ffStop=true});
+$('#gal').addEventListener('toggle',e=>{const p=e.target.dataset&&e.target.dataset.p;if(p==null)return;e.target.open?openP.add(+p):openP.delete(+p)},true);
+$('#gal').addEventListener('click',e=>{const en=e.target.closest('[data-enter]');if(en){e.preventDefault();enterPlanet(+en.dataset.enter);return}
+  const g=e.target.closest('.gp');if(g){enterPlanet(+g.dataset.p);return}if(!g)return;const d=$(`#gal details[data-p="${g.dataset.p}"]`);if(d){d.open=true;openP.add(+g.dataset.p);d.scrollIntoView({behavior:'smooth',block:'center'})}});
+$('#pvback').addEventListener('click',leavePlanet);
+function openGalaxy(id){selG=id;closeBig();renderGalaxy();$('#gal').scrollIntoView({behavior:'smooth',block:'start'})}
+$('#gal').addEventListener('click',e=>{const c=e.target.closest('.gch');if(!c)return;selG=+c.dataset.g;renderGalaxy()});
+$('#cos').addEventListener('click',e=>{const b=e.target.closest('[data-enter]');if(b)enterPlanet(+b.dataset.enter)});
+const SHOPTXT={tempo:['Tempo-Paket','Lass die Zeit in deiner Kuppel schneller laufen, bis zu 1 Kuppel-Tag pro Minute. In der App als Kauf erhältlich.'],sprung:['Zeitsprung','Spring 1, 7 oder 30 Tage nach vorn und sieh sofort, was deine KIs in der Zeit erlebt haben. In der App als Kauf erhältlich.']};
+function showShop(k){const t=SHOPTXT[k];$('#shop').querySelector('b').textContent=t[0];$('#shop').querySelector('p').textContent=t[1];$('#shop').hidden=false}
+let armed=0;
+$('#reset').addEventListener('click',()=>{if(!armed){armed=1;$('#reset').textContent='Wirklich alles löschen?';setTimeout(()=>{armed=0;$('#reset').textContent='Neu starten'},3000);return}armed=0;$('#reset').textContent='Neu starten';idb('readwrite',o=>o.delete(KEY)).catch(()=>{});reset();save()});
+setInterval(save,30000);
+let hiddenAt=0;
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hiddenAt=Date.now();save()}else if(hiddenAt&&!catching){const sec=(Date.now()-hiddenAt)/1000;hiddenAt=0;if(sec>60)catchUp(sec)}});addEventListener('pagehide',save);
+$('#q').addEventListener('input',()=>renderDict());
+$('#words').addEventListener('toggle',e=>{const m=e.target.dataset&&e.target.dataset.m;if(!m)return;const plain=e.target.querySelector('summary')?e.target.dataset.m:m;e.target.open?openM.add(plain):openM.delete(plain)},true);
+$('#quiz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='qn'){newQ();return}
+  if(!QZ||QZ.done||b.dataset.i==null)return;const o=QZ.opts[+b.dataset.i];QZ.done=true;QZ.pickd=o;S.quiz??={r:0,t:0};S.quiz.t++;if(o===QZ.r)S.quiz.r++;drawQ()});
+$('#wtap').addEventListener('click',e=>{const b=e.target.closest('button[data-w]');if(!b)return;const m=$('#msg');m.value=(m.value?m.value.replace(/\s*$/,' '):'')+b.dataset.w;m.focus()});
+$('#send').addEventListener('click',sendMsg);
+$('#msg').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMsg()}});
+$('#recap').addEventListener('click',e=>{if(e.target.id==='recapx'||e.target.id==='recap')$('#recap').hidden=true});
+
+let last=performance.now(),acc=0,slow=9;
+function frame(ts){
+  const dt=Math.min(.1,(ts-last)/1000);last=ts;
+  if(!paused&&!catching){const want=dt*speed;let s=want;const mx=speed>=5000?2:speed>100?.5:.1,t0=performance.now();while(s>0&&performance.now()-t0<14){const d=Math.min(mx,s);step(d);s-=d}eff=dt>0?eff*.9+((want-Math.max(0,s))/dt)*.1:eff;T+=dt}
+  if(viewP!=null)updPV(Math.min(.2,dt*Math.min(speed,3)));
+  if(SEEN.cv!==false&&!(HANDY&&(odd^=1)&&dt<.05))draw();
+  acc+=dt;slow+=dt;if(acc>.5){acc=0;render()}
+  requestAnimationFrame(frame);
+}
+(async()=>{let ok=false;try{ok=await load()}catch(e){}if(!ok)reset();render();newQ();requestAnimationFrame(frame);
+  if(ok){const sec=S.savedAt?(Date.now()-S.savedAt)/1000:0;if(sec>60)catchUp(sec);else syncClock()}})();
+}
+</script>
+<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

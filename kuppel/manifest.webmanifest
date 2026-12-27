@@ -1,0 +1,30 @@
+{
+ "id": "./",
+ "name": "Die Kuppel",
+ "short_name": "Kuppel",
+ "description": "KIs unter einer Glaskuppel. Niemand sagt ihnen, was sie tun sollen.",
+ "lang": "de",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#0e1820",
+ "theme_color": "#0e1820",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
