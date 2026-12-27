@@ -67,7 +67,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-he
 <div class="wrap"><h1>Gute Nacht.</h1><p>Geschichten, die absichtlich langweilig sind.</p></div>
 </header>
 <ul id="list" class="wrap"></ul>
-<div class="wrap"><p id="note">Texte und Stimme sind mit künstlicher Intelligenz erzeugt.</p>
+<div class="wrap"><button id="pack"><span>Freiwillig unterstützen<small>Alle Geschichten bleiben kostenlos</small></span></button>
+<p id="note">Texte und Stimme sind mit künstlicher Intelligenz erzeugt.</p>
 <nav id="foot" aria-label="Käufe und Rechtliches"><p><a href="#hilfe">Hilfe</a><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="#agb">Nutzungsbedingungen</a></p></nav></div>
 </main>
 
@@ -126,6 +127,7 @@ a{color:var(--ink);text-underline-offset:3px}
 #page h2{font-size:21px;margin:28px 0 8px}#page p{margin-bottom:12px;color:#ddd6cf}
 .btn{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;min-height:52px;border-radius:14px;background:#24366e;color:var(--ink);font-weight:600;text-decoration:none;margin:10px 0;padding:8px 16px}
 .btn.gold{background:var(--gold);color:#0c1530}
+.btc{overflow-wrap:anywhere;user-select:all;color:#0c1530!important}
 .test,.tools,.form{border-radius:14px;padding:14px 16px;font-size:15px}
 .test{background:#3a3212;color:#f6ead2!important}.form{background:var(--ink);color:#0c1530;line-height:1.6}
 .tools{border:1.5px dashed #55689f;margin-top:24px}.tools p{margin:0}
@@ -183,17 +185,21 @@ let timer=store.get('timer','end'), endAt=0, left=0, drag=false, lastSave=0;
 let pos=store.get('pos',{});
 
 /* Liste */
-const open=s=>s.free||owned.includes(s.id);
+const gefragt=new Set(),open=s=>s.free||gefragt.has(s.id);
 function list(){
-  $('list').innerHTML=STORIES.map(s=>`<li><button data-id="${s.id}"><span class="em" aria-hidden="true">${s.emoji}</span><h2 style="grid-column:2/4">${s.title}</h2><span class="sub">${s.sub}</span><span></span><span class="meta"><span class="min">${Math.round(s.sec/60)} Min</span><span class="tag ${s.free?'free':wartet(s.id)&&!owned.includes(s.id)?'wait':'prem'}">${s.free?'Kostenlos':owned.includes(s.id)?'Gekauft':'Bald'}</span></span></button></li>`).join('');
+  $('list').innerHTML=STORIES.map(s=>`<li><button data-id="${s.id}"><span class="em" aria-hidden="true">${s.emoji}</span><h2 style="grid-column:2/4">${s.title}</h2><span class="sub">${s.sub}</span><span></span><span class="meta"><span class="min">${Math.round(s.sec/60)} Min</span><span class="tag ${s.free?'free':wartet(s.id)&&!owned.includes(s.id)?'wait':'prem'}">${s.free?'Kostenlos':owned.includes(s.id)?'Gekauft':'Spende freiwillig'}</span></span></button></li>`).join('');
   
 }
 let asked=null;
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=STORIES.find(x=>x.id===b.dataset.id);
-  if(!open(s)){zeige(`<p>${s.emoji} ${Math.round(s.sec/60)} Minuten</p><h2 id="pwt">${s.title}</h2><p>Diese Geschichte kommt bald. Die ersten beiden können Sie schon kostenlos hören.</p><button class="main" data-k="zu">Verstanden</button>`);return}
+  if(!open(s)){spendenfrage(s);return}
   location.hash=s.id};
 
 /* Kauf: Auswahl, Übersicht, Zahlung, Ergebnis */
+const BTC='bc1qzkfpp4lvzmxqntaxae5hu99zzdzsgaajsknstp';
+let wunsch=null;
+function spendenfrage(s){wunsch=s;zeige(`<p>${s.emoji} ${Math.round(s.sec/60)} Minuten</p><h2 id="pwt">${s.title}</h2><p>Diese Geschichte ist kostenlos. Wenn Sie mögen, helfen Sie mit einer freiwilligen Spende, dass neue Geschichten entstehen.</p><button class="main" data-k="spende">Ich spende</button><button class="opt" data-k="ohne">Ohne Spende anhören</button>`)}
+function spende(){zeige(`<h2 id="pwt">Danke für Ihre Unterstützung</h2><p>Sie können einen beliebigen Betrag in Bitcoin (BTC) an diese Adresse der Danbu LLC senden:</p><p class="form btc">${BTC}</p><button class="main" data-k="adresse">Adresse kopieren</button><a class="btn" href="bitcoin:${BTC}">In Wallet öffnen</a>${wunsch?'<button class="opt" data-k="ohne">Geschichte anhören</button>':''}<button class="plain" data-k="zu">Schließen</button><p class="sm">Bitte nur Bitcoin senden. Bitcoin-Zahlungen lassen sich nicht rückgängig machen. Die Spende ist freiwillig, Sie erhalten dafür keine zusätzlichen Inhalte und keine Spendenquittung.</p>`)}
 const PW=$('pw'),PREMIUM=()=>STORIES.filter(s=>!s.free),zeige=h=>{PW.innerHTML=h;if(!$('paywall').open)$('paywall').showModal();$('paywall').scrollTop=0};
 const sichern=()=>{store.set('kauf',orders);owned=besitz();list();if(S&&!open(S)){stop(false);S=null}icons()};
 let korb=null;
@@ -222,6 +228,9 @@ $('paywall').onclick=e=>{
   if(e.target===$('paywall'))return $('paywall').close();
   const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,zu=()=>$('paywall').close();
   if(k==='zu'||k==='link')zu();
+  else if(k==='spende')spende();
+  else if(k==='ohne'){gefragt.add(wunsch.id);zu();location.hash===('#'+wunsch.id)?route():location.hash=wunsch.id}
+  else if(k==='adresse')kopie(b,BTC);
   else if(k==='paket')uebersicht(PREMIUM().map(s=>s.id));else if(k==='einzeln')uebersicht([asked.id]);
   else if(k==='bestellen')zahlung();else if(k==='nochmal')uebersicht(korb);
   else if(k.startsWith('z-'))ergebnis(k.slice(2));
@@ -230,6 +239,7 @@ $('paywall').onclick=e=>{
 };
 
 
+$('pack').onclick=()=>{wunsch=null;spende()};
 /* Seiten: Käufe, Widerruf, Rechtliches */
 function seite(k){
   const[t,f]=SEITEN[k];$('pgt').textContent=t;
@@ -268,6 +278,7 @@ function route(){
   const s=STORIES.find(x=>x.id===location.hash.slice(1)), ok=!!s&&open(s);
   const k=location.hash.slice(1),pg=!ok&&Object.hasOwn(SEITEN,k);
   if($('paywall').open)$('paywall').close();
+  if(s&&!ok)setTimeout(()=>spendenfrage(s));
   $('home').hidden=ok||pg;$('player').hidden=!ok;$('page').hidden=!pg;if(pg)seite(k);
   if(ok&&s!==S)load(s);
   scrollTo(0,0);icons();if(pg)$('pgt').focus({preventScroll:true});
