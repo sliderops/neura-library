@@ -927,7 +927,7 @@
   "unter": "Krimi",
   "kapitel": 31,
   "min": 270,
-  "datei": "niedrigwasser-band-1"
+  "datei": "niedrigwasser-band-1", "amazon": "B0H9MXXLR9"
  },
  {
   "title": "Totholz (Band 2)",
@@ -935,7 +935,7 @@
   "unter": "Krimi",
   "kapitel": 31,
   "min": 299,
-  "datei": "totholz-band-2"
+  "datei": "totholz-band-2", "amazon": "B0HK3BGLRN"
  },
  {
   "title": "Kunstschnee (Band 3)",
@@ -943,7 +943,7 @@
   "unter": "Krimi",
   "kapitel": 31,
   "min": 214,
-  "datei": "kunstschnee-band-3"
+  "datei": "kunstschnee-band-3", "amazon": "B0HLX3TBDV"
  },
  {
   "title": "Eisregen (Band 4)",
@@ -951,7 +951,7 @@
   "unter": "Krimi",
   "kapitel": 31,
   "min": 282,
-  "datei": "eisregen-band-4"
+  "datei": "eisregen-band-4", "amazon": "B0HV29FS4T"
  },
  {
   "title": "Tauwetter (Band 5)",
@@ -959,7 +959,7 @@
   "unter": "Krimi",
   "kapitel": 31,
   "min": 291,
-  "datei": "tauwetter-band-5",
+  "datei": "tauwetter-band-5", "amazon": "B0HV24WNJC",
   "cover": "cover/tauwetter-band-5.jpg"
  },
  {
@@ -1031,7 +1031,7 @@
   "unter": "Krimi",
   "kapitel": 25,
   "min": 312,
-  "datei": "nachlass"
+  "datei": "nachlass", "amazon": "B0HSM4JC74"
  },
  {
   "title": "Die kleine Bäckerei am Marktplatz",
