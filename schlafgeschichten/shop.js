@@ -1,6 +1,6 @@
 /* Rechtstexte. Gratis-Version ohne Verkauf. */
 let orders=[];
-const ANBIETER={name:'Danbu LLC',vertreter:'Daniel Busse Klingberg',register:'Florida Department of State, Division of Corporations (USA)',nummer:'L23000369165',strasse:'Erich-Weinert-Straße 18',ort:'06667 Weißenfels',mail:'info@danbuservicesllc.com',telefon:''};
+const ANBIETER={name:'Danbu LLC',vertreter:'Daniel Busse Klingberg',register:'Florida Department of State, Division of Corporations (USA)',nummer:'L23000369165',strasse:'Erich-Weinert-Straße 18',ort:'06667 Weißenfels',mail:'info@danbuservicesllc.com',telefon:'+49 155 65782857'};
 const EINZEL=99,PAKET=499,TAG=864e5;
 const euro=c=>(c/100).toFixed(2).replace('.',',')+' €';
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
