@@ -199,7 +199,9 @@ $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=ST
 const BTC='bc1qzkfpp4lvzmxqntaxae5hu99zzdzsgaajsknstp';
 let wunsch=null;
 function spendenfrage(s){wunsch=s;zeige(`<p>${s.emoji} ${Math.round(s.sec/60)} Minuten</p><h2 id="pwt">${s.title}</h2><p>Diese Geschichte ist kostenlos. Wenn Sie mögen, helfen Sie mit einer freiwilligen Spende, dass neue Geschichten entstehen.</p><button class="main" data-k="spende">Ich spende</button><button class="opt" data-k="ohne">Ohne Spende anhören</button>`)}
-function spende(){zeige(`<h2 id="pwt">Danke für Ihre Unterstützung</h2><p>Sie können einen beliebigen Betrag in Bitcoin (BTC) an diese Adresse der Danbu LLC senden:</p><p class="form btc">${BTC}</p><button class="main" data-k="adresse">Adresse kopieren</button><a class="btn" href="bitcoin:${BTC}">In Wallet öffnen</a>${wunsch?'<button class="opt" data-k="ohne">Geschichte anhören</button>':''}<button class="plain" data-k="zu">Schließen</button><p class="sm">Bitte nur Bitcoin senden. Bitcoin-Zahlungen lassen sich nicht rückgängig machen. Die Spende ist freiwillig, Sie erhalten dafür keine zusätzlichen Inhalte und keine Spendenquittung.</p>`)}
+const PAYPAL='https://www.paypal.com/donate/?business=db33719%40googlemail.com&currency_code=EUR&item_name=Schlafgeschichten&no_recurring=1&locale.x=de_DE';
+function spende(){zeige(`<h2 id="pwt">Danke für Ihre Unterstützung</h2><p>Sie bestimmen den Betrag selbst.</p><a class="btn gold" href="${PAYPAL.replace(/&/g,'&amp;')}" target="_blank" rel="noopener noreferrer">Mit PayPal spenden</a><p class="sm">PayPal zeigt als Empfänger „Dlb sell“ an. Das ist das PayPal-Geschäftskonto von Daniel Busse.</p><button class="opt" data-k="btc">Mit Bitcoin spenden</button>${wunsch?'<button class="opt" data-k="ohne">Geschichte anhören</button>':''}<button class="plain" data-k="zu">Schließen</button><p class="sm">Die Spende ist freiwillig. Sie erhalten dafür keine zusätzlichen Inhalte und keine Spendenquittung.</p>`)}
+function spendeBtc(){zeige(`<h2 id="pwt">Mit Bitcoin spenden</h2><p>Senden Sie einen beliebigen Betrag in Bitcoin (BTC) an diese Adresse der Danbu LLC:</p><p class="form btc">${BTC}</p><button class="main" data-k="adresse">Adresse kopieren</button><a class="btn" href="bitcoin:${BTC}">In Wallet öffnen</a><button class="plain" data-k="spende">Zurück</button><p class="sm">Bitte nur Bitcoin senden. Bitcoin-Zahlungen lassen sich nicht rückgängig machen.</p>`)}
 const PW=$('pw'),PREMIUM=()=>STORIES.filter(s=>!s.free),zeige=h=>{PW.innerHTML=h;if(!$('paywall').open)$('paywall').showModal();$('paywall').scrollTop=0};
 const sichern=()=>{store.set('kauf',orders);owned=besitz();list();if(S&&!open(S)){stop(false);S=null}icons()};
 let korb=null;
@@ -229,6 +231,7 @@ $('paywall').onclick=e=>{
   const b=e.target.closest('[data-k]');if(!b)return;const k=b.dataset.k,zu=()=>$('paywall').close();
   if(k==='zu'||k==='link')zu();
   else if(k==='spende')spende();
+  else if(k==='btc')spendeBtc();
   else if(k==='ohne'){gefragt.add(wunsch.id);zu();location.hash===('#'+wunsch.id)?route():location.hash=wunsch.id}
   else if(k==='adresse')kopie(b,BTC);
   else if(k==='paket')uebersicht(PREMIUM().map(s=>s.id));else if(k==='einzeln')uebersicht([asked.id]);
