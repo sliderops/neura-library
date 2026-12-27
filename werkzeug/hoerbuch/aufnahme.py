@@ -19,7 +19,7 @@ ab=json.load(open(sys.argv[4]));STEPS=int(os.environ.get('STEPS','12'));NOVEL=bo
 TEIL,TEILE=map(int,os.environ.get('SHARD','0/1').split('/'));os.makedirs(out,exist_ok=True)
 t=TTS(auto_download=True);st=t.get_voice_style(voice_name='F5');sr=t.sample_rate
 def clean(x):
-    x=re.sub('[„“”»«*]','',x); return re.sub(r'\s+',' ',x).strip()
+    x=re.sub('[„“”»«*\u00ad\u200b-\u200f\u2060\ufeff]','',x); return re.sub(r'\s+',' ',x).strip()
 def uml(s): 
     for a,c in zip('äöüÄÖÜß',['ae','oe','ue','Ae','Oe','Ue','ss']): s=s.replace(a,c)
     return re.sub('[^A-Za-z0-9]+','-',s).strip('-').lower()
