@@ -163,6 +163,7 @@ dialog button{width:100%;min-height:56px;border-radius:14px;font-weight:600;marg
 <aside id="mini" aria-label="Läuft gerade" hidden><div class="wrap"><button id="mopen"><span id="mem"></span><b id="mt"></b></button><button id="mplay"></button></div></aside>
 <button id="black" hidden>Zum Aufwecken tippen</button>
 <dialog id="paywall" aria-labelledby="pwt"><div id="pw"></div></dialog>
+<noscript><p style="padding:20px">Diese App braucht JavaScript. Anbieter: Danbu LLC, Erich-Weinert-Straße 18, 06667 Weißenfels, Deutschland, vertreten durch Daniel Busse Klingberg, E-Mail: info@danbuservicesllc.com</p></noscript>
 <audio id="au"></audio>
 
 <script src="stories.js"></script>
@@ -245,7 +246,7 @@ $('pgb').onclick=e=>{
   else{
     if(k==='paid'){o.st='ok'}else if(k==='unpaid')orders=orders.filter(x=>x!==o);
     else if(k==='alt')orders.forEach(x=>x.t-=15*TAG);else if(k==='reset')orders=[];
-    else if(k==='wipe'){try{Object.keys(localStorage).filter(x=>x.startsWith('schlaf-')).forEach(x=>localStorage.removeItem(x))}catch{}orders=[];pos={};sichern();b.textContent='Alles gelöscht';b.disabled=true;return}
+    else if(k==='wipe'){try{Object.keys(localStorage).filter(x=>x.startsWith('schlaf-')).forEach(x=>localStorage.removeItem(x))}catch{}orders=[];pos={};sichern();b.disabled=true;(async()=>{try{for(const k of await caches.keys())if(k.startsWith('schlaf-'))await caches.delete(k);for(const r of await navigator.serviceWorker.getRegistrations())if(r.scope===new URL('./',location.href.split('#')[0]).href)await r.unregister()}catch{}b.textContent='Alles gelöscht'})();return}
     sichern();seite('kaeufe');
   }
 };
