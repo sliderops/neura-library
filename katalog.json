@@ -928,7 +928,10 @@
   "kapitel": 31,
   "min": 270,
   "datei": "niedrigwasser-band-1",
-  "amazon": "B0H9MXXLR9"
+  "amazon": "B0H9MXXLR9",
+  "serie": "Lorenz & Kowalczyk ermitteln",
+  "band": 1,
+  "serienart": "Krimi"
  },
  {
   "title": "Totholz (Band 2)",
@@ -937,7 +940,10 @@
   "kapitel": 31,
   "min": 299,
   "datei": "totholz-band-2",
-  "amazon": "B0HK3BGLRN"
+  "amazon": "B0HK3BGLRN",
+  "serie": "Lorenz & Kowalczyk ermitteln",
+  "band": 2,
+  "serienart": "Krimi"
  },
  {
   "title": "Kunstschnee (Band 3)",
@@ -946,7 +952,10 @@
   "kapitel": 31,
   "min": 214,
   "datei": "kunstschnee-band-3",
-  "amazon": "B0HLX3TBDV"
+  "amazon": "B0HLX3TBDV",
+  "serie": "Lorenz & Kowalczyk ermitteln",
+  "band": 3,
+  "serienart": "Krimi"
  },
  {
   "title": "Eisregen (Band 4)",
@@ -955,7 +964,10 @@
   "kapitel": 31,
   "min": 282,
   "datei": "eisregen-band-4",
-  "amazon": "B0HV29FS4T"
+  "amazon": "B0HV29FS4T",
+  "serie": "Lorenz & Kowalczyk ermitteln",
+  "band": 4,
+  "serienart": "Krimi"
  },
  {
   "title": "Tauwetter (Band 5)",
@@ -965,7 +977,10 @@
   "min": 291,
   "datei": "tauwetter-band-5",
   "amazon": "B0HV24WNJC",
-  "cover": "cover/tauwetter-band-5.jpg"
+  "cover": "cover/tauwetter-band-5.jpg",
+  "serie": "Lorenz & Kowalczyk ermitteln",
+  "band": 5,
+  "serienart": "Krimi"
  },
  {
   "title": "Altlast (Band 6)",
@@ -975,7 +990,10 @@
   "min": 299,
   "datei": "altlast-band-6",
   "amazon": "B0HW9JYT8J",
-  "cover": "cover/altlast-band-6.jpg"
+  "cover": "cover/altlast-band-6.jpg",
+  "serie": "Lorenz & Kowalczyk ermitteln",
+  "band": 6,
+  "serienart": "Krimi"
  },
  {
   "title": "Firn (Band 7)",
@@ -985,7 +1003,10 @@
   "min": 349,
   "datei": "firn-band-7",
   "amazon": "B0HWB471J4",
-  "cover": "cover/firn-band-7.jpg"
+  "cover": "cover/firn-band-7.jpg",
+  "serie": "Lorenz & Kowalczyk ermitteln",
+  "band": 7,
+  "serienart": "Krimi"
  },
  {
   "title": "Stauwasser (Band 8)",
@@ -995,7 +1016,10 @@
   "min": 375,
   "datei": "stauwasser-band-8",
   "amazon": "B0HX2CJS1G",
-  "cover": "cover/stauwasser-band-8.jpg"
+  "cover": "cover/stauwasser-band-8.jpg",
+  "serie": "Lorenz & Kowalczyk ermitteln",
+  "band": 8,
+  "serienart": "Krimi"
  },
  {
   "title": "Spätfrost (Band 9)",
@@ -1005,7 +1029,10 @@
   "min": 342,
   "datei": "spaetfrost-band-9",
   "amazon": "B0HX2P1GJ5",
-  "cover": "cover/spaetfrost-band-9.jpg"
+  "cover": "cover/spaetfrost-band-9.jpg",
+  "serie": "Lorenz & Kowalczyk ermitteln",
+  "band": 9,
+  "serienart": "Krimi"
  },
  {
   "title": "Wetterleuchten (Band 10)",
@@ -1014,7 +1041,10 @@
   "kapitel": 31,
   "min": 301,
   "datei": "wetterleuchten-band-10",
-  "cover": "cover/wetterleuchten-band-10.jpg"
+  "cover": "cover/wetterleuchten-band-10.jpg",
+  "serie": "Lorenz & Kowalczyk ermitteln",
+  "band": 10,
+  "serienart": "Krimi"
  },
  {
   "title": "Siebenschläfer (Band 11)",
@@ -1023,7 +1053,10 @@
   "kapitel": 31,
   "min": 248,
   "datei": "siebenschlaefer-band-11",
-  "cover": "cover/siebenschlaefer-band-11.jpg"
+  "cover": "cover/siebenschlaefer-band-11.jpg",
+  "serie": "Lorenz & Kowalczyk ermitteln",
+  "band": 11,
+  "serienart": "Krimi"
  },
  {
   "title": "Hundstage (Band 12)",
@@ -1032,7 +1065,10 @@
   "kapitel": 31,
   "min": 223,
   "datei": "hundstage-band-12",
-  "cover": "cover/hundstage-band-12.jpg"
+  "cover": "cover/hundstage-band-12.jpg",
+  "serie": "Lorenz & Kowalczyk ermitteln",
+  "band": 12,
+  "serienart": "Krimi"
  },
  {
   "title": "Nachlass",
@@ -1140,7 +1176,10 @@
   "kapitel": 14,
   "min": 37,
   "datei": "juri-und-der-wolkenhund-fruehling-und-sommer",
-  "cover": "cover/juri-und-der-wolkenhund-fruehling-und-sommer.jpg"
+  "cover": "cover/juri-und-der-wolkenhund-fruehling-und-sommer.jpg",
+  "serie": "Juri und der Wolkenhund",
+  "band": 1,
+  "serienart": "Für Kinder"
  },
  {
   "title": "Juri und der Wolkenhund - Geschichten für Herbst und Winter",
@@ -1149,7 +1188,10 @@
   "kapitel": 14,
   "min": 35,
   "datei": "juri-und-der-wolkenhund-herbst-und-winter",
-  "cover": "cover/juri-und-der-wolkenhund-herbst-und-winter.jpg"
+  "cover": "cover/juri-und-der-wolkenhund-herbst-und-winter.jpg",
+  "serie": "Juri und der Wolkenhund",
+  "band": 2,
+  "serienart": "Für Kinder"
  },
  {
   "title": "Juri und der Wolkenhund - Wenn etwas Neues kommt",
@@ -1158,7 +1200,10 @@
   "kapitel": 14,
   "min": 34,
   "datei": "juri-und-der-wolkenhund-wenn-etwas-neues-kommt",
-  "cover": "cover/juri-und-der-wolkenhund-wenn-etwas-neues-kommt.jpg"
+  "cover": "cover/juri-und-der-wolkenhund-wenn-etwas-neues-kommt.jpg",
+  "serie": "Juri und der Wolkenhund",
+  "band": 3,
+  "serienart": "Für Kinder"
  },
  {
   "title": "Fünf Minuten bis zum Schlaf - Ruhige Geschichten für Erwachsene",
@@ -1167,7 +1212,10 @@
   "kapitel": 15,
   "min": 50,
   "datei": "fuenf-minuten-bis-zum-schlaf-ruhige-geschichten",
-  "cover": "cover/fuenf-minuten-bis-zum-schlaf-ruhige-geschichten.jpg"
+  "cover": "cover/fuenf-minuten-bis-zum-schlaf-ruhige-geschichten.jpg",
+  "serie": "Fünf Minuten bis zum Schlaf",
+  "band": 1,
+  "serienart": "Kurzgeschichten"
  },
  {
   "title": "Fünf Minuten bis zum Schlaf 2 - Reisen ans Meer und in die Berge",
@@ -1176,7 +1224,10 @@
   "kapitel": 15,
   "min": 46,
   "datei": "fuenf-minuten-bis-zum-schlaf-2-meer-und-berge",
-  "cover": "cover/fuenf-minuten-bis-zum-schlaf-2-meer-und-berge.jpg"
+  "cover": "cover/fuenf-minuten-bis-zum-schlaf-2-meer-und-berge.jpg",
+  "serie": "Fünf Minuten bis zum Schlaf",
+  "band": 2,
+  "serienart": "Kurzgeschichten"
  },
  {
   "title": "Rätsel-Pause - 100 Logikrätsel mit Lösungen",
@@ -1455,7 +1506,10 @@
   "kapitel": 16,
   "min": 38,
   "datei": "hilde-brandt-und-der-verschwundene-brief",
-  "cover": "cover/hilde-brandt-und-der-verschwundene-brief.jpg"
+  "cover": "cover/hilde-brandt-und-der-verschwundene-brief.jpg",
+  "serie": "Hilde Brandt",
+  "band": 1,
+  "serienart": "Krimi"
  },
  {
   "title": "Hilde Brandt und das Erbe im Kleingarten - Ein Wohlfühl-Krimi von der Saale",
@@ -1464,7 +1518,10 @@
   "kapitel": 16,
   "min": 27,
   "datei": "hilde-brandt-und-das-erbe-im-kleingarten",
-  "cover": "cover/hilde-brandt-und-das-erbe-im-kleingarten.jpg"
+  "cover": "cover/hilde-brandt-und-das-erbe-im-kleingarten.jpg",
+  "serie": "Hilde Brandt",
+  "band": 2,
+  "serienart": "Krimi"
  },
  {
   "title": "Die Salzsieder - Das Siegel - Ein historischer Roman aus dem Jahr 1525",
@@ -1473,7 +1530,10 @@
   "kapitel": 20,
   "min": 31,
   "datei": "die-salzsieder-das-siegel-1525",
-  "cover": "cover/die-salzsieder-das-siegel-1525.jpg"
+  "cover": "cover/die-salzsieder-das-siegel-1525.jpg",
+  "serie": "Die Salzsieder",
+  "band": 1,
+  "serienart": "Historisch"
  },
  {
   "title": "Die Salzsieder - Die Schlacht vor den Toren - Ein historischer Roman aus dem Jahr 1813",
@@ -1482,7 +1542,10 @@
   "kapitel": 20,
   "min": 32,
   "datei": "die-salzsieder-die-schlacht-vor-den-toren-1813",
-  "cover": "cover/die-salzsieder-die-schlacht-vor-den-toren-1813.jpg"
+  "cover": "cover/die-salzsieder-die-schlacht-vor-den-toren-1813.jpg",
+  "serie": "Die Salzsieder",
+  "band": 2,
+  "serienart": "Historisch"
  },
  {
   "title": "Die Salzsieder - Der letzte Sud - Ein Roman aus dem Herbst 1989",
@@ -1491,7 +1554,10 @@
   "kapitel": 20,
   "min": 34,
   "datei": "die-salzsieder-der-letzte-sud-1989",
-  "cover": "cover/die-salzsieder-der-letzte-sud-1989.jpg"
+  "cover": "cover/die-salzsieder-der-letzte-sud-1989.jpg",
+  "serie": "Die Salzsieder",
+  "band": 3,
+  "serienart": "Historisch"
  },
  {
   "title": "Geschichten für eine Bahnfahrt - Zehn kleine Wendepunkte",
@@ -1500,7 +1566,10 @@
   "kapitel": 12,
   "min": 32,
   "datei": "geschichten-fuer-eine-bahnfahrt-zehn-kleine-wendepunkte",
-  "cover": "cover/geschichten-fuer-eine-bahnfahrt-zehn-kleine-wendepunkte.jpg"
+  "cover": "cover/geschichten-fuer-eine-bahnfahrt-zehn-kleine-wendepunkte.jpg",
+  "serie": "Geschichten für eine Bahnfahrt",
+  "band": 1,
+  "serienart": "Kurzgeschichten"
  },
  {
   "title": "Geschichten für eine Bahnfahrt 2 - Zehn Begegnungen",
@@ -1509,7 +1578,10 @@
   "kapitel": 12,
   "min": 27,
   "datei": "geschichten-fuer-eine-bahnfahrt-2-zehn-begegnungen",
-  "cover": "cover/geschichten-fuer-eine-bahnfahrt-2-zehn-begegnungen.jpg"
+  "cover": "cover/geschichten-fuer-eine-bahnfahrt-2-zehn-begegnungen.jpg",
+  "serie": "Geschichten für eine Bahnfahrt",
+  "band": 2,
+  "serienart": "Kurzgeschichten"
  },
  {
   "title": "Grimms Märchen neu erzählt - 15 Klassiker in einfacher Sprache",
@@ -3336,7 +3408,10 @@
   "kapitel": 38,
   "min": 291,
   "datei": "ohne-bremsspur-teil-1",
-  "cover": "cover/ohne-bremsspur-teil-1.jpg"
+  "cover": "cover/ohne-bremsspur-teil-1.jpg",
+  "serie": "Nora Behrens",
+  "band": 1,
+  "serienart": "Thriller"
  },
  {
   "title": "Ohne Rückruf (Nora Behrens, Teil 2)",
@@ -3345,7 +3420,10 @@
   "kapitel": 38,
   "min": 283,
   "datei": "ohne-rueckruf-teil-2",
-  "cover": "cover/ohne-rueckruf-teil-2.jpg"
+  "cover": "cover/ohne-rueckruf-teil-2.jpg",
+  "serie": "Nora Behrens",
+  "band": 2,
+  "serienart": "Thriller"
  },
  {
   "title": "Ohne Zeugen (Nora Behrens, Teil 3)",
@@ -3354,7 +3432,10 @@
   "kapitel": 38,
   "min": 283,
   "datei": "ohne-zeugen-teil-3",
-  "cover": "cover/ohne-zeugen-teil-3.jpg"
+  "cover": "cover/ohne-zeugen-teil-3.jpg",
+  "serie": "Nora Behrens",
+  "band": 3,
+  "serienart": "Thriller"
  },
  {
   "title": "Notöffnung",
@@ -3372,7 +3453,10 @@
   "kapitel": 14,
   "min": 245,
   "datei": "17-minuten-little-patience-band-1",
-  "cover": "cover/17-minuten-little-patience-band-1.jpg"
+  "cover": "cover/17-minuten-little-patience-band-1.jpg",
+  "serie": "Little Patience",
+  "band": 1,
+  "serienart": "Science-Fiction"
  },
  {
   "title": "6 Tage Schatten (Little Patience, Band 2)",
@@ -3381,7 +3465,10 @@
   "kapitel": 14,
   "min": 205,
   "datei": "6-tage-schatten-little-patience-band-2",
-  "cover": "cover/6-tage-schatten-little-patience-band-2.jpg"
+  "cover": "cover/6-tage-schatten-little-patience-band-2.jpg",
+  "serie": "Little Patience",
+  "band": 2,
+  "serienart": "Science-Fiction"
  },
  {
   "title": "14 Tage Nacht (Little Patience, Band 3)",
@@ -3390,7 +3477,10 @@
   "kapitel": 14,
   "min": 219,
   "datei": "14-tage-nacht-little-patience-band-3",
-  "cover": "cover/14-tage-nacht-little-patience-band-3.jpg"
+  "cover": "cover/14-tage-nacht-little-patience-band-3.jpg",
+  "serie": "Little Patience",
+  "band": 3,
+  "serienart": "Science-Fiction"
  },
  {
   "title": "107 Kerzen (Little Patience, Band 4)",
@@ -3399,7 +3489,10 @@
   "kapitel": 14,
   "min": 197,
   "datei": "107-kerzen-little-patience-band-4",
-  "cover": "cover/107-kerzen-little-patience-band-4.jpg"
+  "cover": "cover/107-kerzen-little-patience-band-4.jpg",
+  "serie": "Little Patience",
+  "band": 4,
+  "serienart": "Science-Fiction"
  },
  {
   "title": "43 Tage Eis (Little Patience, Band 5)",
@@ -3408,16 +3501,22 @@
   "kapitel": 14,
   "min": 189,
   "datei": "43-tage-eis-little-patience-band-5",
-  "cover": "cover/43-tage-eis-little-patience-band-5.jpg"
+  "cover": "cover/43-tage-eis-little-patience-band-5.jpg",
+  "serie": "Little Patience",
+  "band": 5,
+  "serienart": "Science-Fiction"
  },
  {
   "title": "1 Toter zu viel (Little Patience, Band 6)",
   "kat": "Romane",
   "unter": "Science-Fiction",
-  "kapitel": 13,
+  "kapitel": 14,
   "min": 224,
   "datei": "1-toter-zu-viel-little-patience-band-6",
-  "cover": "cover/1-toter-zu-viel-little-patience-band-6.jpg"
+  "cover": "cover/1-toter-zu-viel-little-patience-band-6.jpg",
+  "serie": "Little Patience",
+  "band": 6,
+  "serienart": "Science-Fiction"
  },
  {
   "title": "20 Kilometer Fall (Little Patience, Band 7)",
@@ -3426,7 +3525,10 @@
   "kapitel": 14,
   "min": 220,
   "datei": "20-kilometer-fall-little-patience-band-7",
-  "cover": "cover/20-kilometer-fall-little-patience-band-7.jpg"
+  "cover": "cover/20-kilometer-fall-little-patience-band-7.jpg",
+  "serie": "Little Patience",
+  "band": 7,
+  "serienart": "Science-Fiction"
  },
  {
   "title": "7 Richter (Little Patience, Band 8)",
@@ -3435,7 +3537,10 @@
   "kapitel": 14,
   "min": 224,
   "datei": "7-richter-little-patience-band-8",
-  "cover": "cover/7-richter-little-patience-band-8.jpg"
+  "cover": "cover/7-richter-little-patience-band-8.jpg",
+  "serie": "Little Patience",
+  "band": 8,
+  "serienart": "Science-Fiction"
  },
  {
   "title": "0 an Bord (Little Patience, Band 9)",
@@ -3444,7 +3549,10 @@
   "kapitel": 14,
   "min": 298,
   "datei": "0-an-bord-little-patience-band-9",
-  "cover": "cover/0-an-bord-little-patience-band-9.jpg"
+  "cover": "cover/0-an-bord-little-patience-band-9.jpg",
+  "serie": "Little Patience",
+  "band": 9,
+  "serienart": "Science-Fiction"
  },
  {
   "title": "90 Nächte (Little Patience, Band 10)",
@@ -3453,7 +3561,10 @@
   "kapitel": 14,
   "min": 284,
   "datei": "90-naechte-little-patience-band-10",
-  "cover": "cover/90-naechte-little-patience-band-10.jpg"
+  "cover": "cover/90-naechte-little-patience-band-10.jpg",
+  "serie": "Little Patience",
+  "band": 10,
+  "serienart": "Science-Fiction"
  },
  {
   "title": "96 Schläfer (Little Patience, Band 11)",
@@ -3462,7 +3573,10 @@
   "kapitel": 14,
   "min": 333,
   "datei": "96-schlaefer-little-patience-band-11",
-  "cover": "cover/96-schlaefer-little-patience-band-11.jpg"
+  "cover": "cover/96-schlaefer-little-patience-band-11.jpg",
+  "serie": "Little Patience",
+  "band": 11,
+  "serienart": "Science-Fiction"
  },
  {
   "title": "1.000 Ringe (Little Patience, Band 12)",
@@ -3471,7 +3585,10 @@
   "kapitel": 14,
   "min": 309,
   "datei": "1000-ringe-little-patience-band-12",
-  "cover": "cover/1000-ringe-little-patience-band-12.jpg"
+  "cover": "cover/1000-ringe-little-patience-band-12.jpg",
+  "serie": "Little Patience",
+  "band": 12,
+  "serienart": "Science-Fiction"
  },
  {
   "title": "400 Vulkane (Little Patience, Band 13)",
@@ -3480,7 +3597,10 @@
   "kapitel": 14,
   "min": 320,
   "datei": "400-vulkane-little-patience-band-13",
-  "cover": "cover/400-vulkane-little-patience-band-13.jpg"
+  "cover": "cover/400-vulkane-little-patience-band-13.jpg",
+  "serie": "Little Patience",
+  "band": 13,
+  "serienart": "Science-Fiction"
  },
  {
   "title": "2 Kapitäne (Little Patience, Band 14)",
@@ -3489,7 +3609,10 @@
   "kapitel": 14,
   "min": 318,
   "datei": "2-kapitaene-little-patience-band-14",
-  "cover": "cover/2-kapitaene-little-patience-band-14.jpg"
+  "cover": "cover/2-kapitaene-little-patience-band-14.jpg",
+  "serie": "Little Patience",
+  "band": 14,
+  "serienart": "Science-Fiction"
  },
  {
   "title": "36.000 Kilometer (Little Patience, Band 15)",
@@ -3498,7 +3621,10 @@
   "kapitel": 14,
   "min": 301,
   "datei": "36000-kilometer-little-patience-band-15",
-  "cover": "cover/36000-kilometer-little-patience-band-15.jpg"
+  "cover": "cover/36000-kilometer-little-patience-band-15.jpg",
+  "serie": "Little Patience",
+  "band": 15,
+  "serienart": "Science-Fiction"
  },
  {
   "title": "Herzschlag 413",
