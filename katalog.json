@@ -3328,5 +3328,185 @@
   "min": 311,
   "datei": "drei-minuten-voraus",
   "cover": "cover/drei-minuten-voraus.jpg"
+ },
+ {
+  "title": "Ohne Bremsspur (Nora Behrens, Teil 1)",
+  "kat": "Romane",
+  "unter": "Thriller",
+  "kapitel": 38,
+  "min": 291,
+  "datei": "ohne-bremsspur-teil-1",
+  "cover": "cover/ohne-bremsspur-teil-1.jpg"
+ },
+ {
+  "title": "Ohne Rückruf (Nora Behrens, Teil 2)",
+  "kat": "Romane",
+  "unter": "Thriller",
+  "kapitel": 38,
+  "min": 283,
+  "datei": "ohne-rueckruf-teil-2",
+  "cover": "cover/ohne-rueckruf-teil-2.jpg"
+ },
+ {
+  "title": "Ohne Zeugen (Nora Behrens, Teil 3)",
+  "kat": "Romane",
+  "unter": "Thriller",
+  "kapitel": 38,
+  "min": 283,
+  "datei": "ohne-zeugen-teil-3",
+  "cover": "cover/ohne-zeugen-teil-3.jpg"
+ },
+ {
+  "title": "Notöffnung",
+  "kat": "Romane",
+  "unter": "Thriller",
+  "kapitel": 14,
+  "min": 49,
+  "datei": "notoeffnung",
+  "cover": "cover/notoeffnung.jpg"
+ },
+ {
+  "title": "17 Minuten (Little Patience, Band 1)",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 14,
+  "min": 245,
+  "datei": "17-minuten-little-patience-band-1",
+  "cover": "cover/17-minuten-little-patience-band-1.jpg"
+ },
+ {
+  "title": "6 Tage Schatten (Little Patience, Band 2)",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 14,
+  "min": 205,
+  "datei": "6-tage-schatten-little-patience-band-2",
+  "cover": "cover/6-tage-schatten-little-patience-band-2.jpg"
+ },
+ {
+  "title": "14 Tage Nacht (Little Patience, Band 3)",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 14,
+  "min": 219,
+  "datei": "14-tage-nacht-little-patience-band-3",
+  "cover": "cover/14-tage-nacht-little-patience-band-3.jpg"
+ },
+ {
+  "title": "107 Kerzen (Little Patience, Band 4)",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 14,
+  "min": 197,
+  "datei": "107-kerzen-little-patience-band-4",
+  "cover": "cover/107-kerzen-little-patience-band-4.jpg"
+ },
+ {
+  "title": "43 Tage Eis (Little Patience, Band 5)",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 14,
+  "min": 189,
+  "datei": "43-tage-eis-little-patience-band-5",
+  "cover": "cover/43-tage-eis-little-patience-band-5.jpg"
+ },
+ {
+  "title": "1 Toter zu viel (Little Patience, Band 6)",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 13,
+  "min": 224,
+  "datei": "1-toter-zu-viel-little-patience-band-6",
+  "cover": "cover/1-toter-zu-viel-little-patience-band-6.jpg"
+ },
+ {
+  "title": "20 Kilometer Fall (Little Patience, Band 7)",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 14,
+  "min": 220,
+  "datei": "20-kilometer-fall-little-patience-band-7",
+  "cover": "cover/20-kilometer-fall-little-patience-band-7.jpg"
+ },
+ {
+  "title": "7 Richter (Little Patience, Band 8)",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 14,
+  "min": 224,
+  "datei": "7-richter-little-patience-band-8",
+  "cover": "cover/7-richter-little-patience-band-8.jpg"
+ },
+ {
+  "title": "0 an Bord (Little Patience, Band 9)",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 14,
+  "min": 298,
+  "datei": "0-an-bord-little-patience-band-9",
+  "cover": "cover/0-an-bord-little-patience-band-9.jpg"
+ },
+ {
+  "title": "90 Nächte (Little Patience, Band 10)",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 14,
+  "min": 284,
+  "datei": "90-naechte-little-patience-band-10",
+  "cover": "cover/90-naechte-little-patience-band-10.jpg"
+ },
+ {
+  "title": "96 Schläfer (Little Patience, Band 11)",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 14,
+  "min": 333,
+  "datei": "96-schlaefer-little-patience-band-11",
+  "cover": "cover/96-schlaefer-little-patience-band-11.jpg"
+ },
+ {
+  "title": "1.000 Ringe (Little Patience, Band 12)",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 14,
+  "min": 309,
+  "datei": "1000-ringe-little-patience-band-12",
+  "cover": "cover/1000-ringe-little-patience-band-12.jpg"
+ },
+ {
+  "title": "400 Vulkane (Little Patience, Band 13)",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 14,
+  "min": 320,
+  "datei": "400-vulkane-little-patience-band-13",
+  "cover": "cover/400-vulkane-little-patience-band-13.jpg"
+ },
+ {
+  "title": "2 Kapitäne (Little Patience, Band 14)",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 14,
+  "min": 318,
+  "datei": "2-kapitaene-little-patience-band-14",
+  "cover": "cover/2-kapitaene-little-patience-band-14.jpg"
+ },
+ {
+  "title": "36.000 Kilometer (Little Patience, Band 15)",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 14,
+  "min": 301,
+  "datei": "36000-kilometer-little-patience-band-15",
+  "cover": "cover/36000-kilometer-little-patience-band-15.jpg"
+ },
+ {
+  "title": "Herzschlag 413",
+  "kat": "Romane",
+  "unter": "Science-Fiction",
+  "kapitel": 14,
+  "min": 50,
+  "datei": "herzschlag-413",
+  "cover": "cover/herzschlag-413.jpg"
  }
 ]
