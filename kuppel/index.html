@@ -59,7 +59,7 @@ canvas{display:block;width:100%;aspect-ratio:1000/560;touch-action:pan-y}
 <header>
 <h1>Die Kuppel</h1>
 <p>KIs ohne Auftrag. Niemand sagt ihnen, was sie tun sollen: Sie erkunden, erfinden ihre eigene Sprache und eigene Dinge, bauen, bekommen Nachwuchs und verändern sich von Generation zu Generation. Der Platz unter dem Glas ist begrenzt. Wie sie damit umgehen, finden sie selbst heraus.</p>
-<div class="knoepfe" style="margin-top:10px"><button class="pp" data-dlg="geben">♥ Kostenlos – gern spenden</button></div>
+<div class="knoepfe" style="margin-top:10px"><button class="pp" data-dlg="geben">♥ Kostenlos – gern unterstützen</button></div>
 </header>
 <section class="stage">
 <canvas id="cv"></canvas>
@@ -194,20 +194,20 @@ footer{color:var(--mut);font-size:13px;margin:16px 0 24px}
 <div class="merk" id="merk" hidden role="status"><p>Deine Kuppel wächst. Sichere sie als Datei, damit sie nicht verloren geht.</p><div class="knoepfe"><button id="merkja">Jetzt sichern</button><button id="merkspaeter">Später</button></div></div>
 <div class="unter">
 <section id="spende"><h2>Die Kuppel ist kostenlos</h2><p>Keine Werbung, keine Käufe. Wenn dir die Kuppel gefällt, kannst du sie freiwillig unterstützen. Jeder Betrag hilft, sie weiterzuentwickeln.</p>
-<div class="knoepfe"><a class="pp" href="https://www.paypal.com/donate/?business=db33719%40googlemail.com&amp;currency_code=EUR&amp;item_name=Die%20Kuppel&amp;no_recurring=1&amp;locale.x=de_DE" target="_blank" rel="noopener">Mit PayPal spenden</a></div>
-<p style="margin-top:12px">Oder mit Bitcoin an diese Wallet:</p><p class="btc" id="btc">bc1qzkfpp4lvzmxqntaxae5hu99zzdzsgaajsknstp</p><button id="btccopy">Adresse kopieren</button></section>
+<div class="knoepfe"><a class="pp" href="https://www.paypal.com/donate/?business=db33719%40googlemail.com&amp;currency_code=EUR&amp;item_name=Die%20Kuppel&amp;no_recurring=1&amp;locale.x=de_DE" target="_blank" rel="noopener">Über PayPal unterstützen</a></div>
+<p style="margin-top:8px;color:var(--mut)">Freiwillig, nicht gemeinnützig, keine Spendenquittung.</p><p style="margin-top:12px">Oder mit Bitcoin an diese Wallet:</p><p class="btc" id="btc">bc1qzkfpp4lvzmxqntaxae5hu99zzdzsgaajsknstp</p><button id="btccopy">Adresse kopieren</button></section>
 <section id="stand"><h2>Dein Spielstand</h2><p>Ohne Anmeldung: Die Kuppel speichert automatisch in deinem Browser. Sichere sie ab und zu als Datei, damit sie nicht verloren geht, zum Beispiel vor einem Handywechsel.</p>
 <div class="knoepfe"><button id="exp">Spielstand sichern</button><button id="imp">Spielstand laden</button><input type="file" id="impf" accept=".json,application/json" hidden></div><p id="standmsg" style="color:var(--mut);margin-top:8px"></p></section>
 </div>
 <nav class="fuss" aria-label="Hilfe und Rechtliches"><button data-dlg="intro">So funktioniert die Kuppel</button><button data-dlg="impressum">Impressum</button><button data-dlg="datenschutz">Datenschutz</button></nav>
 <div class="dlg" id="intro" hidden><div role="dialog" aria-modal="true" aria-labelledby="introt"><h2 id="introt">Willkommen in der Kuppel</h2>
-<p>Die Kuppel ist <b>kostenlos</b>. Wenn du magst, unterstütze sie:</p><div class="knoepfe" style="margin-bottom:14px"><button class="pp" data-dlg="geben" style="width:100%">♥ Spenden (PayPal oder Bitcoin)</button></div>
+<p>Die Kuppel ist <b>kostenlos</b>. Wenn du magst, unterstütze sie:</p><div class="knoepfe" style="margin-bottom:14px"><button class="pp" data-dlg="geben" style="width:100%">♥ Unterstützen (PayPal oder Bitcoin)</button></div>
 <p>Unter einer Glaskuppel erwachen zwei KIs. Niemand sagt ihnen, was sie tun sollen.</p>
 <p>Sie erfinden Dinge, bauen Häuser und entwickeln eine eigene Sprache. Sie bekommen Kinder, wachsen in die Höhe und in die Tiefe und fliegen irgendwann zu den Sternen.</p>
 <p>Die Zeit läuft wie im echten Leben: <b>Ein Kuppel-Tag dauert 24 Stunden</b>, auch wenn die App zu ist. Die Kuppel ist auf <b>100 Jahre</b> angelegt und geht danach endlos weiter.</p>
 <p>Du greifst nicht ein, du schaust zu. Wähle eine Lieblings-KI, lerne ihre Sprache und schau jeden Tag vorbei. Manchmal winkt dir jemand zu.</p>
 <button class="gross" data-close>Kuppel betreten</button></div></div>
-<div class="dlg" id="geben" hidden><div role="dialog" aria-modal="true" aria-labelledby="gebent"><h2 id="gebent">Die Kuppel unterstützen</h2><p>Alles ist kostenlos. Eine Spende ist freiwillig, den Betrag bestimmst du selbst.</p><div class="knoepfe"><a class="pp" href="https://www.paypal.com/donate/?business=db33719%40googlemail.com&amp;currency_code=EUR&amp;item_name=Die%20Kuppel&amp;no_recurring=1&amp;locale.x=de_DE" target="_blank" rel="noopener">Mit PayPal spenden</a></div><p style="margin-top:12px">Oder mit Bitcoin an diese Wallet:</p><p class="btc" id="btc2">bc1qzkfpp4lvzmxqntaxae5hu99zzdzsgaajsknstp</p><div class="knoepfe"><button id="btccopy2">Adresse kopieren</button><button data-close>Schließen</button></div></div></div>
+<div class="dlg" id="geben" hidden><div role="dialog" aria-modal="true" aria-labelledby="gebent"><h2 id="gebent">Die Kuppel unterstützen</h2><p>Alles ist kostenlos. Den Betrag bestimmst du selbst. Freiwillig, nicht gemeinnützig, keine Spendenquittung.</p><div class="knoepfe"><a class="pp" href="https://www.paypal.com/donate/?business=db33719%40googlemail.com&amp;currency_code=EUR&amp;item_name=Die%20Kuppel&amp;no_recurring=1&amp;locale.x=de_DE" target="_blank" rel="noopener">Über PayPal unterstützen</a></div><p style="margin-top:12px">Oder mit Bitcoin an diese Wallet:</p><p class="btc" id="btc2">bc1qzkfpp4lvzmxqntaxae5hu99zzdzsgaajsknstp</p><div class="knoepfe"><button id="btccopy2">Adresse kopieren</button><button data-close>Schließen</button></div></div></div>
 <div class="dlg" id="impressum" hidden><div role="dialog" aria-modal="true" aria-labelledby="impt"><h2 id="impt">Impressum</h2>
 <p>Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p><p>Danbu LLC<br>Erich-Weinert-Straße 18<br>06667 Weißenfels<br>Deutschland</p>
 <h3>Rechtsform und Registrierung</h3><p>Limited Liability Company (LLC) nach dem Recht des US-Bundesstaates Florida, eingetragen in Florida, USA<br>Register: Florida Division of Corporations (Sunbiz)<br>Registernummer (Document Number): L23000369165</p>
@@ -219,7 +219,7 @@ footer{color:var(--mut);font-size:13px;margin:16px 0 24px}
 <p>Die Kuppel läuft vollständig in deinem Browser. Es gibt kein Konto, keine Werbung, keine Analyse-Werkzeuge und keine Cookies. Schriftarten werden nicht von fremden Servern geladen.</p>
 <h3>Spielstand</h3><p>Dein Spielstand wird nur auf deinem Gerät gespeichert (im Browser-Speicher). Er wird nicht an uns übertragen. Du kannst ihn jederzeit löschen, indem du die Website-Daten in deinem Browser entfernst.</p>
 <h3>Hosting</h3><p>Beim Aufruf der Seite verarbeitet der Anbieter des Webservers technisch notwendige Daten wie deine IP-Adresse, um die Seite auszuliefern.</p>
-<h3>Spenden</h3><p>Spenden über PayPal laufen direkt bei PayPal (PayPal (Europe) S.à r.l. et Cie, S.C.A.). Dort gelten die Datenschutzhinweise von PayPal. Bei Bitcoin-Spenden sieht nur das Bitcoin-Netzwerk die Überweisung.</p>
+<h3>Unterstützen</h3><p>Zahlungen über PayPal laufen direkt bei PayPal (PayPal (Europe) S.à r.l. et Cie, S.C.A.). Dort gelten die Datenschutzhinweise von PayPal. Bei Bitcoin-Zahlungen sieht nur das Bitcoin-Netzwerk die Überweisung.</p>
 <h3>Kontakt</h3><p>Verantwortlich: Danbu LLC, vertreten durch Daniel Busse, Erich-Weinert-Straße 18, 06667 Weißenfels, info@danbuservicesllc.com. Du hast das Recht auf Auskunft, Berichtigung, Löschung und Beschwerde bei einer Datenschutz-Aufsichtsbehörde.</p>
 <button data-close>Schließen</button></div></div>
 <footer><span id="saved"></span> Jeder Durchlauf verläuft anders: Nichts ist vorgegeben, nicht einmal die KIs selbst: Namen, Aussehen, Laute und Eigenschaften entstehen bei jedem Start neu und werden an den Nachwuchs vererbt, mit kleinen Veränderungen. Die KIs wählen nach ihren eigenen, sich wandelnden Vorlieben, was sie kombinieren, was sie bauen und was sie wieder abreißen. Die Erfindungen hören nie auf. Was sie wann entdecken, entscheidet der Zufall und wie sich ihre Eigenschaften entwickeln.</footer>
