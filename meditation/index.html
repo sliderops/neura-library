@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Meditation</title>
-<meta name="claude:search" content="Meditations-App auf Deutsch: Dauer wählen, hinsetzen, beginnen. Eine sitzende Frau im Aquarellstil vor einer großen, atmenden Sonne in Petrol und Apricot. Mit Gong, fünf Meditationen, vorgelesenen Sätzen, Atemrhythmus, einem Mischpult für ruhige Musik und Naturklänge und einer Wochenübersicht. Unten Unterstützen per PayPal oder Bitcoin, Impressum, Datenschutz und Nutzungsbedingungen. Auch: Meditationstimer, Achtsamkeit, Entspannungsmusik, Atemübung.">
+<meta name="claude:search" content="Meditations-App auf Deutsch: Dauer wählen, hinsetzen, beginnen. Eine sitzende Frau im Aquarellstil vor einer großen, atmenden Sonne in Petrol und Apricot. Mit Gong, fünf Meditationen mit je eigenem Lied, wahlweise vorgelesenen Sätzen, Atemrhythmus, einem Mischpult für ruhige Musik und Naturklänge und einer Wochenübersicht. Unten Unterstützen per PayPal oder Bitcoin, Impressum, Datenschutz und Nutzungsbedingungen. Auch: Meditationstimer, Achtsamkeit, Entspannungsmusik, Atemübung.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 :root{color-scheme:dark;--bg:#0e3841;--deep:#092a32;--up:#174e58;--ink:#fbeedf;--soft:#b9d0cf;--sun:#f7b48a;--coral:#ee7a55}
@@ -35,7 +35,7 @@ button[aria-pressed=true]{background:var(--sun);color:#33170c;font-weight:600}
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="theme-color" content="#0e3841">
-<meta name="description" content="Kostenlose Meditations-App ohne Werbung: Dauer wählen, hinsetzen, beginnen. Mit sanfter Stimme und ruhiger Musik.">
+<meta name="description" content="Kostenlose Meditations-App ohne Werbung: Dauer wählen, hinsetzen, beginnen. Mit fünf eigenen Liedern.">
 </head>
 <body>
 
@@ -101,13 +101,14 @@ h1{font-size:40px}
 #prog{background:var(--deep)}
 #progs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px;margin-top:18px}
 #progs button{border-radius:20px;text-align:left;padding:16px 18px;font-weight:400}
+#progs small{display:block;font-size:15px;margin-top:8px;font-weight:600}
 #progs b{display:block;font:500 21px/1.2 Fraunces,Georgia,serif;margin-bottom:4px}
 label.chk{display:flex;gap:12px;align-items:center;min-height:44px;margin-top:14px}
 .chk input{width:24px;height:24px;accent-color:var(--sun);flex:none}
 </style>
 <section class="band" id="prog"><div class="in">
   <h2>Welche Meditation?</h2>
-  <p class="soft">Kurze Sätze führen dich, dazwischen ist viel Ruhe.</p>
+  <p class="soft">Jede Meditation hat ihr eigenes Lied. Tipp eine an, dann hörst du es gleich.</p>
   <div id="progs"></div>
   <label class="chk" id="vbox"><input type="checkbox" id="voice"><span>Klara liest dir die Sätze vor</span></label>
 </div></section>
@@ -123,7 +124,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--sun);background:none
 </style>
 <section class="band" id="klang"><div class="in">
   <h2>Mach dir deine Musik</h2>
-  <p class="soft">Nimm eine fertige Mischung oder zieh die Regler, wie es dir guttut.</p>
+  <p class="soft">Misch Regen, Meer oder andere Klänge zum Lied dazu, wie es dir guttut.</p>
   <div id="presets" class="row"></div>
   <div id="mix"></div>
   <button id="listen" style="min-width:170px">Klang anhören</button>
@@ -197,6 +198,7 @@ dialog::backdrop{background:#05181ddd}
 <h3>Streitbeilegung</h3><p>Wir sind nicht verpflichtet und nicht bereit, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
 <h3>Urheberrecht</h3><p>Copyright 2026 Danbu LLC. Alle Rechte vorbehalten, soweit unten nichts anderes steht.</p>
 <h3>Künstliche Intelligenz</h3><p>Texte, Stimme, Klänge und das Bild von Klara wurden mit künstlicher Intelligenz erstellt. Klara ist keine echte Person, und es spricht kein echter Mensch. Die Stimme wurde mit Supertonic 3 von Supertone erzeugt (Lizenz OpenRAIL-M), das Bild mit DreamShaper XL Lightning (Lizenz OpenRAIL++).</p>
+<h3>Musik</h3><p>Die fünf Lieder wurden für diese App mit künstlicher Intelligenz komponiert. Die Instrumente stammen aus der Klangsammlung FluidR3 von Frank Wen (MIT-Lizenz). <a href="klang/LIZENZ.txt" target="_blank" rel="noopener noreferrer">Lizenztext ansehen</a></p>
 <h3>Schriften</h3><p>Fraunces und Figtree, lizenziert unter der SIL Open Font License 1.1. <a href="schriften/LIZENZ.txt" target="_blank" rel="noopener noreferrer">Lizenztext ansehen</a></p></template>
 <template id="t-datenschutz"><h2>Datenschutz</h2>
 <p>Kurz gesagt: Die App hat keine Werbung, kein Tracking und kein Nutzerkonto. Wir selbst erfahren nicht, ob, wann oder wie lange du meditierst.</p>
@@ -232,24 +234,26 @@ dialog::backdrop{background:#05181ddd}
 {
 const $=i=>document.getElementById(i), show=(i,b)=>$(i).hidden=!b;
 const PROG=[
- {id:'atem',n:'Ankommen',d:'Dem Atem folgen. Gut für den Anfang.',s:['Setz dich bequem auf den Boden. Der Rücken ist aufrecht, die Schultern sind weich.','Schließ die Augen, wenn du magst.','Spür den Boden unter dir. Er trägt dich.','Achte auf deinen Atem. Du musst nichts verändern.','Wo spürst du ihn am deutlichsten? An der Nase, in der Brust, im Bauch?','Wenn Gedanken kommen, ist das normal. Geh einfach zurück zum Atem.','Ein Atemzug nach dem anderen.','Nichts muss jetzt erledigt werden.','Spür noch einmal deinen ganzen Körper, wie er hier sitzt.','Beweg langsam Finger und Zehen. Gleich kommt der Gong.']},
- {id:'koerper',n:'Körperreise',d:'Vom Scheitel bis zu den Füßen loslassen.',s:['Setz dich bequem hin und lass die Hände ruhen.','Geh mit der Aufmerksamkeit zu deinem Kopf. Die Stirn wird glatt.','Der Kiefer darf locker werden. Die Zunge liegt weich im Mund.','Lass die Schultern ein Stück sinken.','Spür deine Arme, bis in die Fingerspitzen.','Die Brust hebt und senkt sich von allein.','Der Bauch ist weich. Du musst nichts festhalten.','Spür Becken und Beine, wie schwer sie auf dem Boden liegen.','Wandere weiter bis in die Füße, in jede einzelne Zehe.','Nimm den ganzen Körper auf einmal wahr. Gleich kommt der Gong.']},
- {id:'los',n:'Loslassen',d:'Gedanken vorbeiziehen lassen.',s:['Komm an. Du hast gerade nichts zu tun.','Stell dir einen weiten Himmel vor.','Jeder Gedanke ist eine Wolke. Sie kommt und sie zieht weiter.','Du musst keiner Wolke folgen.','Kommt eine Sorge, sag innerlich: Gedanke. Und lass sie ziehen.','Mit jedem Ausatmen wird es etwas leichter.','Hinter den Wolken ist der Himmel immer da.','Bleib einfach sitzen und schau zu.','Nimm etwas von dieser Weite mit. Gleich kommt der Gong.']},
- {id:'guete',n:'Freundlichkeit',d:'Gute Wünsche für dich und andere.',s:['Setz dich bequem hin. Leg, wenn du magst, eine Hand auf die Brust.','Denk an dich selbst, so wie an einen guten Freund.','Sag innerlich: Möge es mir gut gehen.','Möge ich ruhig sein.','Denk jetzt an einen Menschen, den du magst.','Möge es dir gut gehen. Mögest du ruhig sein.','Denk an jemanden, den du kaum kennst. Wünsch ihm dasselbe.','Lass den Wunsch größer werden, für alle Menschen.','Komm zurück zu dir und deinem Atem. Gleich kommt der Gong.']},
- {id:'still',n:'Stilles Sitzen',d:'Ohne Worte. Nur Klang und Gong.',s:[]}];
-const LAY=[['pad','Klangflächen'],['harp','Harfe'],['bowl','Klangschalen'],['rain','Regen'],['sea','Meer'],['wind','Wind']];
-const PRE=[['Morgenruhe',{pad:70,harp:45}],['Klangschalen',{pad:30,bowl:80}],['Regen am Fenster',{pad:40,harp:25,rain:55}],['Am Meer',{pad:45,sea:75}],['Berghütte',{harp:50,wind:60,bowl:25}],['Ohne Musik',{}]];
+ {id:'atem',n:'Ankommen',l:'Morgenlicht, Klavier',d:'Dem Atem folgen. Gut für den Anfang.',s:['Setz dich bequem auf den Boden. Der Rücken ist aufrecht, die Schultern sind weich.','Schließ die Augen, wenn du magst.','Spür den Boden unter dir. Er trägt dich.','Achte auf deinen Atem. Du musst nichts verändern.','Wo spürst du ihn am deutlichsten? An der Nase, in der Brust, im Bauch?','Wenn Gedanken kommen, ist das normal. Geh einfach zurück zum Atem.','Ein Atemzug nach dem anderen.','Nichts muss jetzt erledigt werden.','Spür noch einmal deinen ganzen Körper, wie er hier sitzt.','Beweg langsam Finger und Zehen. Gleich kommt der Gong.']},
+ {id:'koerper',n:'Körperreise',l:'Warmer Strom, Cello und Streicher',d:'Vom Scheitel bis zu den Füßen loslassen.',s:['Setz dich bequem hin und lass die Hände ruhen.','Geh mit der Aufmerksamkeit zu deinem Kopf. Die Stirn wird glatt.','Der Kiefer darf locker werden. Die Zunge liegt weich im Mund.','Lass die Schultern ein Stück sinken.','Spür deine Arme, bis in die Fingerspitzen.','Die Brust hebt und senkt sich von allein.','Der Bauch ist weich. Du musst nichts festhalten.','Spür Becken und Beine, wie schwer sie auf dem Boden liegen.','Wandere weiter bis in die Füße, in jede einzelne Zehe.','Nimm den ganzen Körper auf einmal wahr. Gleich kommt der Gong.']},
+ {id:'los',n:'Loslassen',l:'Weiter Himmel, Flöte',d:'Gedanken vorbeiziehen lassen.',s:['Komm an. Du hast gerade nichts zu tun.','Stell dir einen weiten Himmel vor.','Jeder Gedanke ist eine Wolke. Sie kommt und sie zieht weiter.','Du musst keiner Wolke folgen.','Kommt eine Sorge, sag innerlich: Gedanke. Und lass sie ziehen.','Mit jedem Ausatmen wird es etwas leichter.','Hinter den Wolken ist der Himmel immer da.','Bleib einfach sitzen und schau zu.','Nimm etwas von dieser Weite mit. Gleich kommt der Gong.']},
+ {id:'guete',n:'Freundlichkeit',l:'Sanfter Walzer, Gitarre und Spieluhr',d:'Gute Wünsche für dich und andere.',s:['Setz dich bequem hin. Leg, wenn du magst, eine Hand auf die Brust.','Denk an dich selbst, so wie an einen guten Freund.','Sag innerlich: Möge es mir gut gehen.','Möge ich ruhig sein.','Denk jetzt an einen Menschen, den du magst.','Möge es dir gut gehen. Mögest du ruhig sein.','Denk an jemanden, den du kaum kennst. Wünsch ihm dasselbe.','Lass den Wunsch größer werden, für alle Menschen.','Komm zurück zu dir und deinem Atem. Gleich kommt der Gong.']},
+ {id:'still',n:'Stilles Sitzen',l:'Klarer Raum, Klangschalen und Kalimba',d:'Ohne Worte. Nur Klang und Gong.',s:[]}];
+const LAY=[['lied','Lied'],['pad','Klangflächen'],['harp','Harfe'],['bowl','Klangschalen'],['rain','Regen'],['sea','Meer'],['wind','Wind']];
+const PRE=[['Nur das Lied',{lied:80}],['Lied mit Regen',{lied:70,rain:60}],['Lied mit Meer',{lied:70,sea:55}],['Lied mit Wind',{lied:70,wind:45}],['Nur Klangschalen',{pad:30,bowl:80}],['Ohne Musik',{}]];
 const BR=[['Frei atmen',null],['4 ein, 6 aus',[4,0,6,0]],['4 · 4 · 4 · 4',[4,4,4,4]]];
 
 /* gespeicherte Auswahl */
-const neu=()=>({min:10,prog:'atem',mix:{pad:70,harp:45},br:1,gong:0,klara:true,vol:80});
+const neu=()=>({min:10,prog:'atem',mix:{lied:80},br:1,gong:0,klara:false,vol:80,stand:2});
 let S=neu(),LOG=[];
-try{S={...S,...JSON.parse(localStorage.meditation||'{}')};LOG=JSON.parse(localStorage.meditationLog||'[]')}catch(e){}
+try{const alt=JSON.parse(localStorage.meditation||'{}');if(alt.stand!==2){delete alt.mix;delete alt.klara;alt.stand=2}S={...S,...alt};LOG=JSON.parse(localStorage.meditationLog||'[]')}catch(e){}
 const save=()=>{try{localStorage.meditation=JSON.stringify(S);localStorage.meditationLog=JSON.stringify(LOG)}catch(e){}};
 
 /* ---------- Musik: fertige, nahtlose Aufnahmen in klang/, das Gerät spielt sie nur ab ---------- */
 let C,out,quiet,G={},BUF={},playing=false;
-const LEN={pad:60,harp:66,bowl:72,rain:40,sea:60,wind:60},PEAK=.42;
+const LEN={'lied-atem':132.413787,'lied-koerper':125.217392,'lied-los':120.000000,'lied-guete':116.756757,'lied-still':126.000000,pad:60,harp:66,bowl:72,rain:40,sea:60,wind:60},PEAK=.45;
+/* Zu jeder Meditation gehört ein eigenes Lied: klang/lied-<meditation>.mp3 */
+const datei=k=>k==='lied'?'lied-'+S.prog:k;
 const level=k=>((S.mix[k]||0)/100)**1.6*(k==='rain'?.65:1);
 const RAW={},raw=u=>RAW[u]=RAW[u]||fetch(u).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).catch(e=>{delete RAW[u];throw e});
 const audio=u=>BUF[u]=BUF[u]||raw(u).then(b=>C.decodeAudioData(b.slice(0))).catch(()=>{delete BUF[u]});
@@ -263,18 +267,26 @@ function init(){
 async function gong(){init();const b=await audio('klang/gong.mp3');if(!b)return;const s=C.createBufferSource(),g=C.createGain();g.gain.value=.8;s.buffer=b;s.connect(g).connect(out);s.start()}
 /* Laute Mischungen werden leiser gestellt, damit nichts übersteuert */
 const room=()=>Math.min(1.6,.85/Math.max(.01,LAY.reduce((a,[k])=>a+level(k)*PEAK,0)));
+const aus=(o,t)=>{o.g.gain.cancelScheduledValues(C.currentTime);o.g.gain.setTargetAtTime(0,C.currentTime,t/4);o.s.stop(C.currentTime+t)};
 async function layer(k){
-  const L=G[k];if(L.src||L.wait||!playing||!level(k))return;L.wait=true;const b=await audio('klang/'+k+'.mp3');L.wait=false;
-  if(!b||L.src||!playing)return;
-  if(!b.glatt){b.glatt=true;const n=4096,a=Math.round(.5*b.sampleRate),e=a+LEN[k]*b.sampleRate; /* Ende weich in den Anfang überblenden */
+  const L=G[k],f=datei(k);
+  if(L.src&&L.src.f!==f){aus(L.src,3);L.src=null;delete BUF['klang/'+L.f+'.mp3']} /* anderes Lied: altes ausblenden, Speicher freigeben */
+  if(L.src||L.wait===f||!playing||!level(k))return;
+  L.wait=f;const b=await audio('klang/'+f+'.mp3');if(L.wait===f)L.wait=null;
+  if(!b||L.src||!playing||datei(k)!==f)return;
+  const a=Math.round(.5*b.sampleRate),e=a+Math.round(LEN[f]*b.sampleRate);
+  if(!b.glatt){b.glatt=true;const n=4096; /* Ende weich in den Anfang überblenden */
     for(let c=0;c<b.numberOfChannels;c++){const d=b.getChannelData(c);for(let i=0;i<n;i++){const w=.5-.5*Math.cos(Math.PI*(i+1)/n);d[e-n+i]=d[e-n+i]*(1-w)+d[a-n+i]*w}}}
-  const s=C.createBufferSource();s.buffer=b;s.loop=true;s.loopStart=.5;s.loopEnd=.5+LEN[k];s.connect(L.g);s.start(0,.5);L.src=s;
-  L.g.gain.cancelScheduledValues(C.currentTime);L.g.gain.setValueAtTime(0,C.currentTime);L.g.gain.setTargetAtTime(level(k)*room(),C.currentTime,.8);
+  const s=C.createBufferSource(),g=C.createGain();s.buffer=b;s.loop=true;s.loopStart=a/b.sampleRate;s.loopEnd=e/b.sampleRate;
+  /* Lieder fangen bei der ersten Note an, die liegt 1 Sekunde nach Dateibeginn */
+  s.connect(g).connect(L.g);s.start(0,k==='lied'?.98:.5);L.src={s,g,f};L.f=f;
+  g.gain.setValueAtTime(0,C.currentTime);g.gain.linearRampToValueAtTime(1,C.currentTime+(k==='lied'?.6:2.5));
+  L.g.gain.cancelScheduledValues(C.currentTime);L.g.gain.setValueAtTime(level(k)*room(),C.currentTime);
 }
 const fade=(v,s)=>{quiet.gain.cancelScheduledValues(C.currentTime);quiet.gain.setTargetAtTime(v,C.currentTime,s/3)};
 let offT;
 function musicOn(){init();C.resume();clearTimeout(offT);playing=true;for(const [k] of LAY)layer(k);fade(1,3)}
-function musicOff(s=1.5){if(!C)return;playing=false;fade(0,s);clearTimeout(offT);offT=setTimeout(()=>{if(!playing)for(const k in G)if(G[k].src){G[k].src.stop();G[k].src=null}},s*2500)}
+function musicOff(s=1.5){if(!C)return;playing=false;fade(0,s);clearTimeout(offT);offT=setTimeout(()=>{if(!playing)for(const k in G)if(G[k].src){G[k].src.s.stop();G[k].src=null}},s*2500)}
 function relevel(){if(!C)return;out.gain.setTargetAtTime((S.vol/100)**1.6,C.currentTime,.1);const q=room();for(const [k] of LAY){if(G[k].src)G[k].g.gain.setTargetAtTime(level(k)*q,C.currentTime,.25);layer(k)}}
 
 /* Vorgelesene Sätze liegen als stimme/<meditation>-<nr>.mp3 neben der Seite */
@@ -288,12 +300,13 @@ async function speak(n){
 }
 
 /* ---------- Oberfläche ---------- */
+let pre=false;
 const prog=()=>PROG.find(p=>p.id===S.prog)||PROG[0];
 const same=m=>LAY.every(([k])=>(m[k]||0)===(S.mix[k]||0));
 const press=(box,f)=>[...$(box).children].forEach((b,i)=>b.setAttribute('aria-pressed',f(i)));
 const Q=[5,10,15,20,30];
 $('quick').innerHTML=Q.map(m=>`<button data-i="${m}" aria-label="${m} Minuten">${m}</button>`).join('');
-$('progs').innerHTML=PROG.map(p=>`<button><b>${p.n}</b>${p.d}</button>`).join('');
+$('progs').innerHTML=PROG.map(p=>`<button><b>${p.n}</b>${p.d}<small></small></button>`).join('');
 $('presets').innerHTML=PRE.map(p=>`<button>${p[0]}</button>`).join('');
 $('breaths').innerHTML=BR.map(b=>`<button>${b[0]}</button>`).join('');
 $('mix').innerHTML=LAY.map(([k,n])=>`<label>${n}<input type="range" id="m-${k}" min="0" max="100" step="5"></label>`).join('');
@@ -304,7 +317,7 @@ function paint(){
   for(const [k] of LAY)$('m-'+k).value=S.mix[k]||0;
   $('gong').value=S.gong;$('voice').checked=S.klara;$('v2').value=S.vol;
   const p=PRE.find(p=>same(p[1]));$('pick').textContent=prog().n+' · '+(p?p[0]:'Eigene Mischung');
-  save();relevel();
+  save();relevel();karten();
 }
 const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
 function week(){
@@ -319,13 +332,15 @@ const setMin=m=>{S.min=Math.max(1,Math.min(120,m));paint()};
 $('less').onclick=()=>setMin(S.min-(S.min>30?5:1));
 $('more').onclick=()=>setMin(S.min+(S.min>=30?5:1));
 const pick=(box,f)=>$(box).addEventListener('click',e=>{const b=e.target.closest('button');if(b){f([...$(box).children].indexOf(b));paint()}});
-pick('quick',i=>S.min=Q[i]);pick('progs',i=>S.prog=PROG[i].id);pick('presets',i=>S.mix={...PRE[i][1]});pick('breaths',i=>S.br=i);
+pick('quick',i=>S.min=Q[i]);pick('progs',i=>{
+  const gleich=S.prog===PROG[i].id;S.prog=PROG[i].id;if(!S.mix.lied)S.mix={...PRE[0][1]};
+  if(pre&&gleich){musicOff();preview(false)}else{musicOn();preview(true)}});pick('presets',i=>S.mix={...PRE[i][1]});pick('breaths',i=>S.br=i);
 for(const [k] of LAY)$('m-'+k).oninput=e=>{S.mix[k]=+e.target.value;paint()};
 $('gong').onchange=e=>{S.gong=+e.target.value;paint()};
 $('voice').onchange=e=>{S.klara=e.target.checked;paint();if(S.klara){init();C.resume();speak('hallo')}else hush()};
 $('v2').oninput=e=>{S.vol=+e.target.value;save();relevel()};
-let pre=false;
-const preview=b=>{pre=b;$('listen').textContent=b?'Klang stoppen':'Klang anhören';$('listen').setAttribute('aria-pressed',b)};
+const karten=()=>[...$('progs').children].forEach((b,i)=>b.querySelector('small').textContent=pre&&PROG[i].id===S.prog&&S.mix.lied?'Spielt gerade. Zum Stoppen antippen.':'Lied: '+PROG[i].l);
+const preview=b=>{pre=b;karten();$('listen').textContent=b?'Klang stoppen':'Klang anhören';$('listen').setAttribute('aria-pressed',b)};
 $('listen').onclick=()=>{if(pre){musicOff();preview(false)}else{musicOn();preview(true)}};
 
 /* ---------- Sitzung ---------- */
@@ -390,7 +405,7 @@ $('text').onclick=e=>{const b=e.target;if(b.id!=='wipe')return;if(!b.dataset.ok)
   try{localStorage.removeItem('meditation');localStorage.removeItem('meditationLog')}catch(x){}LOG=[];S=neu();paint();try{localStorage.removeItem('meditation');localStorage.removeItem('meditationLog')}catch(x){}week();b.disabled=true;(async()=>{try{for(const k of await caches.keys())if(k.startsWith('meditation-'))await caches.delete(k);for(const w of await navigator.serviceWorker.getRegistrations())if(w.scope===new URL('./',location.href.split('#')[0]).href)await w.unregister()}catch(x){}b.textContent='Alles gelöscht'})()};
 paint();week();seite();
 /* Klänge der gewählten Mischung schon einmal holen */
-setTimeout(()=>{for(const u of ['klang/gong.mp3',...LAY.filter(([k])=>level(k)).map(([k])=>'klang/'+k+'.mp3')])raw(u).catch(()=>{})},800);
+setTimeout(()=>{for(const u of ['klang/gong.mp3',...LAY.filter(([k])=>level(k)).map(([k])=>'klang/'+datei(k)+'.mp3')])raw(u).catch(()=>{})},800);
 /* Installierbar und offline, sobald die App auf der eigenen Adresse liegt */
 if('serviceWorker' in navigator&&!/claude/.test(location.hostname))navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
