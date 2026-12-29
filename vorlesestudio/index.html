@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><link rel="icon" type="image/svg+xml" href="symbol.svg"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vorlesestudio</title>
-<meta name="description" content="Kostenlos: ein oder zwei Sätze eingeben, eine von zehn Stimmen wählen und als MP3 herunterladen. Der Text bleibt auf deinem Gerät.">
+<meta name="description" content="Kostenlos: Text eingeben, eine von zehn Stimmen wählen und als MP3 herunterladen. Der Text bleibt auf deinem Gerät.">
 <meta name="claude:search" content="Deutsche Text-zu-Sprache-App: Text einfügen, aus fünf weiblichen und fünf männlichen Stimmen wählen, anhören und als MP3 speichern. Zwei große Farbflächen mit Schallwellen zeigen die Stimmen, darunter Textfeld, Tempo und Player. Auch bekannt als Text-to-Speech, TTS, Hörbuch-Generator, Vorlese-App.">
 <style>
 @font-face{font-family:Gabarito;font-weight:500;font-display:swap;src:url(fonts/gabarito-latin-500-normal.woff2) format('woff2')}
@@ -39,7 +39,7 @@ header{padding-block:26px 16px}h1{font-size:clamp(32px,8vw,48px);line-height:1.0
 <header class="innen" style="display:flex;align-items:center;gap:14px"><img src="symbol.svg" alt="" width="52" height="52"><h1>Vorlesestudio</h1></header>
 <style>
 .pult{padding-top:24px;padding-bottom:28px}.pult label.t{font-weight:600;display:block;margin-bottom:8px}
-textarea{width:100%;min-height:150px;resize:vertical;background:var(--ink);color:var(--dunkel);border:0;border-radius:14px;padding:16px;font:17px/1.55 Figtree,system-ui,sans-serif;display:block}
+textarea{width:100%;min-height:180px;resize:vertical;background:var(--ink);color:var(--dunkel);border:0;border-radius:14px;padding:16px;font:17px/1.55 Figtree,system-ui,sans-serif;display:block}
 .zeile{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:8px 0 18px;color:var(--leise);font-size:15px}
 .zeile button{flex:none;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;font-size:15px;min-height:44px}
 .regler{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px 32px;margin-bottom:22px}
@@ -50,20 +50,32 @@ select{width:100%;min-height:48px;margin-top:6px;border:0;border-radius:12px;pad
 #stand{margin:14px 0 0;min-height:1.5em}.balken{height:10px;background:var(--tief);border-radius:9px;overflow:hidden;margin-top:8px}.balken i{display:block;height:100%;width:0;background:var(--wahl);transition:width .2s}
 </style>
 <main class="innen pult">
-<label class="t" for="text">Ein oder zwei Sätze</label>
+<label class="t" for="text">Text zum Vorlesen</label>
 <textarea id="text" lang="de" spellcheck="false" placeholder="Hier lange tippen und „Einfügen“ wählen"></textarea>
 <div class="zeile"><span id="zaehler" role="status"></span><button type="button" id="leeren">Text löschen</button></div>
+<div class="regler">
+  <div>
+    <label for="tempo">Sprechtempo <output id="tempo-wert">0,95×</output></label>
+    <input type="range" id="tempo" min="0.75" max="1.25" step="0.05" value="0.95">
+  </div>
+  <div id="kapitel-feld" hidden>
+    <label for="kapitel">Kapitel</label>
+    <select id="kapitel"></select>
+  </div>
+</div>
 <button type="button" id="los">MP3 mit Klara erstellen</button>
 <p id="stand" role="status"></p><div class="balken" id="balken" hidden><i></i></div>
+<div class="weiter" id="weiter" hidden><button type="button" id="weitermachen">Weitermachen</button><button type="button" id="verwerfen">Verwerfen</button></div>
 </main>
 <style>
+.weiter{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.weiter button{flex:1 1 130px;background:var(--ink);color:var(--dunkel);font-weight:700}.weiter #verwerfen{background:var(--tief);color:var(--ink)}
 .fertig{background:var(--tief);padding:22px 0 28px}.fertig h2{margin:0 0 8px;font-size:26px}.fertig blockquote{margin:0 0 16px;color:var(--leise);overflow-wrap:anywhere}
 .fertig audio{width:100%;margin-bottom:14px}#sichern{width:100%;min-height:60px;background:var(--ink);color:var(--dunkel);font-size:21px;font-weight:700}
 .hinweis{font-size:15px;color:var(--leise);margin:14px 0 0}
 footer{padding-top:18px;padding-bottom:36px;color:var(--leise);font-size:14px}footer a{color:inherit}
 .stimmtitel{padding-block:26px 14px}.stimmtitel h2{margin:0;font-size:26px}
 </style>
-<section class="fertig" id="spieler" hidden><div class="innen"><h2>Deine MP3 ist fertig</h2><blockquote id="gesprochen"></blockquote>
+<section class="fertig" id="spieler" hidden><div class="innen"><h2 id="fertig-titel">Deine MP3 ist fertig</h2><blockquote id="gesprochen"></blockquote>
 <audio id="ton" controls></audio>
 <button type="button" id="sichern">MP3 herunterladen</button>
 <p id="meldung" role="status" hidden></p>
@@ -97,7 +109,7 @@ dialog button{background:var(--dunkel);color:var(--ink);padding:0 16px}dialog :f
 <section class="spende"><div class="innen"><h2>Gefällt dir das Vorlesestudio?</h2><p>Die App ist kostenlos. Wenn du magst, unterstütze sie freiwillig. Den Betrag bestimmst du selbst.</p>
 <div class="wahl"><a class="gross" id="paypal" target="_blank" rel="noopener noreferrer">Mit PayPal unterstützen</a><button type="button" class="gross" id="bitcoin">Mit Bitcoin unterstützen</button></div>
 <p class="klein">PayPal zeigt als Empfänger „Danbu LLC“ an. Freiwillig, nicht gemeinnützig, keine Spendenquittung. Du bekommst dafür keine Gegenleistung.</p></div></section>
-<footer class="innen"><style>.mehr-danbu{text-align:left;margin:30px 0 26px}.mehr-danbu h2{font-size:24px;margin:0 0 12px;color:#fff3ea}.mehr-danbu div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}.mehr-danbu div a{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:#270a20;color:#fff3ea;text-decoration:none}.mehr-danbu img{width:52px;height:52px;border-radius:13px;flex:none}.mehr-danbu b{display:block;font-size:17px;line-height:1.3}.mehr-danbu span{font-size:15px;line-height:1.4;color:#e2c3cf}.mehr-danbu b{color:#fff3ea}</style><div class="mehr-danbu" role="navigation" aria-labelledby="mehr-t"><h2 id="mehr-t">Mehr von Danbu</h2><div><a href="https://library.danbuservicesllc.com" target="_blank" rel="noopener"><img src="../symbol.svg" alt="" width="52" height="52" loading="lazy"><span><b>Danbu Library</b>402 Bücher kostenlos lesen und hören</span></a><a href="https://schlafgeschichten.danbuservicesllc.com" target="_blank" rel="noopener"><img src="../schlafgeschichten/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>Schlafgeschichten</b>Absichtlich langweilig, zum Einschlafen</span></a><a href="https://meditation.danbuservicesllc.com" target="_blank" rel="noopener"><img src="../meditation/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>Meditation</b>Mit sanfter Stimme und ruhiger Musik</span></a><a href="https://kuppel.danbuservicesllc.com" target="_blank" rel="noopener"><img src="../kuppel/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>Die Kuppel</b>KIs erfinden ihre eigene Welt</span></a><a href="https://derfreieplatz.danbuservicesllc.com" target="_blank" rel="noopener"><img src="../derfreieplatz.webp" alt="" width="52" height="52" loading="lazy"><span><b>Der freie Platz</b>Kunstgalerie: Eine KI malt, was sie will</span></a><a href="https://sliderops.github.io/neura-library/chakra/" target="_blank" rel="noopener"><img src="../chakra/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>Chakra Schwingungen</b>Klangschalen und Atem zu den sieben Chakras</span></a></div></div><nav aria-label="Rechtliches"><button type="button" data-seite="impressum">Impressum</button><button type="button" data-seite="datenschutz">Datenschutz</button><button type="button" data-seite="agb">Nutzungsbedingungen</button><button type="button" data-seite="lizenzen">Lizenzen</button></nav><p>Alle Stimmen sind mit künstlicher Intelligenz erzeugt. Dein Text bleibt auf deinem Gerät. Version 12</p></footer>
+<footer class="innen"><style>.mehr-danbu{text-align:left;margin:30px 0 26px}.mehr-danbu h2{font-size:24px;margin:0 0 12px;color:#fff3ea}.mehr-danbu div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}.mehr-danbu div a{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:#270a20;color:#fff3ea;text-decoration:none}.mehr-danbu img{width:52px;height:52px;border-radius:13px;flex:none}.mehr-danbu b{display:block;font-size:17px;line-height:1.3}.mehr-danbu span{font-size:15px;line-height:1.4;color:#e2c3cf}.mehr-danbu b{color:#fff3ea}</style><div class="mehr-danbu" role="navigation" aria-labelledby="mehr-t"><h2 id="mehr-t">Mehr von Danbu</h2><div><a href="https://library.danbuservicesllc.com" target="_blank" rel="noopener"><img src="../symbol.svg" alt="" width="52" height="52" loading="lazy"><span><b>Danbu Library</b>402 Bücher kostenlos lesen und hören</span></a><a href="https://schlafgeschichten.danbuservicesllc.com" target="_blank" rel="noopener"><img src="../schlafgeschichten/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>Schlafgeschichten</b>Absichtlich langweilig, zum Einschlafen</span></a><a href="https://meditation.danbuservicesllc.com" target="_blank" rel="noopener"><img src="../meditation/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>Meditation</b>Mit sanfter Stimme und ruhiger Musik</span></a><a href="https://kuppel.danbuservicesllc.com" target="_blank" rel="noopener"><img src="../kuppel/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>Die Kuppel</b>KIs erfinden ihre eigene Welt</span></a><a href="https://derfreieplatz.danbuservicesllc.com" target="_blank" rel="noopener"><img src="../derfreieplatz.webp" alt="" width="52" height="52" loading="lazy"><span><b>Der freie Platz</b>Kunstgalerie: Eine KI malt, was sie will</span></a><a href="https://sliderops.github.io/neura-library/chakra/" target="_blank" rel="noopener"><img src="../chakra/icon-192.png" alt="" width="52" height="52" loading="lazy"><span><b>Chakra Schwingungen</b>Klangschalen und Atem zu den sieben Chakras</span></a></div></div><nav aria-label="Rechtliches"><button type="button" data-seite="impressum">Impressum</button><button type="button" data-seite="datenschutz">Datenschutz</button><button type="button" data-seite="agb">Nutzungsbedingungen</button><button type="button" data-seite="lizenzen">Lizenzen</button></nav><p>Alle Stimmen sind mit künstlicher Intelligenz erzeugt. Dein Text bleibt auf deinem Gerät. Version 14</p></footer>
 <dialog id="fenster" aria-labelledby="fenster-titel"><div class="kopf"><h2 id="fenster-titel"></h2><button type="button" id="zu">Schließen</button></div><div class="inhalt" id="inhalt"></div></dialog>
 <script>
 // Einmalig einrichten und neu laden, damit die Stimme auf mehreren Prozessorkernen rechnen kann (siehe sw.js)
@@ -110,7 +122,6 @@ if (!self.crossOriginIsolated && 'serviceWorker' in navigator) navigator.service
 <script src="recht.js"></script>
 <script>{
 const $ = i => document.getElementById(i), PEAKS = {"F1": [5, 5, 5, 49, 83, 73, 62, 24, 5, 5, 30, 100, 37, 73, 30, 68, 42, 16, 5, 5, 69, 81, 39, 40, 61, 81, 32, 5, 39, 73, 68, 53, 56, 64, 63, 61, 33, 18, 28, 54, 37, 5, 5, 5], "F2": [5, 5, 5, 5, 94, 61, 74, 47, 13, 5, 5, 12, 100, 84, 73, 58, 87, 47, 11, 5, 5, 80, 55, 30, 79, 47, 77, 25, 46, 78, 52, 98, 87, 64, 55, 46, 24, 36, 64, 11, 5, 5, 5, 5], "F3": [5, 5, 5, 51, 61, 49, 30, 39, 5, 5, 8, 54, 100, 67, 45, 61, 57, 49, 5, 5, 55, 41, 54, 66, 9, 50, 55, 5, 35, 75, 87, 53, 44, 36, 64, 24, 27, 29, 35, 38, 5, 5, 5, 5], "F4": [5, 5, 5, 59, 41, 50, 34, 18, 6, 5, 5, 100, 74, 32, 61, 56, 14, 5, 5, 52, 40, 58, 37, 59, 55, 22, 28, 50, 66, 63, 76, 43, 46, 62, 53, 45, 22, 25, 46, 26, 5, 5, 5, 5], "F5": [5, 5, 5, 41, 54, 51, 44, 46, 12, 5, 5, 33, 100, 64, 44, 48, 60, 48, 15, 6, 5, 5, 76, 30, 62, 36, 56, 62, 28, 91, 51, 70, 65, 47, 78, 47, 52, 41, 47, 34, 5, 5, 5, 5], "M1": [5, 5, 5, 65, 48, 52, 34, 8, 5, 5, 13, 89, 90, 55, 58, 63, 31, 9, 5, 5, 5, 5, 100, 97, 44, 50, 97, 11, 55, 25, 94, 81, 82, 77, 57, 42, 33, 48, 25, 22, 5, 5, 5, 5], "M2": [5, 5, 5, 45, 61, 37, 30, 9, 5, 5, 9, 100, 64, 20, 58, 23, 8, 5, 5, 85, 88, 40, 5, 5, 48, 100, 5, 5, 19, 36, 29, 73, 44, 43, 68, 30, 24, 35, 16, 11, 5, 5, 5, 5], "M3": [5, 5, 5, 5, 81, 73, 36, 45, 36, 5, 5, 5, 64, 96, 53, 90, 72, 61, 21, 9, 5, 34, 100, 78, 35, 92, 66, 61, 59, 77, 90, 82, 85, 72, 66, 44, 52, 21, 35, 5, 5, 5, 5, 5], "M4": [5, 5, 5, 49, 57, 58, 56, 38, 5, 5, 5, 51, 74, 65, 51, 90, 51, 16, 5, 5, 5, 76, 100, 54, 18, 67, 66, 18, 39, 40, 87, 94, 78, 89, 45, 48, 35, 62, 17, 20, 5, 5, 5, 5], "M5": [5, 5, 5, 69, 74, 39, 34, 28, 5, 5, 16, 83, 92, 44, 57, 52, 61, 17, 8, 5, 59, 100, 83, 14, 74, 94, 15, 48, 50, 39, 95, 85, 83, 73, 47, 72, 68, 66, 38, 30, 5, 5, 5, 5]};
-// Reihenfolge = Anzeige; die erste Stimme je Gruppe ist die Vorauswahl
 const STIMMEN = [['F5', 'Klara', 'sanft und tief'], ['F1', 'Marie', 'ruhig, gleichmäßig'], ['F3', 'Johanna', 'gemächlich'], ['F2', 'Lena', 'hell'], ['F4', 'Nora', 'hell und flott'],
   ['M2', 'Konrad', 'tief und ruhig'], ['M5', 'Johann', 'tief'], ['M3', 'Felix', 'mittel, zügig'], ['M4', 'Paul', 'heller, gleichmäßig'], ['M1', 'Jonas', 'heller, lebhaft']];
 const heisst = id => (STIMMEN.find(s => s[0] === id) || [, id === 'mann' ? 'Konrad' : 'Klara'])[1];
@@ -120,19 +131,37 @@ const zeit = s => { s = Math.round(s); const h = Math.floor(s / 3600), m = Math.
 const wahl = () => document.querySelector('[name=stimme]:checked').value;
 const welle = g => { const w = $('w-' + g); if (w.dataset.v !== gruppe[g]) { w.dataset.v = gruppe[g]; w.innerHTML = PEAKS[gruppe[g]].map(h => `<i style="height:${h}%"></i>`).join(''); } };
 const farbe = () => { const id = wahl(); gruppe[id[0]] = id; document.documentElement.style.setProperty('--wahl', id[0] === 'F' ? 'var(--frau)' : 'var(--mann)'); for (const g of ['F', 'M']) { $('feld-' + g).classList.toggle('gewaehlt', g === id[0]); welle(g); } };
-const zaehle = () => {
-  const e = ersteSaetze($('text').value);
-  $('leeren').hidden = !$('text').value;
-  $('zaehler').textContent = !e.saetze ? '' : e.gekuerzt ? (e.saetze > 2 ? 'Gesprochen werden nur die ersten zwei Sätze.' : 'Der Text ist lang, gesprochen wird nur der Anfang.') : e.saetze === 1 ? '1 Satz, passt.' : '2 Sätze, passt.';
+let kapitel = [];
+const aufbauKapitel = () => {
+  const neu = kapitelErkennen($('text').value), sel = $('kapitel');
+  if (neu.length === kapitel.length && neu.every((k, i) => k.titel === kapitel[i].titel)) { kapitel = neu; return; }
+  kapitel = neu; $('kapitel-feld').hidden = neu.length < 2;
+  const wahl = (wert, name) => { const o = document.createElement('option'); o.value = wert; o.textContent = name; return o; };
+  sel.replaceChildren(wahl('alles', `Ganzer Text (${neu.length} Kapitel)`), ...neu.map((k, i) => wahl(i, k.titel.slice(0, 60))));
 };
+const gewaehlterText = () => { const k = kapitel[$('kapitel').value]; return textPruefen(kapitel.length > 1 && k ? k.text : $('text').value); };
+// Wie lange dieses Gerät für eine Sekunde Ton braucht, gemessen an der letzten Aufnahme
+const geraetTempo = wert => { try { if (wert) localStorage.vorlesestudioFaktor = wert; return +localStorage.vorlesestudioFaktor || 0; } catch (e) { return 0; } };
+const spanne = s => s < 55 ? Math.max(5, Math.ceil(s / 5) * 5) + ' Sekunden' : s < 5400 ? Math.ceil(s / 60) + (s <= 60 ? ' Minute' : ' Minuten') : 'etwa ' + Math.round(s / 3600) + ' Stunden';
+const zaehle = () => {
+  $('leeren').hidden = !$('text').value;
+  aufbauKapitel();
+  const e = gewaehlterText(), tempo = +$('tempo').value || .95;
+  $('tempo-wert').textContent = tempo.toFixed(2).replace('.', ',') + '×' + (tempo > 1.05 ? ', mehr Versprecher' : '');
+  if (!e.saetze) { $('zaehler').textContent = ''; return; }
+  const ton = e.text.length / 14 / (tempo / .95), f = geraetTempo();
+  $('zaehler').textContent = `${e.saetze.toLocaleString('de-DE')} ${e.saetze === 1 ? 'Satz' : 'Sätze'}, etwa ${spanne(ton)} Ton.` + (f ? ` Rechnet auf diesem Gerät ungefähr ${spanne(ton * f)}.` : '') + (e.gekuerzt ? ' Sehr langer Text: Gesprochen werden die ersten 120.000 Zeichen.' : '');
+};
+let zaehlUhr = 0;
+const zaehleGleich = () => { clearTimeout(zaehlUhr); zaehlUhr = setTimeout(zaehle, $('text').value.length > 5000 ? 400 : 60); };
 const knopfText = () => { if (!laeuft) $('los').textContent = `MP3 mit ${heisst(wahl())} erstellen`; };
-const merke = () => { try { localStorage.vorlesestudio = JSON.stringify({ text: $('text').value, stimme: wahl() }); } catch (e) {} };
-try { const g = JSON.parse(localStorage.vorlesestudio); $('text').value = g.text; $('s-' + ({ frau: 'F5', mann: 'M2' }[g.stimme] || g.stimme)).checked = true; } catch (e) {}
+const merke = () => { try { localStorage.vorlesestudio = JSON.stringify({ text: $('text').value, stimme: wahl(), tempo: $('tempo').value }); } catch (e) {} };
+try { const g = JSON.parse(localStorage.vorlesestudio); $('text').value = g.text; if (g.tempo) $('tempo').value = g.tempo; $('s-' + ({ frau: 'F5', mann: 'M2' }[g.stimme] || g.stimme)).checked = true; } catch (e) {}
 farbe(); zaehle();
-document.addEventListener('input', e => { farbe(); zaehle(); merke(); knopfText(); if (e.target.id === 'text' && e.target.value.trim()) vorladen(); });
+document.addEventListener('input', e => { farbe(); zaehleGleich(); merke(); knopfText(); if (e.target.id === 'text' && e.target.value.trim()) vorladen(); });
 $('leeren').onclick = () => { $('text').value = ''; zaehle(); merke(); $('text').focus(); };
 
-// Hörproben: Antippen einer Stimme wählt sie aus und lässt sie kurz sprechen
+// Hörproben
 const probe = new Audio(); let probeName = '';
 const probenBild = () => { for (const b of document.querySelectorAll('[data-probe]')) b.textContent = b.dataset.probe === probeName[0] ? 'Stopp' : 'Probe hören'; document.querySelectorAll('.welle i.an').forEach(i => i.classList.remove('an')); };
 const probeAus = () => { probe.pause(); probeName = ''; probenBild(); };
@@ -148,25 +177,51 @@ async function probeAn(n) {
 for (const b of document.querySelectorAll('[data-probe]')) b.onclick = () => probeName[0] === b.dataset.probe ? probeAus() : probeAn(gruppe[b.dataset.probe]);
 for (const r of document.querySelectorAll('[name=stimme]')) r.onchange = () => { if (!laeuft) probeAn(r.value); };
 
-const ton = $('ton'); let mp3 = null, name = '', nr = 0, laeuft = false, w = null, erledigt = 0, von = 1;
+const ton = $('ton'); let mp3 = null, name = '', nr = 0, laeuft = false, w = null, von = 1;
 const pause = () => ton.pause();
 const sag = t => { $('stand').textContent = t; }, balken = p => { $('balken').hidden = p == null; if (p != null) $('balken').firstElementChild.style.width = p * 100 + '%'; };
-const ruhe = () => { laeuft = false; phase = ''; spur(''); wachBleiben(false); knopfText(); balken(null); };
+const ruhe = () => { laeuft = false; phase = ''; spur(''); wachBleiben(false); knopfText(); balken(null); zeigeWeiter(); };
 const GESAMT_MB = 116;
+// Die laufende Aufnahme: Jeder fertige Abschnitt wird sofort gesichert. Nach dem Anhalten oder einem Absturz geht es dort weiter.
+let stuecke = [], dauern = [], auftragVon = 0;
+const adb = new Promise((ja, nein) => { try { const r = indexedDB.open('vorlesestudio-arbeit', 1); r.onupgradeneeded = () => r.result.createObjectStore('a'); r.onsuccess = () => ja(r.result); r.onerror = () => nein(r.error); } catch (e) { nein(e); } });
+adb.catch(() => {});
+const arbeit = async (modus, f) => { const t = (await adb).transaction('a', modus), r = f(t.objectStore('a')); return new Promise((ja, nein) => { t.oncomplete = () => ja(r.result); t.onerror = t.onabort = () => nein(t.error); }); };
+const arbeitLeeren = () => arbeit('readwrite', o => o.clear()).catch(() => {});
+const auftragSichern = () => arbeit('readwrite', o => o.put({ text: auftrag.text, stimme: auftrag.stimme, tempo: auftrag.tempo, schritte: auftrag.schritte, titel: auftrag.titel, teilId: auftrag.teilId, von: auftragVon }, 'auftrag')).catch(() => {});
+const summe = l => l.reduce((a, b) => a + b, 0);
+const zusammen = titel => new Blob([kennzeichnung(titel), ...stuecke], { type: 'audio/mpeg' });
+const offenerAuftrag = () => !!auftrag && stuecke.length > 0 && stuecke.length < auftragVon;
+function zeigeWeiter() { $('weiter').hidden = laeuft || !offenerAuftrag(); }
+function zeigeErgebnis(ganz) {
+  mp3 = zusammen(auftrag.titel); name = auftrag.titel + (ganz ? '' : ' (Teil)');
+  if (ton.src.startsWith('blob:')) URL.revokeObjectURL(ton.src);
+  ton.src = URL.createObjectURL(mp3); $('fertig-titel').textContent = ganz ? 'Deine MP3 ist fertig' : 'Der fertige Teil';
+  $('gesprochen').textContent = auftrag.text.length > 260 ? auftrag.text.slice(0, 240).trim() + ' …' : auftrag.text;
+  $('meldung').hidden = true; $('spieler').hidden = false;
+}
+async function insRegal(ganz) {
+  if (!ganz && !auftrag.teilId) auftrag.teilId = Date.now();
+  const alt = auftrag.teilId, id = ganz ? Date.now() : alt;
+  await tue('readwrite', o => { if (ganz && alt) o.delete(alt); return o.put({ id, name, sekunden: summe(dauern), stimme: auftrag.stimme, mp3 }); });
+  zeigeRegal();
+}
 let modellDa = false, auftrag = null, beschaeftigt = false;
 let letzte = 0, seit = 0, phase = '', weg = '', notizen = [];
 const technik = () => [...new Set(notizen)].filter(Boolean).join(', ');
 const setzePhase = t => { phase = t; seit = Date.now(); if (laeuft) spur(t); };
-// Schließt das Handy die Seite mitten in der Arbeit, steht beim nächsten Öffnen da, wo es aufgehört hat.
 const spur = t => { try { t ? localStorage.setItem('vorlesestudioSpur', t) : localStorage.removeItem('vorlesestudioSpur'); } catch (e) {} };
-try { const s = localStorage.getItem('vorlesestudioSpur'); if (s) { sag(`Beim letzten Mal wurde die App abgebrochen bei „${s}“. Schließ andere Apps und versuch es noch einmal. Passiert es wieder, schick mir davon ein Bildschirmfoto.`); spur(''); } } catch (e) {}
+let abgestuerzt = '';
+try { abgestuerzt = localStorage.getItem('vorlesestudioSpur') || ''; if (abgestuerzt) { localStorage.setItem('vorlesestudioEinzeln', '1'); spur(''); } } catch (e) {}
+// Ein zweiter Sprachmotor braucht viel Arbeitsspeicher, deshalb nur auf starken Geräten und nie nach einem Abbruch
+const starkesGeraet = () => { try { return navigator.deviceMemory >= 8 && navigator.hardwareConcurrency >= 8 && localStorage.getItem('vorlesestudioEinzeln') !== '1'; } catch (e) { return false; } };
 const neuerArbeiter = () => { w?.terminate(); w = null; modellDa = false; beschaeftigt = false; weg = ''; };
-async function schicke() { letzte = Date.now(); setzePhase('Sprachmotor startet'); (await arbeiter()).postMessage({ ...auftrag, nr }); beschaeftigt = true; }
-// Klappt es nicht, versucht die App es einmal von selbst mit frischem Speicher. Erst danach kommt eine Meldung.
+async function schicke() { letzte = Date.now(); setzePhase('Sprachmotor startet'); (await arbeiter()).postMessage({ nr, text: auftrag.text, stimme: auftrag.stimme, tempo: auftrag.tempo, schritte: auftrag.schritte, ab: stuecke.length, zuZweit: starkesGeraet() }); beschaeftigt = true; }
 function gescheitert(grund) {
   if (!laeuft) return;
   neuerArbeiter();
   if (!auftrag.zweiter) { auftrag.zweiter = true; sag('Kurzer Neustart, einen Moment …'); schicke().catch(e => { ruhe(); sag(e.message); }); return; }
+  if (stuecke.length) { zeigeErgebnis(false); insRegal(false).then(auftragSichern).catch(() => {}); }
   ruhe(); sag(`Das hat nicht geklappt: ${grund}${technik() ? ' (' + technik() + ')' : ''}. Schick mir davon ein Bildschirmfoto.`);
 }
 function waechter() {
@@ -176,10 +231,8 @@ function waechter() {
   if (still > (auftrag.zweiter ? 150 : 90)) gescheitert(`Der Sprachmotor hängt bei „${phase}“`);
 }
 let vorgeladen = false;
-// Sobald Text im Feld steht, lädt die Stimme schon im Hintergrund.
 async function vorladen() { if (vorgeladen || laeuft || modellDa) return; vorgeladen = true; try { (await arbeiter()).postMessage({ typ: 'vorladen' }); } catch (e) {} }
 setInterval(waechter, 1000);
-// Datei über die Seite laden, falls es im Hintergrund nicht geht
 async function holeFuer(ziel, datei) {
   for (let v = 1; v <= 4; v++) {
     try {
@@ -200,37 +253,68 @@ async function arbeiter() {
   w.onerror = e => { if (laeuft) gescheitert(e.message || 'Der Sprachmotor startet nicht'); else neuerArbeiter(); };
   w.onmessage = ({ data: d }) => {
     letzte = Date.now();
-    if (d.typ === 'puls') { if (d.schritte && laeuft) balken((erledigt + (d.k + 1) / (d.schritte + 1)) / von); return; }
+    if (d.typ === 'puls') { if (d.schritte && laeuft) balken((stuecke.length + (d.k + 1) / (d.schritte + 1)) / von); return; }
     if (d.typ === 'hole') { holeFuer(w, d.name); return; }
     if (d.typ === 'notiz') { notizen.push(d.text); return; }
     if (d.typ === 'phase') { setzePhase(d.text); if (laeuft) sag(d.text + ' …'); return; }
     if (d.nr && d.nr !== nr) return;
     if (d.typ === 'bereit') { modellDa = !d.fehler; vorgeladen = !d.fehler; if (!laeuft) { sag(d.fehler ? '' : 'Die Stimme ist bereit.'); balken(null); } return; }
-    if (d.typ === 'start') { modellDa = true; if (laeuft) { setzePhase(`${heisst(auftrag.stimme)} spricht`); sag(phase + ' …'); balken(0); } }
+    if (d.typ === 'start') { modellDa = true; if (laeuft) { setzePhase(`${heisst(auftrag.stimme)} spricht`); sag(phase + ' …'); balken(stuecke.length / von); } }
     if (d.typ === 'laden' && !modellDa) { if (laeuft) spur('Stimme laden'); phase = ''; sag(`Die Stimme wird geladen: ${d.mb} von ${GESAMT_MB} MB. Das passiert nur beim ersten Mal.`); balken(d.anteil); }
-    if (d.typ === 'plan') { von = d.teile.length; erledigt = 0; }
-    if (d.typ === 'stueck') erledigt = d.i + 1;
+    if (d.typ === 'plan') { von = auftragVon = d.teile.length; auftragSichern(); }
+    if (d.typ === 'stueck' && laeuft && d.i === stuecke.length) {
+      stuecke.push(d.mp3); dauern.push(d.dauer); auftrag.zweiter = false; notizen = [];
+      arbeit('readwrite', o => o.put({ mp3: d.mp3, dauer: d.dauer }, d.i)).catch(() => {});
+      gerechnet += Math.max(0, d.vergangen - vorher); vorher = d.vergangen; neuTon += d.dauer;
+      const rest = von - stuecke.length; geraetTempo((gerechnet / neuTon).toFixed(2));
+      phase = ''; spur(`Abschnitt ${stuecke.length + 1} von ${von}`); balken(stuecke.length / von);
+      if (rest) sag(`${stuecke.length} von ${von} Abschnitten fertig (${zeit(summe(dauern))} Ton), noch etwa ${spanne(rest * gerechnet / neuTeile())}.`);
+    }
     if (['fertig', 'abbruch', 'fehler'].includes(d.typ)) beschaeftigt = false;
     if (d.typ === 'fertig' && laeuft) {
-      mp3 = d.mp3; ruhe(); sag(`Fertig: ${zeit(d.sekunden)} Minuten Ton, gerechnet in ${zeit(d.vergangen)}.`);
-      URL.revokeObjectURL(ton.src); ton.src = URL.createObjectURL(mp3); $('gesprochen').textContent = auftrag.text; $('spieler').hidden = false;
-      $('spieler').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
-      tue('readwrite', o => o.put({ id: Date.now(), name, sekunden: d.sekunden, stimme: auftrag.stimme, mp3 })).then(zeigeRegal).catch(() => {});
+      zeigeErgebnis(true); const s = summe(dauern);
+      insRegal(true).then(arbeitLeeren).catch(() => sag('Fertig. Zum Behalten reicht der Platz im Browser nicht, lade die MP3 bitte jetzt herunter.'));
+      ruhe(); sag(`Fertig: ${zeit(s)} Minuten Ton` + (startAb ? '.' : `, gerechnet in ${zeit(gerechnet)}.`));
+      $('spieler').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); zaehle();
     }
     if (d.typ === 'fehler') gescheitert(d.text);
   };
   return w;
 }
-$('los').onclick = async () => {
-  if (laeuft) { ruhe(); neuerArbeiter(); vorgeladen = false; sag('Angehalten.'); return; }
-  const { text } = ersteSaetze($('text').value);
-  if (!text) { sag('Füge zuerst einen Satz ein.'); $('text').focus(); return; }
-  probeAus(); pause(); mp3 = null; $('spieler').hidden = true; $('meldung').hidden = true;
-  laeuft = true; nr++; $('los').textContent = 'Anhalten'; sag('Einen Moment …'); balken(0);
-  name = (text.match(/[\p{L}\d]+/gu) || ['Aufnahme']).slice(0, 5).join(' ');
-  wachBleiben(true); notizen = []; auftrag = { text, stimme: wahl(), tempo: .95, schritte: 5, titel: name };
+let gerechnet = 0, vorher = 0, neuTon = 0, startAb = 0;
+const neuTeile = () => stuecke.length - startAb;
+async function starte() {
+  probeAus(); pause(); $('spieler').hidden = true;
+  laeuft = true; nr++; startAb = stuecke.length; gerechnet = vorher = neuTon = 0; notizen = []; auftrag.zweiter = false;
+  zeigeWeiter(); $('los').textContent = 'Anhalten'; sag('Einen Moment …'); balken(auftragVon ? stuecke.length / auftragVon : 0); wachBleiben(true);
   try { await schicke(); } catch (e) { ruhe(); sag(e.message); }
+}
+$('los').onclick = async () => {
+  if (laeuft) {
+    neuerArbeiter(); vorgeladen = false; ruhe();
+    if (stuecke.length) { zeigeErgebnis(false); sag(`Angehalten. ${zeit(summe(dauern))} Minuten sind fertig und gespeichert.`); insRegal(false).then(auftragSichern).catch(() => {}); } else sag('Angehalten.');
+    return;
+  }
+  zaehle();
+  const { text } = gewaehlterText();
+  if (!text) { sag('Füge zuerst einen Text ein.'); $('text').focus(); return; }
+  stuecke = []; dauern = []; auftragVon = 0; arbeitLeeren();
+  auftrag = { text, stimme: wahl(), tempo: +$('tempo').value || .95, schritte: 5, titel: (text.match(/[\p{L}\d]+/gu) || ['Aufnahme']).slice(0, 5).join(' ') };
+  starte();
 };
+$('weitermachen').onclick = () => { if (!laeuft && offenerAuftrag()) starte(); };
+$('verwerfen').onclick = () => { stuecke = []; dauern = []; auftrag = null; arbeitLeeren(); zeigeWeiter(); sag(''); };
+// Beim Öffnen nachsehen, ob noch eine angefangene Aufnahme daliegt
+(async () => {
+  try {
+    const a = await arbeit('readonly', o => o.get('auftrag')); if (!a || laeuft || auftrag) return;
+    const alle = []; for (let i = 0; i < a.von; i++) { const s = await arbeit('readonly', o => o.get(i)); if (!s) break; alle.push(s); }
+    if (laeuft || auftrag || !alle.length) return;
+    auftrag = a; auftragVon = a.von; stuecke = alle.map(s => s.mp3); dauern = alle.map(s => s.dauer);
+    sag(`Eine Aufnahme ist noch nicht fertig: „${a.titel} …“, ${stuecke.length} von ${a.von} Abschnitten.`); zeigeErgebnis(false); zeigeWeiter();
+  } catch (e) {}
+  finally { if (abgestuerzt && !laeuft && !offenerAuftrag()) sag(`Beim letzten Mal wurde die App abgebrochen bei „${abgestuerzt}“. Schließ andere Apps und versuch es noch einmal.`); }
+})();
 async function speichern(blob, datei, m) {
   m('');
   let d = null; if (window.claude?.use) d = await claude.use('downloads');
@@ -244,7 +328,7 @@ async function speichern(blob, datei, m) {
 const melder = id => t => { $(id).textContent = t; $(id).hidden = !t; };
 $('sichern').onclick = () => speichern(mp3, name + '.mp3', melder('meldung'));
 
-// Regal: fertige Aufnahmen bleiben in diesem Browser liegen
+// Regal
 const db = new Promise((ja, nein) => { try { const r = indexedDB.open('vorlesestudio', 1); r.onupgradeneeded = () => r.result.createObjectStore('ton', { keyPath: 'id' }); r.onsuccess = () => ja(r.result); r.onerror = () => nein(r.error); } catch (e) { nein(e); } });
 db.catch(() => {});
 const tue = async (modus, f) => { const t = (await db).transaction('ton', modus), r = f(t.objectStore('ton')); return new Promise((ja, nein) => { t.oncomplete = () => ja(r.result); t.onerror = t.onabort = () => nein(t.error); }); };
@@ -280,14 +364,14 @@ $('inhalt').addEventListener('click', async e => {
   if (laeuft) ruhe(); neuerArbeiter(); vorgeladen = false; pause();
   try { localStorage.removeItem('vorlesestudio'); localStorage.removeItem('vorlesestudioProzessor'); } catch (e) {}
   try { await tue('readwrite', o => o.clear()); } catch (e) {}
+  await arbeitLeeren(); stuecke = []; dauern = []; auftrag = null; zeigeWeiter();
+  try { localStorage.removeItem('vorlesestudioFaktor'); localStorage.removeItem('vorlesestudioEinzeln'); } catch (e) {}
   try { indexedDB.deleteDatabase('vorlesestudio-stimmen-3'); } catch (e) {}
   try { await Promise.race([caches.delete('vorlesestudio-3'), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
   $('text').value = ''; zaehle(); zeigeRegal(); $('spieler').hidden = true; sag(''); b.textContent = 'Alles gelöscht'; b.disabled = true;
 });
 
-// Stimmdaten älterer Versionen wegräumen
 setTimeout(() => { for (const v of ['1', '2']) try { caches.delete('vorlesestudio-' + v).catch(() => {}); indexedDB.deleteDatabase('vorlesestudio-stimmen' + (v === '1' ? '' : '-2')); } catch (e) {} }, 3000);
-// Bildschirm anlassen, solange gerechnet wird
 let wach = null;
 async function wachBleiben(an) { try { if (an && !wach) { wach = await navigator.wakeLock.request('screen'); wach.onrelease = () => { wach = null; }; } else if (!an) { await wach?.release(); wach = null; } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && laeuft) wachBleiben(true); });

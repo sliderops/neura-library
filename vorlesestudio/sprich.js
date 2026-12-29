@@ -72,15 +72,36 @@ function abschnitte(text) {
   }
   return liste;
 }
-// Nimmt nur die ersten zwei Sätze, höchstens 400 Zeichen.
-function ersteSaetze(text, anzahl = 2, grenze = 400) {
-  const alle = [];
-  for (const absatz of text.split(/\n+/).map(a => a.replace(/^[^\p{L}\p{N}"„»(]+/u, '').trim()).filter(a => /[\wäöüß]/i.test(a))) {
-    const s = absatz.split(SATZENDE).filter(Boolean);
-    s.forEach((t, i) => alle.push(t + (i === s.length - 1 ? '\n' : ' ')));
-  }
-  let t = alle.slice(0, anzahl).join('').trim(), gekuerzt = alle.length > anzahl;
-  if (t.length > grenze) { t = t.slice(0, grenze); t = t.slice(0, Math.max(t.lastIndexOf(' '), 200)).trim(); gekuerzt = true; }
-  return { text: t, saetze: alle.length, gekuerzt };
+// Zählt die Sätze und kürzt nur sehr lange Texte
+const MAX_ZEICHEN = 120000;
+function textPruefen(text) {
+  let t = (text || '').trim(), saetze = 0; const gekuerzt = t.length > MAX_ZEICHEN;
+  if (gekuerzt) { t = t.slice(0, MAX_ZEICHEN); t = t.slice(0, Math.max(t.lastIndexOf('. ') + 1, t.lastIndexOf('\n'), MAX_ZEICHEN - 2000)).trim(); }
+  for (const a of t.split(/\n+/)) if (/[\wäöüß]/i.test(a)) saetze += a.trim().split(SATZENDE).filter(x => /[\wäöüß]/i.test(x)).length;
+  return { text: saetze ? t : '', saetze, gekuerzt };
 }
-if (typeof module !== 'undefined') module.exports = { ersteSaetze, vorbereiten, abschnitte };
+// Erkennt Überschriften, die allein in einer Zeile stehen: „Kapitel 1 - Titel“, „2. Kapitel“, „Drittes Kapitel“, „Prolog“, „# Titel“
+const UEBERSCHRIFT = /^(#{1,3}\s+\S.*|(Kapitel|Teil|Szene|Folge|Akt)\s+(\d{1,3}|[IVXLC]+|eins|zwei|drei|vier|fünf|sechs|sieben|acht|neun|zehn|elf|zwölf)(?![\wäöüß])\.?.*|\d{1,3}\.\s*(Kapitel|Teil|Szene|Folge|Akt)(?![\wäöüß]).*|(Erste|Zweite|Dritte|Vierte|Fünfte|Sechste|Siebte|Achte|Neunte|Zehnte|Elfte|Zwölfte)[rs]?\s+(Kapitel|Teil|Szene|Folge|Akt)(?![\wäöüß]).*|Prolog|Epilog)$/i;
+function kapitelErkennen(text) {
+  const teile = []; let jetzt = { titel: 'Anfang', zeilen: [] };
+  const ab = () => { const t = jetzt.zeilen.join('\n').trim(); if (t) teile.push({ titel: jetzt.titel, text: t }); };
+  for (const z of (text || '').split('\n')) {
+    const k = z.trim();
+    if (k && k.length <= 80 && UEBERSCHRIFT.test(k) && (!/[.,;!?]$/.test(k) || /\d\.$/.test(k))) { ab(); jetzt = { titel: k.replace(/^#+\s*/, ''), zeilen: [z] }; } else jetzt.zeilen.push(z);
+  }
+  ab();
+  return teile;
+}
+// Maschinenlesbare Kennzeichnung als KI-Aufnahme (ID3v2.3), Art. 50 Abs. 2 KI-Verordnung
+function kennzeichnung(titel) {
+  const u16 = t => { const b = [0xff, 0xfe]; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); b.push(c & 255, c >> 8); } return b; };
+  const rahmen = (id, daten) => [...[...id].map(c => c.charCodeAt(0)), daten.length >>> 24, daten.length >> 16 & 255, daten.length >> 8 & 255, daten.length & 255, 0, 0, ...daten];
+  const text = (id, t) => rahmen(id, [1, ...u16(t)]), eigen = (k, t) => rahmen('TXXX', [1, ...u16(k), 0, 0, ...u16(t)]);
+  const alles = [
+    ...text('TIT2', titel), ...text('TSSE', 'Vorlesestudio (Supertonic 3)'),
+    ...eigen('AI-GENERATED', 'true'), ...eigen('DigitalSourceType', 'http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia'),
+    ...rahmen('COMM', [1, 100, 101, 117, ...u16(''), 0, 0, ...u16('Diese Stimme wurde mit künstlicher Intelligenz erzeugt. / AI-generated voice.')])];
+  const n = alles.length;
+  return new Uint8Array([0x49, 0x44, 0x33, 3, 0, 0, n >> 21 & 127, n >> 14 & 127, n >> 7 & 127, n & 127, ...alles]);
+}
+if (typeof module !== 'undefined') module.exports = { textPruefen, kapitelErkennen, vorbereiten, abschnitte };

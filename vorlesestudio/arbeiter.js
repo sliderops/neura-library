@@ -101,21 +101,15 @@ function brauchbar(w) {
   let q = 0; for (let i = 0; i < w.length; i += 7) { if (!Number.isFinite(w[i])) return false; q += w[i] * w[i]; }
   const pegel = Math.sqrt(q / (w.length / 7)); return pegel > .003 && pegel < .6;
 }
-function wavKopf(n) {
-  const v = new DataView(new ArrayBuffer(44)), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
-  w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-  v.setUint32(24, 44100, true); v.setUint32(28, 88200, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, n, true);
-  return v.buffer;
-}
-async function arbeite({ nr, text, stimme, tempo, schritte, titel, zuZweit }) {
+async function arbeite({ nr, text, stimme, tempo, schritte, zuZweit, ab = 0 }) {
   const teile = abschnitte(text);
   sende('plan', { nr, teile: teile.map(t => t.text) });
   await bereit();
   const st = await stil(stimme);
   sende('start', { nr, weg });
-  const mp3 = new lamejs.Mp3Encoder(1, 44100, 128), mp3Teile = [kennzeichnung(titel || 'Aufnahme')], start = Date.now();
+  const start = Date.now();
   const weiter = () => stop < nr, ton = {};
-  let sekunden = 0, raus = 0, naechster = 0;
+  let raus = ab, naechster = ab;   // ab: hier geht eine angefangene Aufnahme weiter
   // Gibt fertige Abschnitte in der richtigen Reihenfolge aus
   const abgeben = () => {
     for (; ton[raus]; raus++) {
@@ -123,9 +117,11 @@ async function arbeite({ nr, text, stimme, tempo, schritte, titel, zuZweit }) {
       if (!brauchbar(w)) throw new Error('Der Sprachmotor hat keinen Ton geliefert');
       const p = Math.round(teile[i].pause / tempo * 44100), aus = new Int16Array(w.length + p), rand = 220;
       for (let k = 0; k < w.length; k++) aus[k] = Math.max(-1, Math.min(1, w[k])) * 32767 * Math.min(1, k / rand, (w.length - k) / rand);
-      for (let k = 0; k < aus.length; k += 1152) { const b = mp3.encodeBuffer(aus.subarray(k, k + 1152)); if (b.length) mp3Teile.push(new Uint8Array(b)); }
-      sekunden += aus.length / 44100;
-      sende('stueck', { nr, i, von: teile.length, sekunden, dauer: aus.length / 44100, vergangen: (Date.now() - start) / 1000, ton: new Blob([wavKopf(aus.length * 2), aus], { type: 'audio/wav' }) });
+      // Jeder Abschnitt wird ein eigenes, abgeschlossenes Stück MP3. Aneinandergehängt ergeben sie die ganze Aufnahme.
+      const mp3 = new lamejs.Mp3Encoder(1, 44100, 128), st = [];
+      for (let k = 0; k < aus.length; k += 1152) { const b = mp3.encodeBuffer(aus.subarray(k, k + 1152)); if (b.length) st.push(new Uint8Array(b)); }
+      const ende = mp3.flush(); if (ende.length) st.push(new Uint8Array(ende));
+      sende('stueck', { nr, i, von: teile.length, dauer: aus.length / 44100, vergangen: (Date.now() - start) / 1000, mp3: new Blob(st, { type: 'audio/mpeg' }) });
     }
   };
   // Auf starken Geräten rechnet ein zweiter Sprachmotor mit, jeder nimmt sich den nächsten freien Abschnitt.
@@ -153,10 +149,7 @@ async function arbeite({ nr, text, stimme, tempo, schritte, titel, zuZweit }) {
     ton[i] = w; abgeben(); zuletztFertig = Date.now(); laengste = Math.max(laengste, zuletztFertig - t0);
     await new Promise(r => setTimeout(r));
   }
-  const teil = raus < teile.length;
-  if (!raus) { sende('abbruch', { nr }); return; }
-  const ende = mp3.flush(); if (ende.length) mp3Teile.push(new Uint8Array(ende));
-  sende('fertig', { nr, sekunden, teil, vergangen: (Date.now() - start) / 1000, mp3: new Blob(mp3Teile, { type: 'audio/mpeg' }) });
+  sende(raus < teile.length ? 'abbruch' : 'fertig', { nr });
 }
 let helfer = null;
 async function holeHelfer() {
@@ -168,18 +161,6 @@ async function holeHelfer() {
     w.onerror = e => { for (const x of Object.values(warten)) x.nein(new Error('Helfer abgestürzt')); };
   }
   return helfer;
-}
-// Maschinenlesbare Kennzeichnung als KI-Aufnahme (ID3v2.3), Art. 50 Abs. 2 KI-Verordnung
-function kennzeichnung(titel) {
-  const u16 = t => { const b = [0xff, 0xfe]; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); b.push(c & 255, c >> 8); } return b; };
-  const rahmen = (id, daten) => [...[...id].map(c => c.charCodeAt(0)), daten.length >>> 24, daten.length >> 16 & 255, daten.length >> 8 & 255, daten.length & 255, 0, 0, ...daten];
-  const text = (id, t) => rahmen(id, [1, ...u16(t)]), eigen = (k, t) => rahmen('TXXX', [1, ...u16(k), 0, 0, ...u16(t)]);
-  const alles = [
-    ...text('TIT2', titel), ...text('TSSE', 'Vorlesestudio (Supertonic 3)'),
-    ...eigen('AI-GENERATED', 'true'), ...eigen('DigitalSourceType', 'http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia'),
-    ...rahmen('COMM', [1, 100, 101, 117, ...u16(''), 0, 0, ...u16('Diese Stimme wurde mit künstlicher Intelligenz erzeugt. / AI-generated voice.')])];
-  const n = alles.length;
-  return new Uint8Array([0x49, 0x44, 0x33, 3, 0, 0, n >> 21 & 127, n >> 14 & 127, n >> 7 & 127, n & 127, ...alles]);
 }
 let kette = Promise.resolve();
 onmessage = ({ data }) => {
