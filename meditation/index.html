@@ -267,7 +267,7 @@ function init(){
 async function gong(){init();const b=await audio('klang/gong.mp3');if(!b)return;const s=C.createBufferSource(),g=C.createGain();g.gain.value=.8;s.buffer=b;s.connect(g).connect(out);s.start()}
 /* Laute Mischungen werden leiser gestellt, damit nichts übersteuert */
 const room=()=>Math.min(1.6,.85/Math.max(.01,LAY.reduce((a,[k])=>a+level(k)*PEAK,0)));
-const aus=(o,t)=>{o.g.gain.cancelScheduledValues(C.currentTime);o.g.gain.setTargetAtTime(0,C.currentTime,t/4);o.s.stop(C.currentTime+t)};
+const aus=(o,t)=>{o.g.gain.cancelScheduledValues(C.currentTime);o.g.gain.setTargetAtTime(0,C.currentTime,t/7);o.s.stop(C.currentTime+t)};
 async function layer(k){
   const L=G[k],f=datei(k);
   if(L.src&&L.src.f!==f){aus(L.src,3);L.src=null;delete BUF['klang/'+L.f+'.mp3']} /* anderes Lied: altes ausblenden, Speicher freigeben */
