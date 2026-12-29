@@ -1,4 +1,4 @@
-const V='meditation-2',KERN=['./','manifest.webmanifest','icon-192.png','bilder/aquarell.webp'];
+const V='meditation-3',KERN=['./','manifest.webmanifest','icon-192.png','bilder/aquarell.webp'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(KERN)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('meditation-')&&x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 /* Seite immer frisch holen, Ton aus dem Speicher; ohne Internet alles aus dem Speicher */
