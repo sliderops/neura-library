@@ -60,7 +60,8 @@ h1{font-size:40px}
 #word{font-size:38px;min-height:42px}
 #left{font-size:17px;color:var(--soft);font-variant-numeric:tabular-nums;margin-bottom:6px}
 #say{font-family:Fraunces,Georgia,serif;font-size:22px;line-height:1.35;max-width:30ch;margin:0 auto 18px;min-height:90px;display:flex;align-items:center;justify-content:center;transition:opacity 1.2s;text-wrap:balance}
-#ctl{justify-content:center}
+#ctl,#unten{justify-content:center;align-items:center}
+#unten{margin-top:8px;gap:6px 18px}
 #vol span{flex:none}
 #vol{display:flex;align-items:center;gap:12px;max-width:320px;margin:14px auto 0}
 #end p{max-width:34ch;margin:8px auto 16px}
@@ -87,11 +88,11 @@ h1{font-size:40px}
     <div id="quick" class="row"></div>
     <button class="go" id="go">Beginnen</button>
     <p id="pick" class="soft"></p>
-    <a class="hilf" href="#unterstuetzen">App unterstützen</a>
+    <div class="row" id="unten"><button id="k0" aria-pressed="false">Klaras Stimme: aus</button><a class="hilf" href="#unterstuetzen">App unterstützen</a></div>
   </div>
   <div id="live" hidden style="padding-bottom:26px">
     <p id="say" aria-live="polite"></p>
-    <div id="ctl" class="row"><button id="pause">Pause</button><button id="stop">Beenden</button></div>
+    <div id="ctl" class="row"><button id="pause">Pause</button><button id="stop">Beenden</button><button id="k1" aria-pressed="false">Klaras Stimme: aus</button></div>
     <label id="vol"><span>Lautstärke</span><input type="range" id="v2" min="0" max="100"></label>
   </div>
   <div id="end" hidden style="padding-bottom:40px"><p class="big" id="done" style="font-size:36px"></p><p id="after"></p><button class="go" id="back">Fertig</button><br><a class="hilf" href="#unterstuetzen" id="endhilf">App unterstützen</a></div>
@@ -250,7 +251,7 @@ try{const alt=JSON.parse(localStorage.meditation||'{}');if(alt.stand!==2){delete
 const save=()=>{try{localStorage.meditation=JSON.stringify(S);localStorage.meditationLog=JSON.stringify(LOG)}catch(e){}};
 
 /* ---------- Musik: fertige, nahtlose Aufnahmen in klang/, das Gerät spielt sie nur ab ---------- */
-let C,out,quiet,G={},BUF={},playing=false;
+let C,out,quiet,duck,G={},BUF={},playing=false;
 const LEN={'lied-atem':132.413787,'lied-koerper':125.217392,'lied-los':120.000000,'lied-guete2':126.000000,'lied-still':126.000000,pad:60,harp:66,bowl:72,rain:40,sea:60,wind:60},PEAK=.45;
 /* Zu jeder Meditation gehört ein eigenes Lied: klang/lied-<meditation>.mp3 */
 const datei=k=>k==='lied'?'lied-'+(S.prog==='guete'?'guete2':S.prog):k;
@@ -261,7 +262,7 @@ function init(){
   if(C)return;
   C=new (window.AudioContext||window.webkitAudioContext)({latencyHint:'playback'});
   out=C.createGain();out.gain.value=(S.vol/100)**1.6;out.connect(C.destination);
-  quiet=C.createGain();quiet.gain.value=0;quiet.connect(out);
+  duck=C.createGain();duck.connect(out);quiet=C.createGain();quiet.gain.value=0;quiet.connect(duck);
   for(const [k] of LAY){const g=C.createGain();g.gain.value=0;g.connect(quiet);G[k]={g,src:null}}
 }
 async function gong(){init();const b=await audio('klang/gong.mp3');if(!b)return;const s=C.createBufferSource(),g=C.createGain();g.gain.value=.8;s.buffer=b;s.connect(g).connect(out);s.start()}
@@ -292,11 +293,14 @@ function relevel(){if(!C)return;out.gain.setTargetAtTime((S.vol/100)**1.6,C.curr
 /* Vorgelesene Sätze liegen als stimme/<meditation>-<nr>.mp3 neben der Seite */
 let say=null;
 const load=n=>audio('stimme/'+n+'.mp3');
-const hush=()=>{if(say){try{say.stop()}catch(e){}say=null}};
+/* Solange Klara spricht, wird die Musik leiser */
+const leiser=b=>{if(!C)return;duck.gain.cancelScheduledValues(C.currentTime);duck.gain.setTargetAtTime(b?.35:1,C.currentTime,b?.35:1.1)};
+const hush=()=>{leiser(false);if(say){const x=say;say=null;try{x.stop()}catch(e){}}};
+let dran=0;
 async function speak(n){
-  if(!S.klara)return;init();const b=await load(n);if(!b||!S.klara)return;hush();
+  if(!S.klara)return;init();const nr=++dran,b=await load(n);if(!b||!S.klara||nr!==dran)return;hush();
   const s=C.createBufferSource(),g=C.createGain();s.buffer=b;g.gain.value=1.5;
-  s.connect(g).connect(out);s.start();say=s;
+  s.connect(g).connect(out);leiser(true);s.onended=()=>{if(say===s){say=null;leiser(false)}};s.start(C.currentTime+.5);say=s;
 }
 
 /* ---------- Oberfläche ---------- */
@@ -315,7 +319,7 @@ function paint(){
   press('quick',i=>Q[i]===S.min);
   press('progs',i=>PROG[i].id===S.prog);press('presets',i=>same(PRE[i][1]));press('breaths',i=>i===S.br);
   for(const [k] of LAY)$('m-'+k).value=S.mix[k]||0;
-  $('gong').value=S.gong;$('voice').checked=S.klara;$('v2').value=S.vol;
+  $('gong').value=S.gong;$('voice').checked=S.klara;for(const i of ['k0','k1']){$(i).textContent='Klaras Stimme: '+(S.klara?'an':'aus');$(i).setAttribute('aria-pressed',S.klara)}show('k0',prog().s.length);$('v2').value=S.vol;
   const p=PRE.find(p=>same(p[1]));$('pick').textContent=prog().n+' · '+(p?p[0]:'Eigene Mischung');
   save();relevel();karten();
 }
@@ -337,7 +341,11 @@ pick('quick',i=>S.min=Q[i]);pick('progs',i=>{
   if(pre&&gleich){musicOff();preview(false)}else{musicOn();preview(true)}});pick('presets',i=>S.mix={...PRE[i][1]});pick('breaths',i=>S.br=i);
 for(const [k] of LAY)$('m-'+k).oninput=e=>{S.mix[k]=+e.target.value;paint()};
 $('gong').onchange=e=>{S.gong=+e.target.value;paint()};
-$('voice').onchange=e=>{S.klara=e.target.checked;paint();if(S.klara){init();C.resume();speak('hallo')}else hush()};
+const klara=b=>{S.klara=b;paint();if(!b){dran++;return hush()}init();C.resume();
+  if(!R)return speak('hallo');
+  R.s.forEach(i=>load(R.p.id+'-'+i));if(R.line>=0&&!R.paused&&$('say').textContent)speak(R.p.id+'-'+R.s[R.line])};
+$('voice').onchange=e=>klara(e.target.checked);
+$('k0').onclick=$('k1').onclick=()=>klara(!S.klara);
 $('v2').oninput=e=>{S.vol=+e.target.value;save();relevel()};
 const karten=()=>[...$('progs').children].forEach((b,i)=>b.querySelector('small').textContent=pre&&PROG[i].id===S.prog&&S.mix.lied?'Spielt gerade. Zum Stoppen antippen.':'Lied: '+PROG[i].l);
 const preview=b=>{pre=b;karten();$('listen').textContent=b?'Klang stoppen':'Klang anhören';$('listen').setAttribute('aria-pressed',b)};
@@ -350,12 +358,12 @@ const wake=async()=>{try{lock=await navigator.wakeLock.request('screen')}catch(e
 const el=()=>R.acc+(R.paused?0:(Date.now()-R.t0)/1000);
 function text(x){$('say').style.opacity=0;setTimeout(()=>{if(R){$('say').textContent=x;$('say').style.opacity=1}},still.matches?0:900)}
 $('go').onclick=()=>{
-  preview(false);init();C.resume();musicOn();gong();wake();
+  dran++;hush();preview(false);init();C.resume();musicOn();gong();wake();
   R={t0:Date.now(),acc:0,paused:false,len:S.min*60,line:-1,g:0,p:prog()};
   /* kurze Sitzung: weniger Sätze, damit dazwischen Ruhe bleibt */
   {const L=R.p.s,n=Math.min(L.length,Math.max(2,Math.floor((R.len-24)/13)+1));R.s=L.length?Array.from({length:n},(_,i)=>Math.round(i*(L.length-1)/(n-1))):[];if(S.klara)R.s.forEach(i=>load(R.p.id+'-'+i))}
   document.body.classList.add('on');scrollTo(0,0);
-  show('head',0);show('start',0);show('run',1);show('live',1);$('say').textContent='';$('pause').textContent='Pause';$('pause').focus({preventScroll:true});
+  show('head',0);show('start',0);show('run',1);show('live',1);show('k1',R.p.s.length);$('say').textContent='';$('pause').textContent='Pause';$('pause').focus({preventScroll:true});
   frame();R.iv=setInterval(step,500);
 };
 function step(){
@@ -382,7 +390,7 @@ $('pause').onclick=()=>{
   $('pause').textContent=R.paused?'Weiter':'Pause';
 };
 function finish(full){
-  const m=full?Math.round(R.len/60):Math.floor(el()/60);clearInterval(R.iv);R=null;hush();C.resume();
+  dran++;const m=full?Math.round(R.len/60):Math.floor(el()/60);clearInterval(R.iv);R=null;hush();C.resume();
   if(full){gong();musicOff(9)}else musicOff(2);
   if(lock){lock.release().catch(()=>{});lock=null}
   if(m>0){LOG.push({t:Date.now(),m});save()}
