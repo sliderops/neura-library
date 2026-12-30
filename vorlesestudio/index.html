@@ -378,4 +378,5 @@ let wach = null;
 async function wachBleiben(an) { try { if (an && !wach) { wach = await navigator.wakeLock.request('screen'); wach.onrelease = () => { wach = null; }; } else if (!an) { await wach?.release(); wach = null; } } catch (e) {} }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && laeuft) wachBleiben(true); });
 }</script>
+<script async src="../zaehler.js" data-goatcounter="https://danbu.goatcounter.com/count" data-goatcounter-settings='{"path":"/vorlesestudio/"}'></script>
 </body></html>

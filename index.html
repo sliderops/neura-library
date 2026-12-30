@@ -173,11 +173,14 @@ body.info-offen{overflow:hidden}.info-box{max-width:640px}.info-box h3{margin:18
 <p>Wenn dir ein Fehler oder ein Inhalt auffällt, der nicht in Ordnung ist, schreib bitte an <a href='mailto:info@danbuservicesllc.com'>info@danbuservicesllc.com</a>. Wir kümmern uns darum.</p></template>
 <template id='t-datenschutz'><h2 id='info-titel'>Datenschutz</h2>
 <h3>Kurz gesagt</h3>
-<p>Die Danbu Library braucht kein Konto, setzt keine Cookies, zeigt keine Werbung und nutzt keine Analyse- oder Tracking-Dienste.</p>
+<p>Die Danbu Library braucht kein Konto, setzt keine Cookies und zeigt keine Werbung. Wir zählen nur ohne Cookies, wie oft die Seite aufgerufen wird.</p>
 <h3>Verantwortlich</h3>
 <p>Danbu LLC, Erich-Weinert-Straße 18, 06667 Weißenfels, Deutschland. E-Mail: <a href='mailto:info@danbuservicesllc.com'>info@danbuservicesllc.com</a></p>
 <h3>Hosting</h3>
 <p>Diese Seite wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten wie deine IP-Adresse, Datum und Uhrzeit sowie Browser-Angaben, um die Seite auszuliefern und vor Missbrauch zu schützen. Dabei können Daten in die USA übertragen werden. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und zuverlässigen Bereitstellung der Seite (Art. 6 Abs. 1 lit. f DSGVO). Mehr dazu in der Datenschutzerklärung von GitHub: <a href='https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement' target='_blank' rel='noopener'>GitHub-Datenschutzerklärung</a>.</p>
+<h3>Besucherzählung</h3><p>Damit wir wissen, wie oft die Bibliothek aufgerufen wird, nutzen wir den Zähldienst GoatCounter von Martin Tournoij, Irland. Er setzt keine Cookies. Die Daten liegen auf Servern der Hetzner Online GmbH in Deutschland und Finnland.</p>
+<p>Beim Aufruf werden übertragen: die aufgerufene Seite, der Zeitpunkt, die Seite, über die du zu uns gekommen bist, Browser, Betriebssystem, Sprache, Bildschirmbreite und technisch bedingt deine IP-Adresse. Aus der IP-Adresse wird nur das Land abgeleitet. Damit derselbe Besuch nicht mehrfach zählt, hält GoatCounter IP-Adresse und Browser-Angaben bis zu 8 Stunden im Arbeitsspeicher. Dauerhaft gespeichert wird die IP-Adresse nach Angaben des Anbieters nicht. Wir sehen nur Zahlen und können dich darin nicht erkennen.</p>
+<p>Rechtsgrundlage ist unser berechtigtes Interesse, die Nutzung unserer Seiten einzuschätzen (Art. 6 Abs. 1 Buchst. f DSGVO). Du kannst der Zählung widersprechen: Schreib uns einfach eine E-Mail. Mehr dazu: <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">Datenschutz bei GoatCounter</a>.</p>
 <h3>Speicher in deinem Browser</h3>
 <p>Damit du weiterlesen kannst, wo du aufgehört hast, speichert die Seite Lesestand, Favoriten, Schriftgröße und Vorlese-Einstellungen im lokalen Speicher deines Browsers (localStorage). Diese Daten bleiben auf deinem Gerät und werden nicht an uns übertragen. Du kannst sie jederzeit löschen, indem du die Websitedaten in deinem Browser löschst.</p>
 <h3>Vorlesefunktion</h3>
@@ -437,4 +440,5 @@ function infoSchliessen(){var m=document.getElementById('info');if(!m||m.hidden)
 document.addEventListener('keydown',function(e){var m=document.getElementById('info');if(e.key==='Escape'&&m&&!m.hidden){e.stopImmediatePropagation();infoSchliessen()}},true);
 (function(){var h=(location.hash||'').slice(1);if(h==='impressum'||h==='datenschutz'||h==='faq')infoOeffnen(h)})();
 var zeigeKatsGratis=zeigeKats;zeigeKats=function(){zeigeKatsGratis();var l=document.getElementById('liste');if(!l||document.getElementById('gratis-band'))return;var d=document.createElement('div');d.id='gratis-band';d.className='gratis-band';d.innerHTML='<div><b>100 % kostenlos.</b> Alle Bücher gratis lesen, hören und herunterladen. Ohne Anmeldung, ohne Abo, ohne Werbung.</div><div class="gb-akt"><button type="button" class="btc-btn" onclick="btcOeffnen()">♥ Unterstützen</button><a href="#faq" onclick="return infoOeffnen(\'faq\')">Fragen?</a></div>';l.insertBefore(d,l.firstChild)};
-</script></body></html>
+</script><script async src="zaehler.js" data-goatcounter="https://danbu.goatcounter.com/count" data-goatcounter-settings='{"path":"/bibliothek/"}'></script>
+</body></html>
